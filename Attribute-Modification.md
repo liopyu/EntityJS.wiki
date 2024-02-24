@@ -23,7 +23,7 @@ EntityJSEvents.attributes(event => {
     })
     //You are also able to see all existing attributes an entity may have already like so!
     event.getAttributes('allay').forEach(attribute => {
-        console.log(`${attribute.descriptionId}: ${attribute.defaultValue}`)
+        console.log(`Allay Attribute: ${attribute.descriptionId}: ${attribute.defaultValue}`)
     })
     // Returns a list of all entity types that can have their attributes modified by this event
     console.log(event.getAllTypes())
