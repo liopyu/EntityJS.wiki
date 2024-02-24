@@ -58,7 +58,6 @@ To add or remove entity spawns in specific biomes, use the following **Server Sc
 //biomeSpawns Server Script
 EntityJSEvents.biomeSpawns(event => {
     //Adds a spawn to the given entity type in the given biomes
-    //Even though this is a Server Script it still requires a full game restart for changes to take effect!
     event.addSpawn('kubejs:sasuke', ['#minecraft:is_overworld'], 20, 3, 5)
     event.addSpawn('kubejs:wyrm', ['#minecraft:is_overworld'], 20, 3, 5)
     event.addSpawn('minecraft:wither_skeleton', ['#minecraft:is_overworld'], 20, 3, 5)
@@ -66,10 +65,6 @@ EntityJSEvents.biomeSpawns(event => {
     //Removes the given entity type spawns from the given biomes
     event.removeSpawn('minecraft:zombie', ['#minecraft:is_overworld'])
 })
+```
 
-
-Ready to customize entity spawning in your Minecraft world? Dive into the [Spawn Control API documentation](#) for detailed information on available methods and parameters.
-
-If you're new to JavaScript or need help getting started, explore the [Spawn Control Examples](#) for practical demonstrations and sample code snippets.
-
-Experiment with different spawn conditions and rules to create unique gameplay experiences tailored to your preferences.
+***Even though this is a Server Script it still requires a full game restart for changes to take effect!***
