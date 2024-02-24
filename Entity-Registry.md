@@ -579,11 +579,11 @@ StartupEvents.registry('entity_type', event => {
         })
         .onBlockedByShield(entity => {
             // Log a message when the entity is blocked by a shield
-            console.log(`${entity.getType()} Get blocked!`)
+            console.log(`${entity} Get blocked!`)
         })
         .onClientRemoval(entity => {
             // Log a message when the entity is removed on the client side
-            console.log(`${entity.getType()} was removed on the client`)
+            console.log(`${entity} was removed on the client`)
         })
         .onDeath(context => {
             // Place a diamond ore block below the entity when it dies
@@ -603,7 +603,7 @@ StartupEvents.registry('entity_type', event => {
         })
         .onEnterCombat(entity => {
             // Log a message when the entity enters combat
-            console.log(`${entity.getType()} just entered combat`)
+            console.log(`${entity} just entered combat`)
         })
         .onEquipItem(context => {
             // Log the ID of the item being equipped by the entity
@@ -620,39 +620,41 @@ StartupEvents.registry('entity_type', event => {
         })
         .onIncreaseAirSupply(entity => {
             // Log a message when the entity's air supply increases
-            console.log(`${entity.getType()} increasing air`)
+            console.log(`${entity} increasing air`)
         })
         .onItemPickup(context => {
             // Log the ID of the item picked up by the entity
             console.log(context.itemEntity.id)
         })
+        //top
         .onLeaveCombat(entity => {
             // Log a message when the entity leaves combat
-            console.log(`${entity.getType()} just left combat!`)
+            console.log(`${entity} just left combat!`)
         })
         .onLivingFall(context => {
             // Log a message when the entity falls
-            console.log(`${context.entity.getType()} just fell ${context.distance} blocks!`)
+            console.log(`${context.entity} just fell ${context.distance} blocks!`)
         })
         .onLivingHeal(context => {
             // Log a message when the entity heals
-            console.log(`${context.entity.getType()} just gained ${context.healAmount} health!`)
+            console.log(`${context.entity} just gained ${context.healAmount} health!`)
         })
         .onLivingJump(entity => {
             // Log a message when the entity jumps
-            console.log(`${entity.getType()} just jumped!`)
+            console.log(`${entity} just jumped!`)
         })
         .onRemovedFromWorld(entity => {
             // Log a message when the entity is removed from the world
-            console.log(`${entity.getType()} was just removed from the world!`)
+            console.log(`${entity} was just removed from the world!`)
         })
+        //bottom
         .onSpawnChildFromBreeding(context => {
             // Log a message when the entity breeds with another entity
             console.log(`${context.entity} mated with ${context.mate}! *blush*`)
         })
         .onSprint(entity => {
             // Log a message when the entity starts sprinting
-            console.log(`${entity.getType()} is sprinting!`)
+            console.log(`${entity} is sprinting!`)
         })
         .onStartSleeping(context => {
             // Log a message when the entity starts sleeping at a specific position
