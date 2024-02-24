@@ -23,8 +23,6 @@ Key Features:
 - Customize arrow movement and lerping behavior for dynamic projectile trajectories.
 
 
-Feel free to copy and paste this information onto the dedicated pages for the Projectile Builder and Arrow Builder in your EntityJS documentation.
-
 # **Full Arrow Entity Example**
 <details>
 <summary>Full Arrow Entity Example Usage</summary>
