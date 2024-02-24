@@ -237,7 +237,7 @@ StartupEvents.registry('entity_type', event => {
             // Custom logic for arrow despawn, for example, checking if the arrow has traveled a certain distance and despawning it
             if (entity.getOwner() == null) return
             if (entity.distanceToEntity(entity.getOwner()) > 100) {
-                entity.remove();
+                entity.remove('discarded');
             }
         })
 
