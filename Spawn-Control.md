@@ -1,6 +1,6 @@
 # Spawn Control with EntityJS
 
-EntityJS provides powerful tools for controlling entity spawning in your Minecraft world. With the `spawnPlacement` feature, you can define precise conditions and rules for where and when entities spawn, allowing you to tailor your gameplay experience to your liking.
+EntityJS provides powerful tools for controlling entity spawning in your Minecraft world. With the `spawnPlacement` feature, you can define precise conditions and rules for where and when entities spawn, allowing you to tailor your gameplay experience to your liking. On the other hand the `biomeSpawns` event allows for easy additions/removals of biome spawns with no need for defining predicates. 
 
 ## Key Concepts
 
