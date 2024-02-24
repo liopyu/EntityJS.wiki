@@ -18,7 +18,6 @@ These events enable creators to create dynamic and immersive entity behaviors in
 
 ---
 
-Sure, here are the markdown dropdown menu templates for each AI customization event:
 
 ---
 
