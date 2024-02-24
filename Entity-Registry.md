@@ -691,7 +691,7 @@ StartupEvents.registry('entity_type', event => {
 
 </details>
 
-Please note that some methods are not shared between the builders. 
+**Please note that some methods are not shared between the builders.**
 
 Methods which are exclusive to the Animal builder:
 - .getBreedOffspring
