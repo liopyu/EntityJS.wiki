@@ -10,7 +10,7 @@ EntityJS provides powerful tools for controlling entity spawning in your Minecra
 
 - **Spawn Locations**: Specify where entities can spawn by defining spawn zones or regions. You can restrict spawning to specific biomes, dimensions, or custom-defined areas.
 
-## Example Script
+## `spawnPlacement` Example Script
 
 The following example demonstrates how to use the `spawnPlacement` **Startup Script** to customize entity spawning:
 
@@ -50,7 +50,7 @@ EntityJSEvents.spawnPlacement(event => {
 This script showcases various functionalities of the spawnPlacement feature, including adding spawn conditions, applying logical predicates, and replacing existing spawn rules for specific entity types.
 
 
-## Documentation
+## `biomeSpawns` Example Script
 
 To add or remove entity spawns in specific biomes, use the following **Server Script**:
 
