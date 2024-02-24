@@ -20,8 +20,7 @@ These events enable creators to create dynamic and immersive entity behaviors in
 
 
 
-<details>
-<summary>Add Goal Selectors</summary>
+# Add Goal Selectors
 
 ```javascript
 
@@ -40,7 +39,6 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 
 ```
 
-</details>
 
 <details>
 <summary>Add Goals</summary>
