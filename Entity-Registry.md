@@ -729,6 +729,7 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 <details>
 <summary>Full Arrow Entity Example Usage</summary>
 ```javascript
+
 StartupEvents.registry('entity_type', event => {
     event.create('arrow', 'entityjs:arrow')
 
@@ -839,12 +840,13 @@ StartupEvents.registry('entity_type', event => {
 
 });
 ```
-<details>
+</details>
 
 # **Full Projectile Entity Example**
 <details>
 <summary>Full Projectile Entity Example Usage</summary>
 ```javascript
+
 StartupEvents.registry('entity_type', event => {
     event.create('projectile', 'entityjs:projectile')
         /**
@@ -928,4 +930,4 @@ StartupEvents.registry('entity_type', event => {
         })
 })
 ```
-<details>
+</details>
