@@ -11,7 +11,7 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 - **Flexible Configuration:** Customize entity attributes, AI, and appearance to match your gameplay vision.
 - **Integration with LioLib:** Utilize Geckolib 4 fork for advanced animations and visual effects.
 
-## Builder Types:
+# Builder Types:
 
 ```js
 // Entity Registration Example (models/textures included)
@@ -694,7 +694,7 @@ StartupEvents.registry('entity_type', event => {
 
 
 
-# Exclusive Methods
+## Exclusive Methods
 **Please note that some methods are not shared between the builders.**
 
 Methods which are exclusive to the Animal builder:
