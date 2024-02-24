@@ -41,8 +41,9 @@ StartupEvents.registry('entity_type', event => {
 
 *More To Come...*
 
+## **Full Example**
 <details>
-<summary>***Full Example Usage***</summary>
+<summary>Full Example Usage</summary>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
