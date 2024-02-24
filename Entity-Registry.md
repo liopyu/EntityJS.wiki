@@ -691,8 +691,10 @@ StartupEvents.registry('entity_type', event => {
 ```
 
 </details>
-^Open At Your Own Risk.
 
+
+
+# Exclusive Methods
 **Please note that some methods are not shared between the builders.**
 
 Methods which are exclusive to the Animal builder:
