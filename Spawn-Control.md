@@ -49,7 +49,24 @@ EntityJSEvents.spawnPlacement(event => {
 ```
 This script showcases various functionalities of the spawnPlacement feature, including adding spawn conditions, applying logical predicates, and replacing existing spawn rules for specific entity types.
 
-## Next Steps
+
+## Documentation
+
+To add or remove entity spawns in specific biomes, use the following **Server Script**:
+
+```js
+//biomeSpawns Server Script
+EntityJSEvents.biomeSpawns(event => {
+    //Adds a spawn to the given entity type in the given biomes
+    //Even though this is a Server Script it still requires a full game restart for changes to take effect!
+    event.addSpawn('kubejs:sasuke', ['#minecraft:is_overworld'], 20, 3, 5)
+    event.addSpawn('kubejs:wyrm', ['#minecraft:is_overworld'], 20, 3, 5)
+    event.addSpawn('minecraft:wither_skeleton', ['#minecraft:is_overworld'], 20, 3, 5)
+
+    //Removes the given entity type spawns from the given biomes
+    event.removeSpawn('minecraft:zombie', ['#minecraft:is_overworld'])
+})
+
 
 Ready to customize entity spawning in your Minecraft world? Dive into the [Spawn Control API documentation](#) for detailed information on available methods and parameters.
 
