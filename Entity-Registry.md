@@ -727,11 +727,11 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 # **Full Arrow Entity Example**
 <details>
 <summary>Full Arrow Entity Example Usage</summary>
-```javascript
+```js
 
 StartupEvents.registry('entity_type', event => {
-    event.create('arrow', 'entityjs:arrow')
 
+    event.create('arrow', 'entityjs:arrow')
         /**
          * One-Off values set at the startup of the game.
          */
@@ -836,100 +836,10 @@ StartupEvents.registry('entity_type', event => {
                 entity.remove();
             }
         })
-
-});
-```
-</details>
-
-
-# **Full Projectile Entity Example**
-
-<details>
-<summary>Full Projectile Entity Example Usage</summary>
-```javascript
-
-StartupEvents.registry('entity_type', event => {
-    event.create('projectile', 'entityjs:projectile')
-        /**
-         * One-Off values set at the startup of the game.
-         */
-        .clientTrackingRange(8)
-        .isAttackable(true)
-        .mobCategory('misc')
-        .item(item => {
-            item.canThrow(true)
-        })
-        .sized(1, 1)
-        .renderOffset(1.5, 1, 0)
-        .renderScale(1, 1, 1)
-        .updateInterval(3)
-
-        /**
-        * These methods below require a set return value, if the value does not match the required result
-        * it will automatically default to the super method in the entity builder and output an error in logs>kubejs>startup.log.
-        * 
-        * Remember all callback functions are also able to be live-edited with global events!
-        * 
-        * Example: 
-        * global.hit = entity => {
-        * // Custom condition to determine if the arrow can hit a specific entity
-        *  return entity.type == "minecraft:zombie"
-        * }
-        * 
-        * .canHitEntity(entity => global.hit(entity)) // Reload this with /kubejs reload startup_scripts
-        */
-
-        .canHitEntity(entity => {
-            // Custom condition to determine if the arrow can hit a specific entity
-            return entity.type == "minecraft:zombie"; // Allow arrow to hit zombies only
-        })
-        .shouldRenderAtSqrDistance(context => {
-            const { entity, distanceToPlayer } = context;
-            // Custom logic to determine if the arrow should render based on distance, for example, rendering only if distance is less than 100 blocks
-            return distanceToPlayer < 100;
-        })
-
-        /**
-         * All methods below return void meaning they don't require a set return value to function.
-         * These mostly are similar to KubeJS' normal events where you may do things on certain events your entities call!
-         */
-
-        .move(context => {
-            const { entity, moverType, position } = context;
-            // Custom movement logic, for example, applying velocity to the arrow
-            entity.setDeltaMovement(0, 0.1, 0);
-        })
-        .onHitBlock(context => {
-            const { entity, result } = context;
-            // Custom behavior when the arrow hits a block, for example, spawning particles
-            entity.level.addParticle('minecraft:campfire_cosy_smoke', entity.getX(), entity.getY(), entity.getZ(), 0, 0, 0);
-        })
-        .onHitEntity(context => {
-            const { entity, result } = context;
-            // Custom behavior when the arrow hits an entity, for example, applying potion effects
-            if (result.entity.living) {
-                let potion = result.entity.potionEffects
-                potion.add('minecraft:luck', 200, 1, false, true)
-            }
-        })
-        .playerTouch(context => {
-            const { player, entity } = context;
-            // Custom behavior when a player touches the arrow, for example, giving the player the arrow
-            player.addItem(entity.getItem());
-            entity.remove()
-        })
-        .tick(entity => {
-            // Custom tick logic, for example, checking if the arrow is in lava and setting it on fire
-            if (entity.level.getBlockState(entity.blockPosition()).getBlock().id == "minecraft:lava") {
-                entity.setSecondsOnFire(5);
-            }
-        })
-        .lerpTo(context => {
-            const { entity, yaw, x, y, z, teleport, posRotationIncrements, pitch } = context;
-            // Custom lerping behavior, for example, teleporting the arrow to a new position
-            entity.teleportTo(x, y, z);
-        })
 })
 ```
 
+
 </details>
+
+
