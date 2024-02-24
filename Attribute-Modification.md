@@ -1,4 +1,4 @@
-# **Attribute Modification Overview:**
+# **Attribute Modification Overview**
 
 The Entity Attribute Modification Event in EntityJS provides a mechanism for customizing entity attributes, allowing creators to fine-tune various characteristics such as health, speed, and damage for entities in their Minecraft worlds. By modifying existing attributes or adding new ones, creators gain greater control over gameplay mechanics and entity behaviors.
 
