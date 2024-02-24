@@ -40,8 +40,7 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 ```
 
 
-<details>
-<summary>Add Goals</summary>
+# Add Goals
 
 ```javascript
 
@@ -63,10 +62,10 @@ EntityJSEvents.addGoals("kubejs:wyrm", event => {
 
 ```
 
-</details>
 
-<details>
-<summary>Build Brain</summary>
+
+
+# Build Brain
 
 ```javascript
 
@@ -101,10 +100,8 @@ EntityJSEvents.buildBrain('kubejs:wyrm', event => {
 
 ```
 
-</details>
 
-<details>
-<summary>Build Brain Provider</summary>
+# Build Brain Provider
 
 ```javascript
 
@@ -118,5 +115,4 @@ EntityJSEvents.buildBrainProvider('kubejs:wyrm', event => {
 
 ```
 
-</details>
 
