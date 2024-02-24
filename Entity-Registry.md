@@ -691,3 +691,34 @@ StartupEvents.registry('entity_type', event => {
 
 </details>
 
+Please note that some methods are not shared between the builders. 
+
+Methods which are exclusive to the Animal builder:
+- .getBreedOffspring
+- .isFood
+- .isFoodPredicate
+- .canBreed
+- .canMate
+- .spawnChildFromBreeding
+
+Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder):
+- .removeWhenFarAway
+- .followLeashSpeed
+- .ambientSoundInterval
+- .myRidingOffset
+- .canJump
+- .walkTargetValue
+- .tickLeash
+- .shouldStayCloseToLeashHolder
+- .canCutCorner
+- .onTargetChanged
+- .canFireProjectileWeaponPredicate
+- .canFireProjectileWeapon
+- .ate
+- .getAmbientSound
+- .canHoldItem
+- .shouldDespawnInPeaceful
+- .isPersistenceRequired
+- .meleeAttackRangeSqr
+
+
