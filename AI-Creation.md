@@ -19,7 +19,6 @@ These events enable creators to create dynamic and immersive entity behaviors in
 ---
 
 
----
 
 <details>
 <summary>Add Goal Selectors</summary>
