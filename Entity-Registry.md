@@ -4,6 +4,13 @@ Entity registration in KubeJS allows you to define and customize entities within
 
 Entity registration is a key feature of EntityJS, enabling you to define custom entities or modify existing ones to suit your needs. Whether you want to introduce new creatures, NPCs, or monsters, EntityJS provides a versatile framework for entity management.
 
+## Features
+
+- **Dynamic Entity Creation:** Define custom entities on the fly using JavaScript scripts.
+- **Builder Options:** Access various builder options to specify entity types and behaviors.
+- **Flexible Configuration:** Customize entity attributes, AI, and appearance to match your gameplay vision.
+- **Integration with LioLib:** Utilize Geckolib 4 fork for advanced animations and visual effects.
+
 ## Builder Types:
 
 ```js
@@ -34,9 +41,4 @@ StartupEvents.registry('entity_type', event => {
 
 *More To Come...*
 
-## Features
 
-- **Dynamic Entity Creation:** Define custom entities on the fly using JavaScript scripts.
-- **Builder Options:** Access various builder options to specify entity types and behaviors.
-- **Flexible Configuration:** Customize entity attributes, AI, and appearance to match your gameplay vision.
-- **Integration with LioLib:** Utilize Geckolib 4 fork for advanced animations and visual effects.
