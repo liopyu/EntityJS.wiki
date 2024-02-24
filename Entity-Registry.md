@@ -688,6 +688,16 @@ StartupEvents.registry('entity_type', event => {
         })
         .onInteract(context => global.interact(context))
 })
+/**
+ *
+ * @param {Internal.ContextUtils$MobInteractContext} context
+ * @returns
+ */
+global.interact = context => {
+    if (context.player.isShiftKeyDown()) return InteractionResult.FAIL
+    context.player.startRiding(context.entity);
+    return InteractionResult.sidedSuccess(context.entity.level.isClientSide());
+}
 ```
 
 </details>
