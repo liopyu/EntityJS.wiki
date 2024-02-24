@@ -167,7 +167,7 @@ StartupEvents.registry('entity_type', event => {
             // Define logic to calculate and return the block speed factor for the entity
             // Use information about the LivingEntity provided by the context.
             const age = entity.age;
-            const maxAge = 5000; // Assuming the maximum age is 5000
+            const maxAge = 5000;
 
             // Custom logic to calculate block speed factor based on entity's age
             const factor = age < maxAge ? 1.0 : 0.5; // Reduce speed factor for older entities
