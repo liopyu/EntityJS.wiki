@@ -12,7 +12,7 @@ EntityJS provides powerful tools for controlling entity spawning in your Minecra
 
 ## Example Script
 
-The following example demonstrates how to use the `spawnPlacement` script in EntityJS to customize entity spawning:
+The following example demonstrates how to use the `spawnPlacement` **Startup Script** to customize entity spawning:
 
 ```javascript
 //spawnPlacement Startup Script
