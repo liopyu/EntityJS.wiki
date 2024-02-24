@@ -20,4 +20,5 @@ To start using EntityJS, simply install the addon alongside KubeJS and begin cre
 
 ## Community
 
-Join our Discord community to connect with other users, share your creations, and get help with any questions or issues you encounter while using EntityJS.
+Join the official KubeJS [Discord](https://discord.gg/lat) community to connect with other users, share your creations, and get help with any questions or issues you encounter while using EntityJS.
+
