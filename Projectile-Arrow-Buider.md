@@ -22,6 +22,7 @@ Key Features:
 - Define conditions for arrow pickup by players, providing control over item retrieval mechanics.
 - Customize arrow movement and lerping behavior for dynamic projectile trajectories.
 
+---
 
 # **Full Arrow Entity Example**
 <details>
