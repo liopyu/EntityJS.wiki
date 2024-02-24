@@ -119,9 +119,7 @@ StartupEvents.registry('entity_type', event => {
         .playerTouch(context => {
             const { player, entity } = context;
             // Custom behavior when a player touches the arrow, for example, giving the player the arrow
-            if (!
-
-entity.level.isClientSide() && (entity.isOnGround() || entity.noPhysics) && entity.shakeTime <= 0) {
+            if (!entity.level.isClientSide() && (entity.isOnGround() || entity.noPhysics) && entity.shakeTime <= 0) {
                 player.take(entity, 1);
                 entity.discard();
             }
