@@ -4,7 +4,6 @@ The Entity Attribute Modification Event in EntityJS provides a mechanism for cus
 
 Key Features:
 - **Attribute Modification:** Modify existing entity attributes to adjust properties such as health, damage, movement speed, and more. This enables creators to tailor entity characteristics to suit specific gameplay scenarios or balance requirements.
-- **Custom Attribute Addition:** Add custom attributes to entities for enhanced control over their behavior and capabilities. Creators can introduce unique properties or mechanics by defining custom attributes not present in default entity configurations.
 - **Compatibility with Existing Entities:** The event supports modification of attributes for existing mobs and custom entities created using EntityJS builders. This allows for seamless integration with both vanilla Minecraft mobs and custom entities, ensuring flexibility in attribute customization.
 - **Debugging and Attribute Inspection:** Easily inspect existing attributes for entities to understand their default values and descriptions. Creators can utilize this feature to explore available attributes and make informed decisions when modifying entity properties.
 
