@@ -160,7 +160,7 @@ StartupEvents.registry('entity_type', event => {
             if (entity.hurtTime > 0) {
                 return // Return some animation path when entity is hurt
             } else {
-                return "kubejs:animations/wyrm.animation.json"; // Return Wyrm animation otherwise
+                return "kubejs:animations/entity/wyrm.animation.json"; // Return Wyrm animation otherwise
             }
         })
         .blockSpeedFactor(entity => {
