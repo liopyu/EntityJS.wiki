@@ -17,3 +17,110 @@ Key Events:
 These events enable creators to create dynamic and immersive entity behaviors in Minecraft.
 
 ---
+
+Sure, here are the markdown dropdown menu templates for each AI customization event:
+
+---
+
+<details>
+<summary>Add Goal Selectors</summary>
+
+```javascript
+
+//addGoalSelectors Server Script
+EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
+    let Player = Java.loadClass('net.minecraft.world.entity.player.Player')
+    //You have the ability to add pre built goals like so to your entity. (with more to come!)
+    e.panic(1, 0.5)
+    e.floatSwim(1)
+    e.meleeAttack(4, 1, true)
+    e.leapAtTarget(3, 0.4)
+    e.waterAvoidingRandomStroll(5, 0.4, 0.8)
+    e.lookAtEntity(6, Player, 8, 0.8, false)
+    e.randomLookAround(7)
+})
+
+```
+
+</details>
+
+<details>
+<summary>Add Goals</summary>
+
+```javascript
+
+//addGoals Server Script
+EntityJSEvents.addGoals("kubejs:wyrm", event => {
+    let Cow = Java.loadClass('net.minecraft.world.entity.animal.Cow')
+    event.hurtByTarget(1, [Cow], true, [Cow])
+    event.nearestAttackableTarget(2, Cow, 5, false, false, entity => {
+        return entity.age < 500
+    })
+    const $BreedGoal = Java.loadClass('net.minecraft.world.entity.ai.goal.BreedGoal')
+    /**
+     * @param arbitraryTargetGoal Enables the addition of arbitrary goals to an entity
+     * It is the responsibility of the user to ensure the goal is compatible with the entity
+     * the $BreedGoal for example will only work with AgeableMob instanced entities.
+     */
+    event.arbitraryTargetGoal(2, entity => new $BreedGoal(entity, 1))
+})
+
+```
+
+</details>
+
+<details>
+<summary>Build Brain</summary>
+
+```javascript
+
+//buildBrain Server Script
+EntityJSEvents.buildBrain('kubejs:wyrm', event => {
+    //Built in behaviors are able to be added like below
+    //(im no expert on building entity brains but if you were to configure one it would take a list like so)
+    const activitybehaviors = [
+        event.behaviors.animalMakeLove('kubejs:wyrm', 0.2),
+        event.behaviors.followTemptation(entity => {
+            return 1;
+        }),
+        event.behaviors.animalPanic(2)
+    ]
+
+    const idlebehaviors = [
+        event.behaviors.animalPanic(2)
+    ]
+    const corebehaviors = [
+        event.behaviors.meleeAttack(5)
+    ]
+
+    //Add activity behaviors via a list
+    event.addActivity('minecraft:panic', 1, activitybehaviors)
+
+    //Add idle behaviors via a list
+    event.idleActivity(1, idlebehaviors)
+
+    //Add core behaviors via a list
+    event.coreActivity(1, corebehaviors)
+})
+
+```
+
+</details>
+
+<details>
+<summary>Build Brain Provider</summary>
+
+```javascript
+
+// buildBrainProvider Server Script
+EntityJSEvents.buildBrainProvider('kubejs:wyrm', event => {
+    //Adds the provided MemoryModuleType to the entity type's memories
+    event.addMemory("angry_at")
+    //Adds the provided SensorType to the entity type's sensors
+    event.addSensor('nearest_adult')
+})
+
+```
+
+</details>
+
