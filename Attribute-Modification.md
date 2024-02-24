@@ -21,7 +21,7 @@ EntityJSEvents.attributes(event => {
         //Overwrite an allay's max health attribute setting it to 30.
         attribute.add("minecraft:generic.max_health", 30)
     })
-    //You are also able to see all existing attributes an entity may have already like so!
+    //You are also able to see all existing attributes an entity may already have like so.
     event.getAttributes('allay').forEach(attribute => {
         console.log(`Allay Attribute: ${attribute.descriptionId}: ${attribute.defaultValue}`)
     })
