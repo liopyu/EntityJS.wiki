@@ -5,13 +5,6 @@ Entity registration in KubeJS allows you to define and customize entities within
 Entity registration is a key feature of EntityJS, enabling you to define custom entities or modify existing ones to suit your needs. Whether you want to introduce new creatures, NPCs, or monsters, EntityJS provides a versatile framework for entity management.
 
 ## Builder Types:
-## Builders Overview
-
-- **LivingEntity Builder:** Used for creating living entities with basic attributes and behaviors.
-- **PathfinderMob Builder:** Enables the creation of mobs with pathfinding abilities for navigation.
-- **AgeableMob Builder:** Specifically tailored for creating ageable mobs like animals, capable of growing and breeding.
-- **Arrow Builder:** Allows the customization of arrows, including projectile behavior and visual effects.
-- **Projectile Builder:** Provides the flexibility to define custom projectiles with specific characteristics and behaviors.
 
 ```js
 // Entity Registration Example
@@ -30,6 +23,15 @@ StartupEvents.registry('entity_type', event => {
     event.create('projectile', "entityjs:projectile") // Projectile builder
 })
 ```
+
+## Builders Overview
+
+- **LivingEntity Builder:** Used for creating living entities with basic attributes and behaviors.
+- **PathfinderMob Builder:** Enables the creation of mobs with pathfinding abilities for navigation.
+- **AgeableMob Builder:** Specifically tailored for creating ageable mobs like animals, capable of growing and breeding.
+- **Arrow Builder:** Allows the customization of arrows, including projectile behavior and visual effects.
+- **Projectile Builder:** Provides the flexibility to define custom projectiles with specific characteristics and behaviors.
+
 ## Features
 
 - **Dynamic Entity Creation:** Define custom entities on the fly using JavaScript scripts.
