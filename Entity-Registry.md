@@ -41,7 +41,7 @@ StartupEvents.registry('entity_type', event => {
 
 *More To Come...*
 
-## **Full Example**
+## **Full Animal Entity Example**
 <details>
 <summary>Full Animal Entity Example Usage</summary>
 
