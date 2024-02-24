@@ -65,6 +65,13 @@ StartupEvents.registry('entity_type', event => {
         * .canHitEntity(entity => global.hit(entity)) // Reload this with /kubejs reload startup_scripts
         */
 
+
+        .textureLocation(entity => {
+            //Change texture resource location depending on certain information about the arrow entity.
+            //Accepts both a new ResourceLocation or a String representation.
+            //new ResourceLocation("kubejs:textures/entity/projectiles/arrow.png")
+            return "kubejs:textures/entity/projectiles/arrow.png" 
+        })
         .setDamageFunction(entity => {
             // Custom damage function based on the entity's health
             return entity.getHealth() > 10; // Only deal damage if entity's health is above 10
