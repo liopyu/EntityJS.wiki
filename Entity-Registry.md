@@ -693,7 +693,6 @@ StartupEvents.registry('entity_type', event => {
 </details>
 
 
-
 ## Exclusive Methods
 **Please note that some methods are not shared between the builders.**
 
@@ -842,7 +841,9 @@ StartupEvents.registry('entity_type', event => {
 ```
 </details>
 
+
 # **Full Projectile Entity Example**
+
 <details>
 <summary>Full Projectile Entity Example Usage</summary>
 ```javascript
@@ -930,4 +931,5 @@ StartupEvents.registry('entity_type', event => {
         })
 })
 ```
+
 </details>
