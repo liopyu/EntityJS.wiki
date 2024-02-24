@@ -12,7 +12,9 @@ EntityJS provides powerful tools for controlling entity spawning in your Minecra
 
 ## Example of `spawnPlacement`
 
-The following example demonstrates how to use the `spawnPlacement` **Startup Script** to customize entity spawning:
+The following example demonstrates how to use the `spawnPlacement` **Startup Script** to customize entity spawning.
+
+This is more useful for editing existing spawns with more precision with the use of the predicates:
 
 ```javascript
 //spawnPlacement Startup Script
@@ -52,7 +54,9 @@ This script showcases various functionalities of the spawnPlacement feature, inc
 
 ## Example of `biomeSpawns`
 
-To add or remove entity spawns in specific biomes, use the following **Server Script**:
+To add or remove entity spawns in specific biomes, use the following **Server Script**.
+
+This event is meant for simple additions and removals of biome spawns with no predicate conditions.
 
 ```js
 //biomeSpawns Server Script
