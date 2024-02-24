@@ -691,6 +691,7 @@ StartupEvents.registry('entity_type', event => {
 ```
 
 </details>
+^Open At Your Own Risk.
 
 **Please note that some methods are not shared between the builders.**
 
