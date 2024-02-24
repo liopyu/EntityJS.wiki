@@ -23,11 +23,11 @@ StartupEvents.registry('entity_type', event => {
      * - Arrow Builder for creating custom arrows.
      * - Projectile builder for creating custom projectiles.
      */
-    event.create('liolib:bat', 'entityjs:living') // LivingEntity Builder
-    event.create('sasuke', 'entityjs:mob') // PathfinderMob Builder
-    event.create('wyrm', 'entityjs:animal') // AgeableMob Builder
-    event.create('arrow', "entityjs:arrow") // Arrow Builder
-    event.create('projectile', "entityjs:projectile") // Projectile builder
+    event.create('liolib:bat', 'entityjs:living') // LivingEntity Builder (model/texture included)
+    event.create('sasuke', 'entityjs:mob') // PathfinderMob Builder (model/texture included)
+    event.create('wyrm', 'entityjs:animal') // AgeableMob Builder (model/texture included)
+    event.create('arrow', "entityjs:arrow") // Arrow Builder (model/texture included)
+    event.create('projectile', "entityjs:projectile") // Projectile builder (model/texture included)
 })
 ```
 
