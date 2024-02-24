@@ -519,6 +519,7 @@ StartupEvents.registry('entity_type', event => {
          * All methods below return void meaning they don't require a set return value to function.
          * These mostly are similar to KubeJS' normal events where you may do things on certain events your entities call!
          */
+        //top
 
         .tickLeash(context => {
             const { player, entity } = context
@@ -544,17 +545,8 @@ StartupEvents.registry('entity_type', event => {
         .aiStep(entity => {
             // Custom logic to be executed during the living entity's AI step
             // Access information about the entity
-            const aabb = entity.getBoundingBox().inflate(8.0); // Inflate the bounding box by 8 blocks
-            // Get entities within the inflated bounding box
-            const nearbyEntities = entity.level.getEntitiesWithin(aabb);
-            // Iterate over nearby entities
-            nearbyEntities.forEach(nearbyEntity => {
-                // Check if the entity is a player and close to the entity
-                if (nearbyEntity.type == 'player' && nearbyEntity.distanceToEntity(entity) < 5) {
-                    // Apply fire effect to the player
-                    nearbyEntity.setRemainingFireTicks(20); // Adjust the duration of fire as needed
-                }
-            });
+            if (entity.age % 100 != 0) return
+            console.log(`${entity} just had an ai step!`)
         })
         .ate(entity => {
             // Log a message when the entity eats something
@@ -626,7 +618,6 @@ StartupEvents.registry('entity_type', event => {
             // Log the ID of the item picked up by the entity
             console.log(context.itemEntity.id)
         })
-        //top
         .onLeaveCombat(entity => {
             // Log a message when the entity leaves combat
             console.log(`${entity} just left combat!`)
@@ -647,7 +638,6 @@ StartupEvents.registry('entity_type', event => {
             // Log a message when the entity is removed from the world
             console.log(`${entity} was just removed from the world!`)
         })
-        //bottom
         .onSpawnChildFromBreeding(context => {
             // Log a message when the entity breeds with another entity
             console.log(`${context.entity} mated with ${context.mate}! *blush*`)
@@ -690,6 +680,7 @@ StartupEvents.registry('entity_type', event => {
         })
         .onInteract(context => global.interact(context))
 })
+
 /**
  *
  * @param {Internal.ContextUtils$MobInteractContext} context
