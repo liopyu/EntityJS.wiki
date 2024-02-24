@@ -30,8 +30,8 @@ Key Features:
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
-
     event.create('arrow', 'entityjs:arrow')
+
         /**
          * One-Off values set at the startup of the game.
          */
@@ -136,7 +136,7 @@ StartupEvents.registry('entity_type', event => {
                 entity.remove();
             }
         })
-})
+});
 ```
 
 </details>
@@ -147,7 +147,6 @@ StartupEvents.registry('entity_type', event => {
 <summary>Full Projectile Entity Example Usage</summary>
 
 ```javascript
-
 StartupEvents.registry('entity_type', event => {
     event.create('projectile', 'entityjs:projectile')
         /**
@@ -229,7 +228,7 @@ StartupEvents.registry('entity_type', event => {
             // Custom lerping behavior, for example, teleporting the arrow to a new position
             entity.teleportTo(x, y, z);
         })
-})
+});
 ```
 
 </details>
