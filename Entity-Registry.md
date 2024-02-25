@@ -695,7 +695,7 @@ global.interact = context => {
 
 
 
-## Exclusive Methods
+# Exclusive Methods
 **Please note that some methods are not shared between the builders.**
 
 Methods which are exclusive to the Animal builder:
