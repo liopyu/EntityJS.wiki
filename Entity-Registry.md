@@ -20,7 +20,7 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 
 *More To Come...*
 
-## Builder Types:
+# Builder Types:
 
 ```js
 // Entity Registration Example (models/textures included)
@@ -39,7 +39,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('projectile', "entityjs:projectile") // Projectile builder 
 })
 ```
-# **Full Animal Entity Example**
+## **Full Animal Entity Example**
 <details>
 <summary>Full Animal Entity Example Usage</summary>
 
