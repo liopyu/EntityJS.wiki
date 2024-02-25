@@ -8,7 +8,6 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 
 - **Dynamic Entity Creation:** Define custom entities on the fly using JavaScript scripts.
 - **Builder Options:** Access various builder options to specify entity types and behaviors.
-- **Flexible Configuration:** Customize entity attributes, AI, and appearance to match your gameplay vision.
 - **Integration with LioLib:** Utilize Geckolib 4 fork for advanced animations and visual effects.
 
 # Builder Types:
