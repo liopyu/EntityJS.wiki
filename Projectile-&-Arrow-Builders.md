@@ -130,7 +130,7 @@ StartupEvents.registry('entity_type', event => {
          * One-Off values set at the startup of the game.
          */
 
-        .setKnockback(5) // Set knockback to 5
+        .setKnockback(5) // Set the punch enchantment knockback to 5
         .setBaseDamage(8) // Set base damage to 8
         .clientTrackingRange(8) // Set client tracking range to 8
         .isAttackable(true) // Make the arrow attackable
