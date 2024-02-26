@@ -70,7 +70,7 @@ StartupEvents.registry('entity_type', event => {
         .fallSounds("minecraft:entity.generic.small_fall", "minecraft:entity.generic.large_fall")
         .fireImmune(false)
         .followLeashSpeed(1.5)
-        .getAmbientSound("minecraft:entity.zombie.ambient")
+        .setAmbientSound("minecraft:entity.zombie.ambient")
         .mainArm("left")
         .mobType('undead')
         //rideableUnderWater is depricated in 1.20+
@@ -725,7 +725,7 @@ StartupEvents.registry('entity_type', event => {
         .fallSounds("minecraft:entity.generic.small_fall", "minecraft:entity.generic.large_fall")
         .fireImmune(false)
         .followLeashSpeed(1.5)
-        .getAmbientSound("minecraft:entity.zombie.ambient")
+        .setAmbientSound("minecraft:entity.zombie.ambient")
         .mainArm("left")
         .mobType('undead')
         .saves(true)
@@ -1372,7 +1372,7 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 - .canFireProjectileWeaponPredicate
 - .canFireProjectileWeapon
 - .ate
-- .getAmbientSound
+- .setAmbientSound
 - .canHoldItem
 - .shouldDespawnInPeaceful
 - .isPersistenceRequired
