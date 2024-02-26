@@ -813,7 +813,7 @@ StartupEvents.registry('entity_type', event => {
         .fallSounds("minecraft:entity.generic.small_fall", "minecraft:entity.generic.large_fall")
         .fireImmune(false)
         .followLeashSpeed(1.5)
-        .getAmbientSound("minecraft:entity.zombie.ambient")
+        .setAmbientSound("minecraft:entity.zombie.ambient")
         .mainArm("left")
         .mobType('undead')
         .saves(true)
