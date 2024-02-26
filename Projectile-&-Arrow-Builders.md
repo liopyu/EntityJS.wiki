@@ -26,7 +26,7 @@ Key Features:
 
 # **Full Projectile Entity Example**
 <details>
-<summary>Full Projectile Entity Example Usage 1.19.2</summary>
+<summary>1.19.2</summary>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
@@ -118,7 +118,7 @@ StartupEvents.registry('entity_type', event => {
 </details>
 
 <details>
-<summary>Full Projectile Entity Example Usage 1.20.1</summary>
+<summary>1.20.1</summary>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
@@ -212,7 +212,7 @@ StartupEvents.registry('entity_type', event => {
 # **Full Arrow Entity Example**
 
 <details>
-<summary>Full Arrow Entity Example Usage 1.19.2</summary>
+<summary>1.19.2</summary>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
@@ -339,7 +339,7 @@ StartupEvents.registry('entity_type', event => {
 </details>
 
 <details>
-<summary>Full Arrow Entity Example Usage 1.20.1</summary>
+<summary>1.20.1</summary>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
