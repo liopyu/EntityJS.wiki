@@ -53,7 +53,6 @@ StartupEvents.registry('entity_type', event => {
         .immuneTo("minecraft:stone", "minecraft:dirt")
         .canSpawnFarFromPlayer(true)
         .clientTrackingRange(20)
-        .getBreedOffspring("minecraft:cow")
         .mobCategory('monster')
         .setRenderType("solid")
         .sized(1, 1)
@@ -118,6 +117,11 @@ StartupEvents.registry('entity_type', event => {
                 event.thenLoop('idle');
             }
             return true;
+        })
+        .setBreedOffspring(context => {
+            const { entity, mate, level } = context
+            // Use the context to return a ResourceLocation of an entity to spawn when the entity mates
+            return 'minecraft:cow' //Some Resourcelocation representing the entity to spawn.
         })
         .render(context => {
             // Define logic to render the entity
@@ -856,7 +860,7 @@ StartupEvents.registry('entity_type', event => {
             }
             return true;
         })
-        .getBreedOffspring(context => {
+        .setBreedOffspring(context => {
             const { entity, mate, level } = context
             // Use the context to return a ResourceLocation of an entity to spawn when the entity mates
             return 'minecraft:cow' //Some Resourcelocation representing the entity to spawn.
@@ -1440,7 +1444,7 @@ global.interact = context => {
 **Please note that some methods are not shared between the builders.**
 
 Methods which are exclusive to the Animal builder:
-- .getBreedOffspring
+- .setBreedOffspring
 - .isFood
 - .isFoodPredicate
 - .canBreed
