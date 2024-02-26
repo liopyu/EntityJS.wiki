@@ -73,6 +73,7 @@ StartupEvents.registry('entity_type', event => {
         .getAmbientSound("minecraft:entity.zombie.ambient")
         .mainArm("left")
         .mobType('undead')
+        //rideableUnderWater is depricated in 1.20+
         .rideableUnderWater(true)
         .saves(true)
         .setSoundVolume(0.5)
@@ -97,24 +98,24 @@ StartupEvents.registry('entity_type', event => {
         /**
          * These methods below require a set return value, if the value does not match the required result
          * it will automatically default to the super method in the entity builder and output an error in logs>kubejs>startup.log.
-         * 
+         *
          * Remember all callback functions are also able to be live-edited with global events!
-         * 
-         * Example: 
+         *
+         * Example:
          * global.interact = context => {
          *  if (context.player.isShiftKeyDown()) return InteractionResult.FAIL
          *      context.player.startRiding(context.entity);
          *  return InteractionResult.sidedSuccess(context.entity.level.isClientSide());
          * }
-         * 
+         *
          * .onInteract(context => global.interact(context)) // Reload this with /kubejs reload startup_scripts
          */
 
         .addAnimationController('exampleController', 1, event => {
             if (event.entity.hurtTime > 0) {
-                event.thenLoop('spawn');
+                event.thenPlayAndHold('spawn');
             } else {
-                event.thenPlayAndHold('idle');
+                event.thenLoop('idle');
             }
             return true;
         })
@@ -165,7 +166,7 @@ StartupEvents.registry('entity_type', event => {
             // Define logic to calculate and return the block speed factor for the entity
             // Use information about the LivingEntity provided by the context.
             const age = entity.age;
-            const maxAge = 5000;
+            const maxAge = 5000; // Assuming the maximum age is 5000
 
             // Custom logic to calculate block speed factor based on entity's age
             const factor = age < maxAge ? 1.0 : 0.5; // Reduce speed factor for older entities
@@ -217,6 +218,7 @@ StartupEvents.registry('entity_type', event => {
             // For example, allow dimension change only for entities with a specific tag.
             return entity.tags.contains("dimension_changer");
         })
+        //canCutCorner is depricated in 1.20+
         .canCutCorner(context => {
             // Custom logic to determine if the entity can cut corners based on the provided context.
             // For example, only allow cutting corners for certain block path types with high malus like lava and water.
@@ -482,7 +484,7 @@ StartupEvents.registry('entity_type', event => {
         .shouldRiderFaceForward(context => {
             // Define the conditions for the rider to face forward
             // Use information about the player entity provided by the context.
-            return context.player.experienceLevel >= 10 // Only face forward if the player's experience level is 10 or greater 
+            return context.player.experienceLevel >= 10 // Only face forward if the player's experience level is 10 or greater
         })
         .shouldStayCloseToLeashHolder(entity => {
             // Custom logic to determine whether the entity should stay close to its leash holder.
