@@ -44,6 +44,9 @@ StartupEvents.registry('entity_type', event => {
         .renderOffset(0, 0, 0)
         .renderScale(1, 1, 1)
         .updateInterval(3)
+        //Setting .noItem() here will result in the builder skipping the item build altogether
+        //Since the builder registers the item automatically this is the only way to prevent an item from being created here.
+        //.noItem()
 
         /**
         * These methods below require a set return value, if the value does not match the required result
@@ -136,6 +139,9 @@ StartupEvents.registry('entity_type', event => {
         .renderOffset(0, 0, 0)
         .renderScale(1, 1, 1)
         .updateInterval(3)
+        //Setting .noItem() here will result in the builder skipping the item build altogether
+        //Since the builder registers the item automatically this is the only way to prevent an item from being created here.
+        //.noItem()
 
         /**
         * These methods below require a set return value, if the value does not match the required result
@@ -228,6 +234,9 @@ StartupEvents.registry('entity_type', event => {
         .isAttackable(true) // Make the arrow attackable
         .sized(1, 1) // Set size of arrow entity to 1x1
         .updateInterval(3) // Set update interval to 3 ticks
+        //Setting .noItem() here will result in the builder skipping the item build altogether
+        //Since the builder registers the item automatically this is the only way to prevent an item from being created here.
+        //.noItem()
         .defaultHitGroundSoundEvent("minecraft:entity.arrow.hit") // Set default hit ground sound event
         .setWaterInertia(1) // Set water inertia to 1
         .mobCategory('misc') // Set mob category to 'misc'
@@ -355,6 +364,9 @@ StartupEvents.registry('entity_type', event => {
         .isAttackable(true) // Make the arrow attackable
         .sized(1, 1) // Set size of arrow entity to 1x1
         .updateInterval(3) // Set update interval to 3 ticks
+        //Setting .noItem() here will result in the builder skipping the item build altogether
+        //Since the builder registers the item automatically this is the only way to prevent an item from being created here.
+        //.noItem()
         .defaultHitGroundSoundEvent("minecraft:entity.arrow.hit") // Set default hit ground sound event
         .setWaterInertia(1) // Set water inertia to 1
         .mobCategory('misc') // Set mob category to 'misc'
