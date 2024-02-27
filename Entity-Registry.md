@@ -72,7 +72,7 @@ StartupEvents.registry('entity_type', event => {
         .setAmbientSound("minecraft:entity.zombie.ambient")
         .mainArm("left")
         .mobType('undead')
-        //rideableUnderWater is depricated in 1.20+
+        //rideableUnderWater is deprecated in 1.20+
         .rideableUnderWater(true)
         .saves(true)
         .setSoundVolume(0.5)
@@ -222,7 +222,7 @@ StartupEvents.registry('entity_type', event => {
             // For example, allow dimension change only for entities with a specific tag.
             return entity.tags.contains("dimension_changer");
         })
-        //canCutCorner is depricated in 1.20+
+        //canCutCorner is deprecated in 1.20+
         .canCutCorner(context => {
             // Custom logic to determine if the entity can cut corners based on the provided context.
             // For example, only allow cutting corners for certain block path types with high malus like lava and water.
@@ -1477,6 +1477,6 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 - .isPersistenceRequired
 - .meleeAttackRangeSqr
 
-Methods Depricated in 1.20.1:
+Methods Deprecated in 1.20.1:
 - .canCutCorner
 - .rideableUnderWater 
