@@ -518,6 +518,9 @@ StartupEvents.registry('entity_type', event => {
             // Adjust walk target value based on the block below, is usually Grass Block in Vanilla
             return blockBelow.is(Blocks.AZALEA_LEAVES) ? 10 : levelReader.getPathfindingCostFromLightLevels(pos);
         })
+        .canCollideWith(context => {
+            return true //Some Boolean value determining whether the entity may collid with another
+        })
 
         /**
          * All methods below return void meaning they don't require a set return value to function.
@@ -1254,6 +1257,9 @@ StartupEvents.registry('entity_type', event => {
 
             // Adjust walk target value based on the block below, is usually Grass Block in Vanilla
             return blockBelow.is(Blocks.AZALEA_LEAVES) ? 10 : levelReader.getPathfindingCostFromLightLevels(pos);
+        })
+        .canCollideWith(context => {
+            return true //Some Boolean value determining whether the entity may collid with another
         })
 
         /**
