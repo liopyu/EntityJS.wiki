@@ -26,6 +26,8 @@ Explanation:
 
 This simple example demonstrates how to set up a basic animation controller to manage animations for an entity. You can expand upon this foundation to create more complex animation behaviors and sequences as needed.
 
+---
+
 ### Setting Up Triggerable Animations
 
 Triggerable animations provide a way to dynamically play animations based on specific events or conditions. Here's how you can set up triggerable animations for the "wyrm" entity type:
