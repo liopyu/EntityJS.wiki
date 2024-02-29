@@ -39,8 +39,8 @@ StartupEvents.registry('entity_type', event => {
             // Add triggerable animation named "spawning" with loop type "default"
             event.addTriggerableAnimation('spawn', 'spawning', 'default');
             
-            // Play "idle" animation if the entity is moving and not already playing a triggered animation
-            if (event.isMoving() && !event.controller.isPlayingTriggeredAnimation()) {
+            // Play "idle" animation if the entity is moving
+            if (event.isMoving()) {
                 event.thenPlay("idle");
             }
             return true; // Indicate successful animation setup
@@ -56,8 +56,31 @@ Explanation:
 - Within the `addAnimationController` method, a new animation controller named "exampleController1" is added to the "wyrm" entity type.
 - The `translationTicksLength` is set to 5, defining the transition duration between animations.
 - A triggerable animation named "spawning" is added using the `addTriggerableAnimation` method, specifying the animation's identifier, name, and loop type ("default").
-- If the entity is moving and not already playing a triggered animation, the "idle" animation is played.
+- If the entity is moving the "idle" animation is played.
 - Additionally, when the entity jumps (`onLivingJump` event), the "spawning" animation is triggered.
 
 This example demonstrates how to set up and utilize triggerable animations to create dynamic and responsive animation behavior for entities.
 
+### Simplified Triggerable Animation Setup
+
+For simpler instantiation of triggerable animations without the need for live editing or predicate conditions, you can use the `addTriggerableAnimationController` method. Here's how you can set it up for the "wyrm" entity type:
+
+```javascript
+StartupEvents.registry('entity_type', event => {
+    event.create('wyrm', 'entityjs:animal')
+        .addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once')
+        .onLivingJump(entity => {
+            entity.triggerAnimation('exampleController', 'spawning');
+        });
+});
+```
+
+Explanation:
+- The `addTriggerableAnimationController` method is used to add an animation controller specifically for a triggerable animation.
+- In this example:
+  - The animation controller named "exampleController" is added to the "wyrm" entity type.
+  - It has a `translationTicksLength` of 5, defining the transition duration between animations.
+  - A triggerable animation named "spawn" is added with the identifier "spawning" and a loop type of "play_once".
+- When the entity jumps (`onLivingJump` event), the "spawning" animation is triggered using the `triggerAnimation` method.
+
+This approach simplifies the setup process, allowing you to quickly incorporate triggerable animations into your entity's behavior.
