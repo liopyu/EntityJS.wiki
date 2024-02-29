@@ -61,21 +61,20 @@ Explanation:
 
 This example demonstrates how to set up and utilize triggerable animations to create dynamic and responsive animation behavior for entities.
 
-### Simplified Triggerable Animation Setup
+### Universally Triggerable Animation Setup
 
-For simpler instantiation of triggerable animations without the need for live editing or predicate conditions, you can use the `addTriggerableAnimationController` method. Here's how you can set it up for the "wyrm" entity type:
+For a more universal instantiation of triggerable animations which can be called anywhere needed even outside of the entity's methods, you can use the `addTriggerableAnimationController` method. Here's how you can set it up for the "wyrm" entity type:
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
     event.create('wyrm', 'entityjs:animal')
         .addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once')
-        .onLivingJump(entity => {
-            entity.triggerAnimation('exampleController', 'spawning');
-        });
 });
 ```
-This also works in normal built-in KubeJS events such as the `EntityEvents.hurt` server script.
+With this method you can call the triggerAnimation anywhere which will work in normal built-in KubeJS events such as the `EntityEvents.hurt` event.
+
 (Callable from both the server as well as the client)
+
 ```javascript
 EntityEvents.hurt('kubejs:wyrm',event => {
 event.entity.triggerAnimation('exampleController', 'spawning');
@@ -88,6 +87,4 @@ Explanation:
   - The animation controller named "exampleController" is added to the "wyrm" entity type.
   - It has a `translationTicksLength` of 5, defining the transition duration between animations.
   - A triggerable animation named "spawn" is added with the identifier "spawning" and a loop type of "play_once".
-- When the entity jumps (`onLivingJump` event), the "spawning" animation is triggered using the `triggerAnimation` method.
-
-This approach simplifies the setup process, allowing you to quickly incorporate triggerable animations into your entity's behavior.
+- When the entity is hurt in the `EntityEvents.hurt` event, the "spawning" animation is triggered using the `triggerAnimation` method.
