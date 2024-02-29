@@ -74,6 +74,12 @@ StartupEvents.registry('entity_type', event => {
         });
 });
 ```
+This also works in normal built-in KubeJS events such as the `EntityEvents.hurt` server script!
+```javascript
+EntityEvents.hurt('kubejs:wyrm',event => {
+event.entity.triggerAnimation('exampleController', 'spawning');
+})
+```
 
 Explanation:
 - The `addTriggerableAnimationController` method is used to add an animation controller specifically for a triggerable animation.
