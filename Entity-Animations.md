@@ -74,7 +74,8 @@ StartupEvents.registry('entity_type', event => {
         });
 });
 ```
-This also works in normal built-in KubeJS events such as the `EntityEvents.hurt` server script!
+This also works in normal built-in KubeJS events such as the `EntityEvents.hurt` server script.
+(Callable from both the server as well as the client)
 ```javascript
 EntityEvents.hurt('kubejs:wyrm',event => {
 event.entity.triggerAnimation('exampleController', 'spawning');
