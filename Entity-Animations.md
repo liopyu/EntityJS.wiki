@@ -55,7 +55,7 @@ StartupEvents.registry('entity_type', event => {
 Explanation:
 - Within the `addAnimationController` method, a new animation controller named "exampleController1" is added to the "wyrm" entity type.
 - The `translationTicksLength` is set to 5, defining the transition duration between animations.
-- A triggerable animation named "spawning" is added using the `addTriggerableAnimation` method, specifying the animation's identifier, name, and loop type ("default").
+- A triggerable animation named "spawn" is added using the `addTriggerableAnimation` method, specifying the animation's name, trigger identifier, and loop type ("default").
 - If the entity is moving the "idle" animation is played.
 - Additionally, when the entity jumps (`onLivingJump` event), the "spawning" animation is triggered.
 
