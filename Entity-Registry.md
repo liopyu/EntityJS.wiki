@@ -526,7 +526,6 @@ StartupEvents.registry('entity_type', event => {
          * All methods below return void meaning they don't require a set return value to function.
          * These mostly are similar to KubeJS' normal events where you may do things on certain events your entities call!
          */
-        //top
 
         .tickLeash(context => {
             const { player, entity } = context
@@ -1181,7 +1180,6 @@ StartupEvents.registry('entity_type', event => {
          * All methods below return void meaning they don't require a set return value to function.
          * These mostly are similar to KubeJS' normal events where you may do things on certain events your entities call!
          */
-        //top
 
         .tickLeash(context => {
             const { player, entity } = context
