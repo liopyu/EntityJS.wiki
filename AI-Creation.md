@@ -26,7 +26,7 @@ These events enable creators to create dynamic and immersive entity behaviors in
 //addGoalSelectors Server Script
 EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
     let Player = Java.loadClass('net.minecraft.world.entity.player.Player')
-    //You have the ability to add pre built goals like so to your entity. (with more to come!)
+    //You have the ability to add pre built goals like so to your entity. (some of many)
     e.panic(1, 0.5)
     e.floatSwim(1)
     e.meleeAttack(4, 1, true)
