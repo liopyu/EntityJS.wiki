@@ -708,9 +708,8 @@ StartupEvents.registry('entity_type', event => {
  * @returns
  */
 global.interact = context => {
-    if (context.player.isShiftKeyDown()) return InteractionResult.FAIL
+    if (context.player.isShiftKeyDown()) return
     context.player.startRiding(context.entity);
-    return InteractionResult.sidedSuccess(context.entity.level.isClientSide());
 }
 ```
 
@@ -1375,9 +1374,8 @@ StartupEvents.registry('entity_type', event => {
  * @returns
  */
 global.interact = context => {
-    if (context.player.isShiftKeyDown()) return InteractionResult.FAIL
+    if (context.player.isShiftKeyDown()) return
     context.player.startRiding(context.entity);
-    return InteractionResult.sidedSuccess(context.entity.level.isClientSide());
 }
 ```
 
