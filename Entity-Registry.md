@@ -47,7 +47,7 @@ StartupEvents.registry('entity_type', event => {
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
-    event.create('wyrm', 'entityjs:animal')
+    event.create('wyrm', 'entityjs:tamable')
         /**
          * One-Off values set at the startup of the game.
          */
@@ -83,6 +83,15 @@ StartupEvents.registry('entity_type', event => {
         .setSwimSplashSound("minecraft:entity.generic.splash")
         .setWaterSlowDown(0.6)
         .shouldDespawnInPeaceful(true)
+        .mountJumpingEnabled(true)
+	.tamableFood([
+	    'minecraft:diamond',
+	    Ingredient.of("minecraft:bedrock")
+	])
+        .isFood([
+            'minecraft:diamond',
+            Ingredient.of("minecraft:apple")
+        ])
         .isFood([
             'minecraft:diamond',
             Ingredient.of("minecraft:apple")
@@ -376,6 +385,10 @@ StartupEvents.registry('entity_type', event => {
             // Check if the entity is flapping based on cosine values
             return f1 <= -0.3 && f >= -0.3;
         })
+	.tamableFoodPredicate(context => {
+	    const { entity, item } = context
+	    return item.id == 'minecraft:carrot' // Return true if the player's current itemstack will tame the mob.
+	})
         .isFoodPredicate(context => {
             // Custom logic to determine if the entity item stack is considered as food.
             // Access information about the item stack using the provided context.
@@ -708,7 +721,7 @@ global.interact = context => {
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
-    event.create('wyrm', 'entityjs:animal')
+    event.create('wyrm', 'entityjs:tamable')
         /**
          * One-Off values set at the startup of the game.
          */
@@ -742,6 +755,11 @@ StartupEvents.registry('entity_type', event => {
         .setSwimSplashSound("minecraft:entity.generic.splash")
         .setWaterSlowDown(0.6)
         .shouldDespawnInPeaceful(true)
+        .mountJumpingEnabled(true)
+	.tamableFood([
+	    'minecraft:diamond',
+	    Ingredient.of("minecraft:bedrock")
+	])
         .isFood([
             'minecraft:diamond',
             Ingredient.of("minecraft:apple")
@@ -1030,6 +1048,10 @@ StartupEvents.registry('entity_type', event => {
             // Check if the entity is flapping based on cosine values
             return f1 <= -0.3 && f >= -0.3;
         })
+	.tamableFoodPredicate(context => {
+	    const { entity, item } = context
+	    return item.id == 'minecraft:carrot' // Return true if the player's current itemstack will tame the mob.
+	})
         .isFoodPredicate(context => {
             // Custom logic to determine if the entity item stack is considered as food.
             // Access information about the item stack using the provided context.
@@ -1391,6 +1413,10 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 - .shouldDespawnInPeaceful
 - .isPersistenceRequired
 - .meleeAttackRangeSqr
+
+Methods that are exclusive to the TamableMob builder:
+- .tamableFood
+- .tamableFoodPredicate
 
 Methods Deprecated in 1.20.1:
 - .canCutCorner
