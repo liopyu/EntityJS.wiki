@@ -29,12 +29,14 @@ StartupEvents.registry('entity_type', event => {
      * - LivingEntity Builder for creating living entities.
      * - PathfinderMob Builder for creating mobs with pathfinding abilities.
      * - AgeableMob Builder for creating ageable mobs like animals.
+     * - TamableMob Builder for creating tamable animals.
      * - Arrow Builder for creating custom arrows.
      * - Projectile builder for creating custom projectiles.
      */
-    event.create('liolib:bat', 'entityjs:living') // LivingEntity Builder
+    event.create('bat', 'entityjs:living') // LivingEntity Builder
     event.create('sasuke', 'entityjs:mob') // PathfinderMob Builder 
     event.create('wyrm', 'entityjs:animal') // AgeableMob Builder
+    event.create('dragon', 'entityjs:tamable') // TamableMob Builder
     event.create('arrow', "entityjs:arrow") // Arrow Builder 
     event.create('projectile', "entityjs:projectile") // Projectile builder 
 })
