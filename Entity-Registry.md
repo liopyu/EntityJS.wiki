@@ -699,6 +699,14 @@ StartupEvents.registry('entity_type', event => {
             // Heal the entity when struck by lightning
             context.entity.heal(15)
         })
+        .onTamed(entity => {
+	    // Do stuff when the entity is tamed.
+	    })
+	.tameOverride(context => {
+	    const { entity, player } = context
+	    // Mimic the vanilla way of setting the uuid when the entity is tamed.
+	    entity.setOwnerUUID(player.getUUID());
+	})
         .onInteract(context => global.interact(context))
 })
 
@@ -1365,6 +1373,14 @@ StartupEvents.registry('entity_type', event => {
             // Heal the entity when struck by lightning
             context.entity.heal(15)
         })
+        .onTamed(entity => {
+	    // Do stuff when the entity is tamed.
+	    })
+	.tameOverride(context => {
+	    const { entity, player } = context
+	    // Mimic the vanilla way of setting the uuid when the entity is tamed.
+	    entity.setOwnerUUID(player.getUUID());
+	})
         .onInteract(context => global.interact(context))
 })
 
