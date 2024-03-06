@@ -22,7 +22,6 @@ These events enable creators to create dynamic and immersive entity behaviors in
 # Add Goal Selectors
 
 ```javascript
-
 //addGoalSelectors Server Script
 EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
     let Player = Java.loadClass('net.minecraft.world.entity.player.Player')
@@ -34,8 +33,49 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
     e.waterAvoidingRandomStroll(5, 0.4, 0.8)
     e.lookAtEntity(6, Player, 8, 0.8, false)
     e.randomLookAround(7)
-})
+    //You may also make customized goals with the customGoal builder like so
+    e.customGoal(
+        'follow_behind_target', // Name of the custom goal
+        1, // Priority of the goal
+        /** @param {Internal.PathfinderMob} mob **/mob => { // Predicate for canUse()
+            // Determines if the entity can use this goal
+            return true
+        },
+        /** @param {Internal.PathfinderMob} mob **/mob => { // Predicate for canContinueToUse()
+            // Determines if the entity can continue using this goal
+            return true
+        },
+        true, // Whether the custom goal is interruptible
+        /** @param {Internal.PathfinderMob} mob **/mob => { // Start function
+            if (mob.target != null) {
+                let target = mob.target.block;
+                let angle = Math.atan2(mob.z - target.z, mob.x - target.x);
+                let distance = 2.0;
+                let x = target.x + Math.cos(angle + Math.PI) * distance;
+                let z = target.z + Math.sin(angle + Math.PI) * distance;
+                mob.getNavigation().moveTo(x, target.y, z, 1.0);
+            }
+        },
+        /** @param {Internal.PathfinderMob} mob **/mob => { // Stop function
+            // Stop moving
+            mob.getNavigation().stop();
+        },
+        true, // Whether the custom goal requires an update every tick
+        /** @param {Internal.PathfinderMob} mob **/mob => { // Tick function
+            if (mob.target != null) {
 
+                let target = mob.target.block;
+                // Calculate the position behind the target
+                let angle = Math.atan2(mob.z - target.z, mob.x - target.x);
+                let distance = 2.0;
+                let x = target.x + Math.cos(angle + Math.PI) * distance;
+                let z = target.z + Math.sin(angle + Math.PI) * distance;
+                // Update the navigation to move towards the position behind the target
+                mob.getNavigation().moveTo(x, target.y, z, 1.0);
+            }
+        }
+    );
+})
 ```
 
 
