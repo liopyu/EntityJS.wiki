@@ -63,7 +63,6 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
         true, // Whether the custom goal requires an update every tick
         /** @param {Internal.PathfinderMob} mob **/mob => { // Tick function
             if (mob.target != null) {
-
                 let target = mob.target.block;
                 // Calculate the position behind the target
                 let angle = Math.atan2(mob.z - target.z, mob.x - target.x);
