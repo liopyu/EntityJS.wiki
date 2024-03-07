@@ -1,4 +1,4 @@
-### Iron's Spells Mobs Registration Script
+### Iron's Spells Mob Registration Script
 This script showcases the dynamic registration of entities capable of casting spells from the [Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) using the KubeJS addon, [KubeJS Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/kubejs-irons-spells).
 
 ```javascript
