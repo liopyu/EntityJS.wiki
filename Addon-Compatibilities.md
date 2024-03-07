@@ -11,6 +11,6 @@ StartupEvents.registry('entity_type', event => {
 })
 ```
 
-#### Description:
+Description:
   
 - **Entity Type Registration**: Registers a new entity type, "wyrm", associated with spellcasting capabilities.
