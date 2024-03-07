@@ -2,12 +2,18 @@
 This script showcases the dynamic registration of entities capable of casting spells from the [Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) using the KubeJS addon, [KubeJS Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/kubejs-irons-spells).
 
 ```javascript
+//Loading the Spell Registry class for later use in the living jump method.
+let SpellRegistry = Java.loadClass('io.redspace.ironsspellbooks.api.registry.SpellRegistry')
+
+//Register the spellcasting entity
 StartupEvents.registry('entity_type', event => {
     event.create('wyrm', 'irons_spells_js:spellcasting')
         .onCancelledCast(entity => {
             //Execute code when the entity stops casting it's spell
             console.log('Cancelled spellcasting')
         })
+        //Cast a spell for example when the entity jumps
+        .onLivingJump(entity => entity.initiateCastSpell(SpellRegistry.BLOOD_SLASH_SPELL.get(), 1))
 })
 ```
   
