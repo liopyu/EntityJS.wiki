@@ -113,9 +113,8 @@ StartupEvents.registry('entity_type', event => {
          *
          * Example:
          * global.interact = context => {
-         *  if (context.player.isShiftKeyDown()) return InteractionResult.FAIL
+         *  if (context.player.isShiftKeyDown()) return
          *      context.player.startRiding(context.entity);
-         *  return InteractionResult.sidedSuccess(context.entity.level.isClientSide());
          * }
          *
          * .onInteract(context => global.interact(context)) // Reload this with /kubejs reload startup_scripts
@@ -788,9 +787,8 @@ StartupEvents.registry('entity_type', event => {
          *
          * Example:
          * global.interact = context => {
-         *  if (context.player.isShiftKeyDown()) return InteractionResult.FAIL
+         *  if (context.player.isShiftKeyDown()) return
          *      context.player.startRiding(context.entity);
-         *  return InteractionResult.sidedSuccess(context.entity.getLevel().isClientSide());
          * }
          *
          * .onInteract(context => global.interact(context)) // Reload this with /kubejs reload startup_scripts
