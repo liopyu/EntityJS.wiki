@@ -8,6 +8,28 @@ EntityJS provides powerful tools for controlling entity spawning in your Minecra
 - **Spawn Rates**: Set the frequency at which entities spawn within specified conditions. Adjust spawn rates to control the density of entities in different areas of your world.
 
 - **Spawn Locations**: Specify where entities can spawn by defining spawn zones or regions. You can restrict spawning to specific biomes, dimensions, or custom-defined areas.
+## Example of `biomeSpawns`
+
+To add or remove entity spawns in specific biomes, use the following **Server Script**.
+
+This event is meant for simple additions and removals of biome spawns with no predicate conditions.
+
+```js
+//biomeSpawns Server Script
+EntityJSEvents.biomeSpawns(event => {
+    //Adds a spawn to the given entity type in the given biomes
+    event.addSpawn('kubejs:sasuke', ['#minecraft:is_overworld'], 20, 3, 5)
+    event.addSpawn('kubejs:wyrm', ['#minecraft:is_overworld'], 20, 3, 5)
+    event.addSpawn('minecraft:wither_skeleton', ['#minecraft:is_overworld'], 20, 3, 5)
+
+    //Removes the given entity type spawns from the given biomes
+    event.removeSpawn('minecraft:zombie', ['#minecraft:is_overworld'])
+})
+```
+
+***Even though this is a Server Script it still requires a full game restart for changes to take effect!***
+
+---
 
 ## Example of `spawnPlacement`
 
@@ -49,25 +71,3 @@ EntityJSEvents.spawnPlacement(event => {
 });
 ```
 This script showcases various functionalities of the spawnPlacement feature, including adding spawn conditions, applying logical predicates, and replacing existing spawn rules for specific entity types.
-
-
-## Example of `biomeSpawns`
-
-To add or remove entity spawns in specific biomes, use the following **Server Script**.
-
-This event is meant for simple additions and removals of biome spawns with no predicate conditions.
-
-```js
-//biomeSpawns Server Script
-EntityJSEvents.biomeSpawns(event => {
-    //Adds a spawn to the given entity type in the given biomes
-    event.addSpawn('kubejs:sasuke', ['#minecraft:is_overworld'], 20, 3, 5)
-    event.addSpawn('kubejs:wyrm', ['#minecraft:is_overworld'], 20, 3, 5)
-    event.addSpawn('minecraft:wither_skeleton', ['#minecraft:is_overworld'], 20, 3, 5)
-
-    //Removes the given entity type spawns from the given biomes
-    event.removeSpawn('minecraft:zombie', ['#minecraft:is_overworld'])
-})
-```
-
-***Even though this is a Server Script it still requires a full game restart for changes to take effect!***
