@@ -15,6 +15,7 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 - **LivingEntity Builder:** Used for creating living entities with basic attributes and behaviors.
 - **PathfinderMob Builder:** Enables the creation of mobs with pathfinding abilities for navigation.
 - **AgeableMob Builder:** Specifically tailored for creating ageable mobs like animals, capable of growing and breeding.
+- **TamableMob Builder:** Has capabilities of a tamable mob, also doubling as a neutral animal.
 - **Arrow Builder:** Allows the customization of arrows, including projectile behavior and visual effects.
 - **Projectile Builder:** Provides the flexibility to define custom projectiles with specific characteristics and behaviors.
 
