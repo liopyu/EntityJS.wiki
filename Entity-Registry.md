@@ -133,6 +133,30 @@ StartupEvents.registry('entity_type', event => {
             // Use the context to return a ResourceLocation of an entity to spawn when the entity mates
             return 'minecraft:cow' //Some Resourcelocation representing the entity to spawn.
         })
+        .addPartEntity("head", 1, 1, builder => {
+            // Adds an additional hitbox to the entity with builder support
+            builder
+                .isPickable(true)
+                .onPartHurt(context => {
+                    const { entity, part, source, amount } = context
+                    // Custom logic for determining how the parts of the entity should relay damage
+                    // To the entity. For example, only have the part named "head" relay damage to the entity
+                    entity.attack(source, amount)
+                    console.log("source: " + source + " amount: " + amount + " part name: " + part.name)
+                })
+        })
+        .aiStep(entity => {
+            // Custom logic to be executed during the living entity's AI step
+            // Access information about the entity
+            // Tick the previously registered part entity/hitbox to be 1 square y-offset to the entity
+            entity.tickPart("head", 0, 1, 0)
+        })
+        .createNavigation(context => {
+            const { entity, level } = context
+            // Use the new EntityJSUtils binding to create different path navigations
+            // Returning WallClimberNavigation here will allow the entity to path-find up walls like spiders
+            return EntityJSUtils.createWallClimberNavigation(entity, level) // Return some path navigation
+        })
         .render(context => {
             // Define logic to render the entity
             if (context.entity.isBaby()) {
@@ -562,12 +586,6 @@ StartupEvents.registry('entity_type', event => {
             // Attack the target entity with a damage value of 1
             context.target.attack(1);
         })
-        .aiStep(entity => {
-            // Custom logic to be executed during the living entity's AI step
-            // Access information about the entity
-            if (entity.age % 100 != 0) return
-            console.log(`${entity} just had an ai step!`)
-        })
         .ate(entity => {
             // Log a message when the entity eats something
             console.log(`${entity.type} just ate!`)
@@ -806,6 +824,30 @@ StartupEvents.registry('entity_type', event => {
             const { entity, mate, level } = context
             // Use the context to return a ResourceLocation of an entity to spawn when the entity mates
             return 'minecraft:cow' //Some Resourcelocation representing the entity to spawn.
+        })
+        .addPartEntity("head", 1, 1, builder => {
+            // Adds an additional hitbox to the entity with builder support
+            builder
+                .isPickable(true)
+                .onPartHurt(context => {
+                    const { entity, part, source, amount } = context
+                    // Custom logic for determining how the parts of the entity should relay damage
+                    // To the entity. For example, only have the part named "head" relay damage to the entity
+                    entity.attack(source, amount)
+                    console.log("source: " + source + " amount: " + amount + " part name: " + part.name)
+                })
+        })
+        .aiStep(entity => {
+            // Custom logic to be executed during the living entity's AI step
+            // Access information about the entity
+            // Tick the previously registered part entity/hitbox to be 1 square y-offset to the entity
+            entity.tickPart("head", 0, 1, 0)
+        })
+        .createNavigation(context => {
+            const { entity, level } = context
+            // Use the new EntityJSUtils binding to create different path navigations
+            // Returning WallClimberNavigation here will allow the entity to path-find up walls like spiders
+            return EntityJSUtils.createWallClimberNavigation(entity, level) // Return some path navigation
         })
         .render(context => {
             // Define logic to render the entity
