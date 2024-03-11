@@ -140,8 +140,8 @@ StartupEvents.registry('entity_type', event => {
                 .onPartHurt(context => {
                     const { entity, part, source, amount } = context
                     // Custom logic for determining how the parts of the entity should relay damage
-                    // To the entity. For example, only have the part named "head" relay damage to the entity
-                    entity.attack(source, amount)
+                    // To the entity. For example, relay double the damage to the entity when this hitbox is hit
+                    entity.attack(source, amount * 2)
                     console.log("source: " + source + " amount: " + amount + " part name: " + part.name)
                 })
         })
@@ -832,8 +832,8 @@ StartupEvents.registry('entity_type', event => {
                 .onPartHurt(context => {
                     const { entity, part, source, amount } = context
                     // Custom logic for determining how the parts of the entity should relay damage
-                    // To the entity. For example, only have the part named "head" relay damage to the entity
-                    entity.attack(source, amount)
+                    // To the entity. For example, relay double the damage to the entity when this hitbox is hit
+                    entity.attack(source, amount * 2)
                     console.log("source: " + source + " amount: " + amount + " part name: " + part.name)
                 })
         })
