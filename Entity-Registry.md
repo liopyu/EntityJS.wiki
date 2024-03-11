@@ -1273,12 +1273,6 @@ StartupEvents.registry('entity_type', event => {
             // Attack the target entity with a damage value of 1
             context.target.attack(1);
         })
-        .aiStep(entity => {
-            // Custom logic to be executed during the living entity's AI step
-            // Access information about the entity
-            if (entity.age % 100 != 0) return
-            console.log(`${entity} just had an ai step!`)
-        })
         .ate(entity => {
             // Log a message when the entity eats something
             console.log(`${entity.type} just ate!`)
