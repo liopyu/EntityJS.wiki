@@ -75,8 +75,6 @@ StartupEvents.registry('entity_type', event => {
         .setAmbientSound("minecraft:entity.zombie.ambient")
         .mainArm("left")
         .mobType('undead')
-        //rideableUnderWater is deprecated in 1.20+
-        .rideableUnderWater(true)
         .saves(true)
         .setSoundVolume(0.5)
         .setSummonable(true)
@@ -256,12 +254,6 @@ StartupEvents.registry('entity_type', event => {
             // Use information about the LivingEntity provided by the context.
             // For example, allow dimension change only for entities with a specific tag.
             return entity.tags.contains("dimension_changer");
-        })
-        //canCutCorner is deprecated in 1.20+
-        .canCutCorner(context => {
-            // Custom logic to determine if the entity can cut corners based on the provided context.
-            // For example, only allow cutting corners for certain block path types with high malus like lava and water.
-            return context.blockPathType.malus == 8;
         })
         .canDisableShield(entity => {
             // Define the conditions to check if the entity can disable its shield
@@ -1466,7 +1458,3 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 Methods that are exclusive to the TamableMob builder:
 - .tamableFood
 - .tamableFoodPredicate
-
-Methods Deprecated in 1.20.1:
-- .canCutCorner
-- .rideableUnderWater 
