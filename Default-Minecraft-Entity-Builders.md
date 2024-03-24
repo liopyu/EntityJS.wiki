@@ -1,8 +1,5 @@
 These builders for various Minecraft mobs come with the flexibility to enable or disable the built-in goals and behaviors associated with each mob. Goals and behaviors define the actions and AI logic that the mobs perform in the game world.
 
-The option to enable or disable these built-in goals and behaviors allows for fine-tuning the behavior of mobs according to specific preferences or gameplay requirements. For example, enabling certain goals like attacking players or breeding behavior can make mobs more aggressive or interactive, while disabling them can make mobs passive or less responsive.
-
-By providing this capability to enable or disable goals and behaviors, these builders offer greater customization and control over how mobs behave in the game world, allowing modders and players to tailor the gameplay experience to their liking.
 
 ```js
 // Entity Registration Example (models/textures included)
