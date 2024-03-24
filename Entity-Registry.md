@@ -26,7 +26,7 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 # Builder Types:
 
 ```js
-// Entity Registration Example (models/textures included)
+// Entity Registration Example (models/textures included for 'kubejs:wyrm', 'kubejs:sasuke', 'kubejs:arrow', 'kubejs:projectile')
 StartupEvents.registry('entity_type', event => {
     /**
      * - LivingEntity Builder for creating living entities.
