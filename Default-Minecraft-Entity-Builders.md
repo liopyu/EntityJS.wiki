@@ -2,7 +2,7 @@ These builders for various Minecraft mobs come with the flexibility to enable or
 
 
 ```js
-// Entity Registration Example (models/textures/animations not included however Blockbench CEM Entity Plugin
+// Entity Registration Example (models/textures not included however Blockbench CEM Entity Plugin
 // can provide these.)
 StartupEvents.registry('entity_type', event => {
     event.create('custom_zombie', 'minecraft:zombie') // Basic Zombie Entity
