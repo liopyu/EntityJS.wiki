@@ -16,8 +16,10 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 - **PathfinderMob Builder:** Enables the creation of mobs with pathfinding abilities for navigation.
 - **AgeableMob Builder:** Specifically tailored for creating ageable mobs like animals, capable of growing and breeding.
 - **TamableMob Builder:** Has capabilities of a tamable mob, also doubling as a neutral animal.
-- **Arrow Builder:** Allows the customization of arrows, including projectile behavior and visual effects.
-- **Projectile Builder:** Provides the flexibility to define custom projectiles with specific characteristics and behaviors.
+- **Arrow Builder:** Allows the customization of arrows.
+- **Projectile Builder:** Provides the flexibility to define custom projectiles.
+- **Water Entity Builder:** Builder for creating water animals.
+- **Non-Living Entity Builder:** Builder for creating basic non living entities.
 
 *More To Come...*
 
@@ -33,6 +35,8 @@ StartupEvents.registry('entity_type', event => {
      * - TamableMob Builder for creating tamable animals.
      * - Arrow Builder for creating custom arrows.
      * - Projectile builder for creating custom projectiles.
+     * - Water Entity Builder for creating water animals.
+     * - Non Living Entity Builder for creating basic non living entities.
      */
     event.create('bat', 'entityjs:living') // LivingEntity Builder
     event.create('sasuke', 'entityjs:mob') // PathfinderMob Builder 
@@ -40,6 +44,8 @@ StartupEvents.registry('entity_type', event => {
     event.create('dragon', 'entityjs:tamable') // TamableMob Builder
     event.create('arrow', "entityjs:arrow") // Arrow Builder 
     event.create('projectile', "entityjs:projectile") // Projectile builder 
+    event.create('serpent', "entityjs:watercreature") // Water Animal Builder
+    event.create('armor_stand', "entityjs:nonliving") // Non-Living Entity Builder
 })
 ```
 ## **Full Animal Entity Example**
