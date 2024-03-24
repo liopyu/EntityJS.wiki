@@ -1452,7 +1452,6 @@ Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder
 - .walkTargetValue
 - .tickLeash
 - .shouldStayCloseToLeashHolder
-- .canCutCorner
 - .onTargetChanged
 - .canFireProjectileWeaponPredicate
 - .canFireProjectileWeapon
