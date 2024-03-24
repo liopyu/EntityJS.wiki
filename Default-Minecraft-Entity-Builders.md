@@ -60,8 +60,8 @@ StartupEvents.registry('entity_type', event => {
             item.playSoundOverride(null, "ambient.basalt_deltas.additions", "ambient", 1, 1)
         })
         .getItem(entity => {
-            // Defaults to the item created in the builder, if .noItem() is used to disable the item's automatic creation it will default
-            // To minecraft's eye of ender.
+            // Defaults to the item created in the builder, if .noItem() is used to disable the item's automatic 
+            // creation it will default to minecraft's eye of ender.
             // Use information about the entity provided by the context.
             return Item.of('minecraft:eye_of_ender')// Some ItemStack
         })
