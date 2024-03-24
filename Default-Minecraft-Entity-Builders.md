@@ -12,7 +12,8 @@ StartupEvents.registry('entity_type', event => {
     event.create('custom_blaze', 'minecraft:blaze') // Basic Blaze Entity
     event.create('custom_boat', 'minecraft:boat') // Basic Boat Entity
     event.create('custom_cat', 'minecraft:cat') // Basic Cat Entity
-    event.create('custom_camel', 'minecraft:camel') // Basic Camel Entity (1.20.1+)
+    //Camel is 1.20.1+
+    event.create('custom_camel', 'minecraft:camel') // Basic Camel Entity 
     event.create('custom_chicken', 'minecraft:chicken') // Basic Chicken Entity
     event.create('custom_cow', 'minecraft:cow') // Basic Cow Entity
     event.create('custom_creeper', 'minecraft:creeper') // Basic Creeper Entity
