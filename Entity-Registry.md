@@ -606,9 +606,10 @@ StartupEvents.registry('entity_type', event => {
             // Teleport the entity slightly above its current position when added to the world
             entity.teleportTo(entity.level.dimension, entity.x, entity.y + 1, entity.z, 1, 1)
         })
-        .onBlockedByShield(entity => {
-            // Log a message when the entity is blocked by a shield
-            console.log(`${entity} Get blocked!`)
+        .onBlockedByShield(context => {
+            const {entity, target} = context
+            // Log a message when the target is blocked by a shield
+            console.log(`${target} Get blocked!`)
         })
         .onClientRemoval(entity => {
             // Log a message when the entity is removed on the client side
@@ -1295,9 +1296,10 @@ StartupEvents.registry('entity_type', event => {
             let path = entity.getLevel().dimension.path
             entity.teleportTo(`${namespace}:${path}`, entity.x, entity.y + 1, entity.z, 1, 1)
         })
-        .onBlockedByShield(entity => {
-            // Log a message when the entity is blocked by a shield
-            console.log(`${entity} Get blocked!`)
+        .onBlockedByShield(context => {
+            const {entity, target} = context
+            // Log a message when the target is blocked by a shield
+            console.log(`${target} Get blocked!`)
         })
         .onClientRemoval(entity => {
             // Log a message when the entity is removed on the client side
