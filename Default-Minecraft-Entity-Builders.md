@@ -2,7 +2,7 @@ These builders for various Minecraft mobs come with the flexibility to enable or
 
 
 ```js
-// Entity Registration Example (models/textures included)
+// Entity Registration Example (models/textures/animations not included however Blockbench has an option for these.)
 StartupEvents.registry('entity_type', event => {
     event.create('custom_zombie', 'minecraft:zombie') // Basic Zombie Entity
     event.create('custom_allay', 'minecraft:allay') // Basic AllayEntity
