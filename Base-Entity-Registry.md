@@ -241,6 +241,10 @@ StartupEvents.registry('entity_type', event => {
             const maxPassengers = 4; // Assuming a maximum of 4 passengers
             return context.entity.getPassengers().size() < maxPassengers;
         })
+        .isAlliedTo(context => {
+            const { entity, target } = context
+            return target.type == 'minecraft:blaze'
+        })
         .canAttack(context => {
             // Define conditions to check if the entity can attack the targetEntity
             // Use information about the LivingEntity provided by the context.
@@ -935,6 +939,10 @@ StartupEvents.registry('entity_type', event => {
             // For example, check if the entity is not already carrying too many passengers.
             const maxPassengers = 4; // Assuming a maximum of 4 passengers
             return context.entity.getPassengers().size() < maxPassengers;
+        })
+        .isAlliedTo(context => {
+            const { entity, target } = context
+            return target.type == 'minecraft:blaze'
         })
         .canAttack(context => {
             // Define conditions to check if the entity can attack the targetEntity
