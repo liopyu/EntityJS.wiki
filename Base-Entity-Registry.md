@@ -163,11 +163,19 @@ StartupEvents.registry('entity_type', event => {
             return EntityJSUtils.createWallClimberNavigation(entity, level) // Return some path navigation
         })
         .render(context => {
-            // Define logic to render the entity
+            // Define core logic to render the entity (recommended to use .scaleModelForRender instead)
             if (context.entity.isBaby()) {
                 return context.poseStack.scale(0.5, 0.5, 0.5); // Scale down if the entity is a baby
             }
             return context.poseStack; // Otherwise, keep the default pose stack
+        })
+        .modelSize(2, 3)
+        .scaleModelForRender(context => {
+            // Define logic to render the entity without changing core logic such as hitbox rendering
+            const { entity, widthScale, heightScale, poseStack, model, isReRender, partialTick, packedLight, packedOverlay } = context
+            if (entity.hurtTime > 0) {
+                poseStack.scale(0.5, 0.5, 0.5)
+            }
         })
         .jumpBoostPower(entity => {
             //Sets the jump boost power for the entity when they have the jump boost effect applied
@@ -850,11 +858,19 @@ StartupEvents.registry('entity_type', event => {
             return EntityJSUtils.createWallClimberNavigation(entity, level) // Return some path navigation
         })
         .render(context => {
-            // Define logic to render the entity
+            // Define core logic to render the entity (recommended to use .scaleModelForRender instead)
             if (context.entity.isBaby()) {
                 return context.poseStack.scale(0.5, 0.5, 0.5); // Scale down if the entity is a baby
             }
             return context.poseStack; // Otherwise, keep the default pose stack
+        })
+        .modelSize(2, 3)
+        .scaleModelForRender(context => {
+            // Define logic to render the entity without changing core logic such as hitbox rendering
+            const { entity, widthScale, heightScale, poseStack, model, isReRender, partialTick, packedLight, packedOverlay } = context
+            if (entity.hurtTime > 0) {
+                poseStack.scale(0.5, 0.5, 0.5)
+            }
         })
         .jumpBoostPower(entity => {
             //Sets the jump boost power for the entity when they have the jump boost effect applied
