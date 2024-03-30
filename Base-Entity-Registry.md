@@ -48,7 +48,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('armor_stand', "entityjs:nonliving") // Non-Living Entity Builder
 })
 ```
-## **Full Animal Entity Example**
+## **Full TamableMob Entity Example**
 <details>
 <summary>Full Animal Entity Example Usage 1.19.2</summary>
 
