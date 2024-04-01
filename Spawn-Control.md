@@ -27,7 +27,7 @@ EntityJSEvents.biomeSpawns(event => {
 })
 ```
 
-***Even though this is a Server Script it still requires a full game restart for changes to take effect!***
+***Even though this is a Server Script it still requires a full world restart for changes to take effect!***
 
 ---
 
