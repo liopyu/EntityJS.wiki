@@ -737,6 +737,10 @@ StartupEvents.registry('entity_type', event => {
 	    // Mimic the vanilla way of setting the uuid when the entity is tamed.
 	    entity.setOwnerUUID(player.getUUID());
 	})
+	//Default vanilla implimentation of tickDeath removes the entity from the world after 20 ticks
+	/*.tickDeath(entity => {
+	    // Override the tickDeath method in the entity
+	})*/
         .onInteract(context => global.interact(context))
 })
 
@@ -1442,6 +1446,10 @@ StartupEvents.registry('entity_type', event => {
 	    // Mimic the vanilla way of setting the uuid when the entity is tamed.
 	    entity.setOwnerUUID(player.getUUID());
 	})
+	//Default vanilla implimentation of tickDeath removes the entity from the world after 20 ticks
+	/*.tickDeath(entity => {
+	    // Override the tickDeath method in the entity
+	})*/
         .onInteract(context => global.interact(context))
 })
 
