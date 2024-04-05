@@ -65,6 +65,7 @@ StartupEvents.registry('entity_type', event => {
         .mobCategory('monster')
         .setRenderType("solid")
         .sized(1, 1)
+        .modelSize(2, 3)
         .updateInterval(3)
         .repositionEntityAfterLoad(true)
         .isPersistenceRequired(true)
@@ -169,7 +170,6 @@ StartupEvents.registry('entity_type', event => {
             }
             return context.poseStack; // Otherwise, keep the default pose stack
         })
-        .modelSize(2, 3)
         .scaleModelForRender(context => {
             // Define logic to render the entity without changing core logic such as hitbox rendering
             const { entity, widthScale, heightScale, poseStack, model, isReRender, partialTick, packedLight, packedOverlay } = context
@@ -768,6 +768,7 @@ StartupEvents.registry('entity_type', event => {
         .mobCategory('monster')
         .setRenderType("solid")
         .sized(1, 1)
+        .modelSize(2, 3)
         .updateInterval(3)
         .repositionEntityAfterLoad(true)
         .isPersistenceRequired(true)
@@ -868,7 +869,6 @@ StartupEvents.registry('entity_type', event => {
             }
             return context.poseStack; // Otherwise, keep the default pose stack
         })
-        .modelSize(2, 3)
         .scaleModelForRender(context => {
             // Define logic to render the entity without changing core logic such as hitbox rendering
             const { entity, widthScale, heightScale, poseStack, model, isReRender, partialTick, packedLight, packedOverlay } = context
