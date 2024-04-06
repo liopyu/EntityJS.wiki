@@ -1,7 +1,6 @@
 ### Iron's Spells Mob Registration Script
 This script showcases the dynamic registration of entities capable of casting spells from the [Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) using the KubeJS addon, [KubeJS Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/kubejs-irons-spells).
 
-(Due to package changes in newer EntityJS versions, KJSIron's Spells 1.1.2 and below requires EntityJS *1.20.1-0.0.8/1.19.2-0.0.9* and below)
 ```javascript
 //Register the spellcasting entity
 StartupEvents.registry('entity_type', event => {
