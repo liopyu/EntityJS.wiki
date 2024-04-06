@@ -111,7 +111,12 @@ StartupEvents.registry('entity_type', event => {
             'minecraft:bow',
             'minecraft:crossbow'
         ])
-
+        .newGeoLayer(builder => {
+        // New render layers like what the exploding Creeper or the Wither has
+            /*builder.textureResource(entity => {
+                return "kubejs:textures/entity/sasuke.png"
+            })*/
+        })
         /**
          * These methods below require a set return value, if the value does not match the required result
          * it will automatically default to the super method in the entity builder and output an error in logs>kubejs>startup.log.
@@ -815,7 +820,12 @@ StartupEvents.registry('entity_type', event => {
             'minecraft:bow',
             'minecraft:crossbow'
         ])
-
+        .newGeoLayer(builder => {
+        // New render layers like what the exploding Creeper or the Wither has
+            /*builder.textureResource(entity => {
+                return "kubejs:textures/entity/sasuke.png"
+            })*/
+        })
         /**
          * These methods below require a set return value, if the value does not match the required result
          * it will automatically default to the super method in the entity builder and output an error in logs>kubejs>startup.log.
