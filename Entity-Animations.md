@@ -88,3 +88,14 @@ Explanation:
   - It has a `translationTicksLength` of 5, defining the transition duration between animations.
   - A triggerable animation named "spawn" is added with the identifier "spawning" and a loop type of "play_once".
 - When the entity is hurt in the `EntityEvents.hurt` event, the "spawning" animation is triggered using the `triggerAnimation` method.
+
+### File structure for Geckolib entities:
+
+**Animations**
+``assets>modname>animations>entity>mobname.animation.json``
+
+**Geo Model**
+``assets>modname>geo>entity>mobname.geo.json``
+
+**Texture**
+``assets>modname>textures>entity>mobname.png``
