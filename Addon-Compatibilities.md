@@ -15,3 +15,20 @@ StartupEvents.registry('entity_type', event => {
 ```
   
 - **Entity Type Registration**: Registers a new entity type, "wyrm", associated with spellcasting capabilities.
+
+## MrCrayfish's Gun Mod Compatibility
+
+This script demonstrates how to integrate compatibility with MrCrayfish's Gun Mod by registering a new entity type, "mymissile", associated with the "missile" entity from the mod. This uses geckolib/liolib model/texture/geo files as any other geo entity would giving you full geckolib animation/model support.
+
+### Script:
+```javascript
+StartupEvents.registry("entity_type", event => {
+    event.create("mymissile", "cgm:missile")
+        .onHitEntity(context => {
+            // Execute code when the missile hits an entity
+            console.log(context.entity);
+        })
+        .setWeapon("minecraft:diamond")
+        .explosionEnabled(true);
+});
+```
