@@ -18,17 +18,16 @@ StartupEvents.registry('entity_type', event => {
 
 ## MrCrayfish's Gun Mod Compatibility
 
-This script demonstrates how to integrate compatibility with MrCrayfish's Gun Mod by registering a new entity type, "mymissile", associated with the "missile" entity from the mod. This uses geckolib/liolib model/texture/geo files as any other geo entity would giving you full geckolib animation/model support.
+This script demonstrates how to integrate compatibility with MrCrayfish's Gun Mod by registering a new entity type, "mymissile", associated with the "ammo" entity from the mod. This uses geckolib/liolib model/texture/geo files as any other geo entity would giving you full geckolib animation/model support.
 
 ### Script:
 ```javascript
 StartupEvents.registry("entity_type", event => {
-    event.create("mymissile", "cgm:missile")
+    event.create("mymissile", "cgm:ammo")
         .onHitEntity(context => {
-            // Execute code when the missile hits an entity
+            // Execute code when the ammo hits an entity
             console.log(context.entity);
         })
-        .setWeapon("minecraft:diamond")
         .explosionEnabled(true);
 });
 ```
