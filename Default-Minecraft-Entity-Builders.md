@@ -30,6 +30,8 @@ StartupEvents.registry('entity_type', event => {
     event.create('custom_panda', 'minecraft:panda') // Basic Panda Entity
     event.create('custom_parrot', 'minecraft:parrot') // Basic Parrot Entity
     event.create('custom_eye_of_ender', 'minecraft:eye_of_ender') // Basic Eye of Ender Entity
+    event.create('custom_wither', 'minecraft:wither') // Basic Wither Entity
+    event.create('custom_piglin', 'minecraft:piglin') // Basic Piglin Entity
 })
 ```
 
