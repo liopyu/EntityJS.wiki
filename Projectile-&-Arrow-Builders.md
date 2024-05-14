@@ -267,8 +267,8 @@ StartupEvents.registry('entity_type', event => {
             return "kubejs:textures/entity/projectiles/arrow.png"
         })
         .setDamageFunction(entity => {
-            // Custom damage function based on the entity's health
-            return entity.getHealth() > 10; // Only deal damage if entity's health is above 10
+            // Custom damage function based off the arrow entity
+            return true
         })
         .canHitEntity(entity => {
             // Custom condition to determine if the arrow can hit a specific entity
@@ -397,8 +397,8 @@ StartupEvents.registry('entity_type', event => {
             return "kubejs:textures/entity/projectiles/arrow.png"
         })
         .setDamageFunction(entity => {
-            // Custom damage function based on the entity's health
-            return entity.getHealth() > 10; // Only deal damage if entity's health is above 10
+            // Custom damage function based off the arrow entity
+            return true
         })
         .canHitEntity(entity => {
             // Custom condition to determine if the arrow can hit a specific entity
