@@ -662,6 +662,10 @@ StartupEvents.registry('entity_type', event => {
             // Place a gold ore block below the entity when it flaps
             entity.block.down.set('minecraft:gold_ore')
         })
+        .positionRider(context => {
+            const {entity, passenger} = context
+            // Position the entity with the entity.setPos() method
+        })
         .onHurt(context => {
             // Log the amount of damage received by the entity
             console.log(context.damageAmount)
@@ -1374,6 +1378,10 @@ StartupEvents.registry('entity_type', event => {
         .onFlap(entity => {
             // Place a gold ore block below the entity when it flaps
             entity.block.down.set('minecraft:gold_ore')
+        })
+        .positionRider(context => {
+            const {entity, passenger, moveFunction} = context
+            // Position the entity with the moveFunction() method
         })
         .onHurt(context => {
             // Log the amount of damage received by the entity
