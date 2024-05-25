@@ -554,10 +554,6 @@ StartupEvents.registry('entity_type', event => {
             // Return true to show the vehicle health, false otherwise
             return !entity.isFallFlying(); //Only show vehicle's health to the player if the vehicle is fall flying
         })
-        .spawnPlacement('on_ground', 'world_surface', (entitypredicate, levelaccessor, spawntype, blockpos, randomsource) => {
-            if (levelaccessor.level.getBiome(blockpos) == 'minecraft:plains') return true;
-            return false
-        })
         .visibilityPercent(context => {
             // Define logic to calculate and return the visibility percentage for the targetEntity
             // Use information about the Entity provided by the context.
@@ -1267,10 +1263,6 @@ StartupEvents.registry('entity_type', event => {
             // Determine whether to show the vehicle health for the living entity
             // Return true to show the vehicle health, false otherwise
             return !entity.isFallFlying(); //Only show vehicle's health to the player if the vehicle is fall flying
-        })
-        .spawnPlacement('on_ground', 'world_surface', (entitypredicate, levelaccessor, spawntype, blockpos, randomsource) => {
-            if (levelaccessor.getLevel().getBiome(blockpos) == 'minecraft:plains') return true;
-            return false
         })
         .visibilityPercent(context => {
             // Define logic to calculate and return the visibility percentage for the targetEntity
