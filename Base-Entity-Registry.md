@@ -58,7 +58,6 @@ StartupEvents.registry('entity_type', event => {
         /**
          * One-Off values set at the startup of the game.
          */
-        .biomeSpawn(['minecraft:plains'], 5, 1, 3)
         .immuneTo("minecraft:stone", "minecraft:dirt")
         .canSpawnFarFromPlayer(true)
         .clientTrackingRange(20)
@@ -333,12 +332,6 @@ StartupEvents.registry('entity_type', event => {
             // Allow taking items only if the living entity is not null and the item stack is not empty.
             return context.entity !== null && !context.itemStack.isEmpty();
         })
-        .canTrample(context => {
-            // Define conditions for the entity to be allowed to trample
-            // Use information about the CanTrampleContext provided by the context.
-            // Allow trampling only if the entity is falling from a significant height.
-            return context.fallDistance > 3;
-        })
         .dampensVibrations(entity => {
             // Determine whether the living entity dampens vibrations
             // Return true if the entity dampens vibrations, false otherwise
@@ -539,15 +532,6 @@ StartupEvents.registry('entity_type', event => {
             // Define logic to determine whether the entity should drop loot
             // Use information about the LivingEntity provided by the context.
             return !entity.isBaby(); //Only drop loot if they're an adult
-        })
-        .shouldRiderFaceForward(context => {
-            // Define the conditions for the rider to face forward
-            // Use information about the player entity provided by the context.
-            return context.player.experienceLevel >= 10 // Only face forward if the player's experience level is 10 or greater
-        })
-        .shouldStayCloseToLeashHolder(entity => {
-            // Custom logic to determine whether the entity should stay close to its leash holder.
-            return entity.isBaby() ? true : entity.aggressive ? false : false;
         })
         .showVehicleHealth(entity => {
             // Determine whether to show the vehicle health for the living entity
@@ -771,7 +755,6 @@ StartupEvents.registry('entity_type', event => {
         /**
          * One-Off values set at the startup of the game.
          */
-        .biomeSpawn(['minecraft:plains'], 5, 1, 3)
         .immuneTo("minecraft:stone", "minecraft:dirt")
         .canSpawnFarFromPlayer(true)
         .clientTrackingRange(20)
@@ -1042,12 +1025,6 @@ StartupEvents.registry('entity_type', event => {
             // Allow taking items only if the living entity is not null and the item stack is not empty.
             return context.entity !== null && !context.itemStack.isEmpty();
         })
-        .canTrample(context => {
-            // Define conditions for the entity to be allowed to trample
-            // Use information about the CanTrampleContext provided by the context.
-            // Allow trampling only if the entity is falling from a significant height.
-            return context.fallDistance > 3;
-        })
         .dampensVibrations(entity => {
             // Determine whether the living entity dampens vibrations
             // Return true if the entity dampens vibrations, false otherwise
@@ -1249,15 +1226,6 @@ StartupEvents.registry('entity_type', event => {
             // Define logic to determine whether the entity should drop loot
             // Use information about the LivingEntity provided by the context.
             return !entity.isBaby(); //Only drop loot if they're an adult
-        })
-        .shouldRiderFaceForward(context => {
-            // Define the conditions for the rider to face forward
-            // Use information about the player entity provided by the context.
-            return context.player.experienceLevel >= 10 // Only face forward if the player's experience level is 10 or greater
-        })
-        .shouldStayCloseToLeashHolder(entity => {
-            // Custom logic to determine whether the entity should stay close to its leash holder.
-            return entity.isBaby() ? true : entity.aggressive ? false : false;
         })
         .showVehicleHealth(entity => {
             // Determine whether to show the vehicle health for the living entity
@@ -1479,33 +1447,44 @@ global.interact = context => {
 # Exclusive Methods
 **Please note that some methods are not shared between the builders.**
 
-Methods which are exclusive to the Animal builder:
-- .setBreedOffspring
-- .isFood
-- .isFoodPredicate
-- .canBreed
-- .canMate
-- .spawnChildFromBreeding
+# Methods Exclusive to Forge
+- `shouldStayCloseToLeashHolder`
+- `shouldRiderFaceForward`
+- `canTrample`
+- `biomeSpawn`
+- `spawnPlacement`
 
-Methods that are exclusive to the Animal/Mob builder(not in LivingEntity builder):
-- .removeWhenFarAway
-- .followLeashSpeed
-- .ambientSoundInterval
-- .myRidingOffset
-- .canJump
-- .walkTargetValue
-- .tickLeash
-- .shouldStayCloseToLeashHolder
-- .onTargetChanged
-- .canFireProjectileWeaponPredicate
-- .canFireProjectileWeapon
-- .ate
-- .setAmbientSound
-- .canHoldItem
-- .shouldDespawnInPeaceful
-- .isPersistenceRequired
-- .meleeAttackRangeSqr
+# Methods Exclusive to the Animal Builder
 
-Methods that are exclusive to the TamableMob builder:
-- .tamableFood
-- .tamableFoodPredicate
+- `.setBreedOffspring`
+- `.isFood`
+- `.isFoodPredicate`
+- `.canBreed`
+- `.canMate`
+- `.spawnChildFromBreeding`
+
+# Methods Exclusive to the Animal/Mob Builder (Not in LivingEntity Builder)
+
+- `.removeWhenFarAway`
+- `.followLeashSpeed`
+- `.ambientSoundInterval`
+- `.myRidingOffset`
+- `.canJump`
+- `.walkTargetValue`
+- `.tickLeash`
+- `.shouldStayCloseToLeashHolder`
+- `.onTargetChanged`
+- `.canFireProjectileWeaponPredicate`
+- `.canFireProjectileWeapon`
+- `.ate`
+- `.setAmbientSound`
+- `.canHoldItem`
+- `.shouldDespawnInPeaceful`
+- `.isPersistenceRequired`
+- `.meleeAttackRangeSqr`
+
+# Methods Exclusive to the TamableMob Builder
+
+- `.tamableFood`
+- `.tamableFoodPredicate`
+
