@@ -45,7 +45,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('arrow', "entityjs:arrow") // Arrow Builder 
     event.create('projectile', "entityjs:projectile") // Projectile builder 
     event.create('serpent', "entityjs:watercreature") // Water Animal Builder
-    event.create('armor_stand', "entityjs:nonliving") // Non-Living Entity Builder
+    event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
 })
 ```
 ## **Full TamableMob Entity Example**
