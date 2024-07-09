@@ -102,6 +102,8 @@ StartupEvents.registry('entity_type', event => {
             'minecraft:diamond',
             Ingredient.of("minecraft:apple")
         ])
+        // .noEggItem() // Disables automatic egg item creation
+        //Customize egg item
         .eggItem(item => {
             item.backgroundColor(0);
             item.highlightColor(0);
@@ -795,6 +797,8 @@ StartupEvents.registry('entity_type', event => {
             'minecraft:diamond',
             Ingredient.of("minecraft:apple")
         ])
+        // .noEggItem() // Disables automatic egg item creation
+        //Customize egg item
         .eggItem(item => {
             item.backgroundColor(0);
             item.highlightColor(0);
