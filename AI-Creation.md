@@ -1,7 +1,7 @@
 
 **AI Customization Events Overview:**
 
-The AI customization events in EntityJS offer tools for shaping entity behaviors in Minecraft.
+The AI customization events in EntityJS offers adding/removing goals from any existing entity type as well as modifying entity brain logic.
 
 Key Events:
 
@@ -63,6 +63,14 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
             })
         }
     )
+    let $PanicGoal = Java.loadClass("net.minecraft.world.entity.ai.goal.PanicGoal")
+    // e.removeAllGoals() //Removes all goalSelector Goals
+    e.removeGoal($PanicGoal)
+    e.removeGoals(context => {
+        const { goal, entity } = context
+        console.log(e.entity.server.tickCount)
+        return goal.getClass() == $PanicGoal
+    })
 })
 ```
 
@@ -70,7 +78,6 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 # Add Goals
 
 ```javascript
-
 //addGoals Server Script
 EntityJSEvents.addGoals("kubejs:wyrm", event => {
     let Cow = Java.loadClass('net.minecraft.world.entity.animal.Cow')
@@ -85,6 +92,14 @@ EntityJSEvents.addGoals("kubejs:wyrm", event => {
      * the $BreedGoal for example will only work with AgeableMob instanced entities.
      */
     event.arbitraryTargetGoal(2, entity => new $BreedGoal(entity, 1))
+    let $PanicGoal = Java.loadClass("net.minecraft.world.entity.ai.goal.PanicGoal")
+    // e.removeAllGoals() //Removes all targetSelector goals
+    e.removeGoal($PanicGoal)
+    e.removeGoals(context => {
+        const { goal, entity } = context
+        console.log(e.entity.server.tickCount)
+        return goal.getClass() == $PanicGoal
+    })
 })
 
 ```
