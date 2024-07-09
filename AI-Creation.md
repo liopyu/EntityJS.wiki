@@ -1,7 +1,7 @@
 
 **AI Customization Events Overview:**
 
-The AI customization events in EntityJS offers adding/removing goals from any existing entity type as well as modifying entity brain logic.
+The AI customization events in EntityJS offers adding/removing goals from any existing Mob entity as well as modifying any living entity brain logic.
 
 Key Events:
 
