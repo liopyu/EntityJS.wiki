@@ -93,11 +93,10 @@ EntityJSEvents.addGoals("kubejs:wyrm", event => {
      */
     event.arbitraryTargetGoal(2, entity => new $BreedGoal(entity, 1))
     let $PanicGoal = Java.loadClass("net.minecraft.world.entity.ai.goal.PanicGoal")
-    // e.removeAllGoals() //Removes all targetSelector goals
-    e.removeGoal($PanicGoal)
-    e.removeGoals(context => {
+    // event.removeAllGoals() //Removes all targetSelector goals
+    event.removeGoal($PanicGoal)
+    event.removeGoals(context => {
         const { goal, entity } = context
-        console.log(e.entity.server.tickCount)
         return goal.getClass() == $PanicGoal
     })
 })
