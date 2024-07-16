@@ -334,3 +334,8 @@ Each builder has methods tailored to the specific features and behaviors of the 
 - `walkTargetValue`
 
 More builders soon to come..
+
+# Methods Exclusive to Forge
+- `shouldStayCloseToLeashHolder`
+- `shouldRiderFaceForward`
+- `canTrample`
