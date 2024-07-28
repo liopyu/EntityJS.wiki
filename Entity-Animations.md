@@ -61,9 +61,9 @@ Explanation:
 
 This example demonstrates how to set up and utilize triggerable animations to create dynamic and responsive animation behavior for entities.
 
-### Universally Triggerable Animation Setup
+### Dedicated Triggerable Animation Setup
 
-For a more universal instantiation of triggerable animations which can be called anywhere needed even outside of the entity's methods, you can use the `addTriggerableAnimationController` method. Here's how you can set it up for the "wyrm" entity type:
+A dedicated method to adding a triggerable animation controller. You can use the `addTriggerableAnimationController` method to add a triggerable animation without any other logic. Here's how you can set it up for the "wyrm" entity type:
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
@@ -71,7 +71,17 @@ StartupEvents.registry('entity_type', event => {
         .addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once')
 });
 ```
-With this method you can call the triggerAnimation anywhere which will work in normal built-in KubeJS events such as the `EntityEvents.hurt` event.
+
+Explanation:
+- The `addTriggerableAnimationController` method is used to add an animation controller specifically for a triggerable animation.
+- In this example:
+  - The animation controller named "exampleController" is added to the "wyrm" entity type.
+  - It has a `translationTicksLength` of 5, defining the transition duration between animations.
+  - A triggerable animation named "spawn" is added with the identifier "spawning" and a loop type of "play_once".
+
+### Entity triggerAnimation Method
+
+With this method you can call the triggerAnimation method directly off of the entity object which will work in normal built-in KubeJS events such as the `EntityEvents.hurt` event.
 
 (Callable from both the server as well as the client)
 
@@ -81,12 +91,6 @@ event.entity.triggerAnimation('exampleController', 'spawning');
 })
 ```
 
-Explanation:
-- The `addTriggerableAnimationController` method is used to add an animation controller specifically for a triggerable animation.
-- In this example:
-  - The animation controller named "exampleController" is added to the "wyrm" entity type.
-  - It has a `translationTicksLength` of 5, defining the transition duration between animations.
-  - A triggerable animation named "spawn" is added with the identifier "spawning" and a loop type of "play_once".
 - When the entity is hurt in the `EntityEvents.hurt` event, the "spawning" animation is triggered using the `triggerAnimation` method.
 
 ### File structure for Geckolib entities:
