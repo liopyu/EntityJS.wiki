@@ -8,6 +8,8 @@ EntityJS is a powerful addon for KubeJS that enhances your Minecraft experience 
   
 - **Geckolib-like Animations with LioLib**: Enjoy smooth and lifelike animations for your entities, utilizing LioLib, a Geckolib 4 fork, for advanced animation capabilities.
 
+- **Entity Modification**: Directly modify entities with the `EntityJSEvents.modifyEntity` event in startup scripts.
+
 - **Spawn Control**: Take full control over entity spawning by specifying spawn conditions, rates, and locations.
 
 - **Attribute Modification**: Fine-tune entity attributes such as health, speed, damage, and more to suit your gameplay needs.
