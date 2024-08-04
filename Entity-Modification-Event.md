@@ -138,10 +138,6 @@ EntityJSEvents.modifyEntity(event => {
 			.eat(context => {})
 			.shouldRiderFaceForward(context => true)
 			.canDisableShield(entity => true)
-			.onInteract(context => {
-				if (context.player.isShiftKeyDown()) return;
-				context.player.startRiding(context.entity);
-			})
 			.lerpTo(context => {
 				const { x, y, z, yaw, pitch, posRotationIncrements, teleport, entity } = context;
 				entity.setPositionAndRotation(x, y, z, yaw, pitch);
@@ -166,6 +162,10 @@ EntityJSEvents.modifyEntity(event => {
 			/**
 			* Mob Overrides for entities extending from Mob class
 			*/
+			.onInteract(context => {
+				if (context.player.isShiftKeyDown()) return;
+				context.player.startRiding(context.entity);
+			})
 			.createNavigation(context => {
 				const { entity, level } = context;
 				return EntityJSUtils.createWallClimberNavigation(entity, level);
