@@ -32,6 +32,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('custom_eye_of_ender', 'minecraft:eye_of_ender') // Basic Eye of Ender Entity
     event.create('custom_wither', 'minecraft:wither') // Basic Wither Entity
     event.create('custom_piglin', 'minecraft:piglin') // Basic Piglin Entity
+    event.create("slime", "minecraft:slime") // Basic Slime Entity
 })
 ```
 
