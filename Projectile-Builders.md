@@ -476,3 +476,26 @@ StartupEvents.registry('entity_type', event => {
 ```
 
 </details>
+
+## Ender Eye Builder
+
+This section showcases a builder for creating a custom Ender Eye projectile entity. The Ender Eye is an item typically used to locate strongholds in Minecraft. With this builder, modders can customize various aspects of the Ender Eye entity, such as its behavior when thrown and the sound it plays.
+
+```js
+StartupEvents.registry('entity_type', event => {
+    event.create('projectile', "minecraft:eye_of_ender")
+        .item(item => {
+            item.signalTo(context => {
+                const { level, player, hand } = context
+                return // Some BlockPos for the eye to navigate to when thrown
+            })
+            item.playSoundOverride(null, "ambient.basalt_deltas.additions", "ambient", 1, 1)
+        })
+        .getItem(entity => {
+            // Defaults to the item created in the builder, if .noItem() is used to disable the item's automatic 
+            // creation it will default to minecraft's eye of ender.
+            // Use information about the entity provided by the context.
+            return Item.of('minecraft:eye_of_ender')// Some ItemStack
+        })
+})
+```
