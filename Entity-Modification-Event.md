@@ -18,8 +18,9 @@ EntityJSEvents.modifyEntity(event => {
 ```
 
 Here's how you can use the `EntityJSEvents.modifyEntity` event to modify entity behaviors, keeping in mind the limitations mentioned above. Note that for entities like zombies, overriding methods that are not already overridden in their subclasses is the approach to take.
+
 <details>
-<summary>Full Code Example</summary>
+<summary>Full Code Example 1.19-1.20</summary>
 
 ```javascript
 EntityJSEvents.modifyEntity(event => {
@@ -191,6 +192,179 @@ EntityJSEvents.modifyEntity(event => {
 	})
 });
 ```
+</details>
+
+<details>
+<summary>Full Code Example 1.21</summary>
+
+```javascript
+
+EntityJSEvents.modifyEntity(event => {
+	event.modify("minecraft:zombie", modifyBuilder => {
+		modifyBuilder
+			/**
+			 * Entity Overrides for entities that are non-living
+			 */
+			.controlledByFirstPassenger(true)
+			.isPickable(true)
+			.canCollideWith(context => true)
+			.isFreezing(entity => true)
+			.setBlockJumpFactor(entity => 10)
+			.isPushable(false)
+			.positionRider(context => {
+				const { entity, passenger, moveFunction } = context
+			})
+			.canAddPassenger(context => true)
+			.setSwimSound("minecraft:entity.generic.swim")
+			.setSwimSplashSound("minecraft:entity.generic.splash")
+			.blockSpeedFactor(entity => 1)
+			.isFlapping(entity => false)
+			.onAddedToWorld(entity => { })
+			.repositionEntityAfterLoad(true)
+			.onSprint(entity => { })
+			.onStopRiding(entity => { })
+			.rideTick(entity => { })
+			.canFreeze(entity => true)
+			.isCurrentlyGlowing(entity => true)
+			.setMaxFallDistance(entity => 3)
+			.onClientRemoval(entity => { })
+			.lavaHurt(entity => { })
+			.onFlap(entity => { })
+			.dampensVibrations(entity => { })
+			.showVehicleHealth(entity => true)
+			.thunderHit(context => { })
+			.isInvulnerableTo(context => false)
+			.canChangeDimensions(ctx => false)
+			.mayInteract(context => false)
+			.canTrample(context => false)
+			.onRemovedFromWorld(entity => { })
+			.onFall(context => { })
+			.lerpTo(context => { })
+			.shouldRenderAtSqrDistance(context => true)
+			.isAttackable(true)
+			.playerTouch(context => { })
+			.move(context => { })
+			.tick(entity => { })
+			/**
+			 * LivingEntity Overrides available for living entities
+			 */
+			.setWaterSlowDown(0.6)
+			.setSoundVolume(0.5)
+			.shouldDropLoot(entity => false)
+			.aiStep(entity => { })
+			.isAffectedByFluids(entity => false)
+			.isImmobile(entity => false)
+			.isAlwaysExperienceDropper(true)
+			.calculateFallDamage(context => 1)
+			.setDeathSound("minecraft:entity.generic.death")
+			.doAutoAttackOnTouch(context => { })
+			.onDecreaseAirSupply(entity => { })
+			.onBlockedByShield(context => { })
+			.nextStep(entity => 1)
+			.onIncreaseAirSupply(entity => { })
+			.setHurtSound(context => {
+				const { entity, damageSource } = context;
+				switch (damageSource.getType()) {
+					case "fire":
+						return "minecraft:entity.generic.explode";
+					case "fall":
+						return "minecraft:entity.generic.hurt";
+					case "drown":
+						return "minecraft:entity.generic.hurt";
+					case "explosion":
+						return "minecraft:entity.generic.explode";
+					default:
+						return "minecraft:entity.generic.explode";
+				}
+			})
+			.canAttackType(context => false)
+			.scale(entity => 1)
+			.shouldDropExperience(entity => false)
+			.experienceReward(killedEntity => 10)
+			.onEquipItem(context => { })
+			.visibilityPercent(context => 1)
+			.canAttack(context => false)
+			.canBeAffected(context => false)
+			.invertedHealAndHarm(entity => true)
+			.onEffectAdded(context => { })
+			.onLivingHeal(context => { })
+			.onEffectRemoved(context => { })
+			.onHurt(context => { })
+			.onDeath(context => { })
+			.dropCustomDeathLoot(context => { })
+			.fallSounds("minecraft:entity.generic.small_fall", "minecraft:entity.generic.large_fall")
+			.eatingSound("minecraft:entity.zombie.ambient")
+			.onClimbable(entity => false)
+			.canBreatheUnderwater(true)
+			.onLivingFall(context => { })
+			.jumpBoostPower(entity => 1)
+			.canStandOnFluid(context => true)
+			.isSensitiveToWater(entity => true)
+			.onItemPickup(context => { })
+			.hasLineOfSight(context => false)
+			.onEnterCombat(entity => { })
+			.onLeaveCombat(entity => { })
+			.isAffectedByPotions(entity => false)
+			.isAttackableFunction(entity => true)
+			.canTakeItem(context => true)
+			.isSleeping(entity => false)
+			.onStartSleeping(context => { })
+			.onStopSleeping(entity => { })
+			.eat(context => { })
+			.shouldRiderFaceForward(context => true)
+			.canDisableShield(entity => true)
+			.lerpTo(context => {
+				const { x, y, z, yaw, pitch, posRotationIncrements, teleport, entity } = context;
+				entity.setPositionAndRotation(x, y, z, yaw, pitch);
+			})
+			.isAlliedTo(context => {
+				const { entity, target } = context;
+				return target.type == 'minecraft:blaze';
+			})
+			.onHurtTarget(context => {
+				const { entity, targetEntity } = context;
+				//Execute code when the target is hurt
+			})
+			.tickDeath(entity => { })
+			.travel(context => {
+				const { entity, vec3 } = context;
+				// Use the vec3 and entity to determine the travel logic of the entity
+			})
+			.positionRider(context => {
+				const { entity, passenger, moveFunction } = context;
+			})
+			/**
+			 * Mob Overrides for entities extending from Mob class
+			 */
+			.onInteract(context => {
+				if (context.player.isShiftKeyDown()) return;
+				context.player.startRiding(context.entity);
+			})
+			.createNavigation(context => {
+				const { entity, level } = context;
+				return EntityJSUtils.createWallClimberNavigation(entity, level);
+			})
+			.canBeLeashed(context => true)
+			.removeWhenFarAway(context => { })
+			.ambientSoundInterval(100)
+			.onTargetChanged(context => { })
+			.ate(entity => { })
+			.setAmbientSound("minecraft:entity.zombie.ambient")
+			.canHoldItem(context => true)
+			.shouldDespawnInPeaceful(true)
+			.canPickUpLoot(entity => true)
+			.isPersistenceRequired(true)
+			.meleeAttackRangeSqr(entity => 2)
+			/**
+			 * PathfinderMob Overrides for mobs extending the PathfinderMob class
+			 */
+			.shouldStayCloseToLeashHolder(entity => true)
+			.followLeashSpeed(1.5)
+			.walkTargetValue(context => 10);
+	})
+});
+```
+
 </details>
 
 ## Builder Type Dependency
