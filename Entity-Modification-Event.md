@@ -31,7 +31,6 @@ EntityJSEvents.modifyEntity(event => {
 			 */
 			.controlledByFirstPassenger(true)
 			.myRidingOffset(entity => 5)
-			.isPickable(true)
 			.canCollideWith(context => true)
 			.isFreezing(entity => true)
 			.setBlockJumpFactor(entity => 10)
@@ -70,6 +69,11 @@ EntityJSEvents.modifyEntity(event => {
 			.playerTouch(context => {})
 			.move(context => {})
 			.tick(entity => {})
+			.onInteract(context => {
+				if (context.player.isShiftKeyDown()) return;
+				context.player.startRiding(context.entity);
+			})
+
 			/**
 			 * LivingEntity Overrides available for living entities
 			 */
@@ -139,6 +143,9 @@ EntityJSEvents.modifyEntity(event => {
 			.eat(context => {})
 			.shouldRiderFaceForward(context => true)
 			.canDisableShield(entity => true)
+			.isPickable(entity => {
+				return true;
+			})
 			.lerpTo(context => {
 				const { x, y, z, yaw, pitch, posRotationIncrements, teleport, entity } = context;
 				entity.setPositionAndRotation(x, y, z, yaw, pitch);
@@ -163,7 +170,7 @@ EntityJSEvents.modifyEntity(event => {
 			/**
 			* Mob Overrides for entities extending from Mob class
 			*/
-			.onInteract(context => {
+			.mobInteract(context => {
 				if (context.player.isShiftKeyDown()) return;
 				context.player.startRiding(context.entity);
 			})
@@ -206,7 +213,6 @@ EntityJSEvents.modifyEntity(event => {
 			 * Entity Overrides for entities that are non-living
 			 */
 			.controlledByFirstPassenger(true)
-			.isPickable(true)
 			.canCollideWith(context => true)
 			.isFreezing(entity => true)
 			.setBlockJumpFactor(entity => 10)
@@ -245,6 +251,10 @@ EntityJSEvents.modifyEntity(event => {
 			.playerTouch(context => { })
 			.move(context => { })
 			.tick(entity => { })
+			.onInteract(context => {
+				if (context.player.isShiftKeyDown()) return;
+				context.player.startRiding(context.entity);
+			})
 			/**
 			 * LivingEntity Overrides available for living entities
 			 */
@@ -313,6 +323,9 @@ EntityJSEvents.modifyEntity(event => {
 			.eat(context => { })
 			.shouldRiderFaceForward(context => true)
 			.canDisableShield(entity => true)
+			.isPickable(entity => {
+				return true;
+			})
 			.lerpTo(context => {
 				const { x, y, z, yaw, pitch, posRotationIncrements, teleport, entity } = context;
 				entity.setPositionAndRotation(x, y, z, yaw, pitch);
@@ -336,7 +349,7 @@ EntityJSEvents.modifyEntity(event => {
 			/**
 			 * Mob Overrides for entities extending from Mob class
 			 */
-			.onInteract(context => {
+			.mobInteract(context => {
 				if (context.player.isShiftKeyDown()) return;
 				context.player.startRiding(context.entity);
 			})
@@ -383,6 +396,7 @@ Each builder has methods tailored to the specific features and behaviors of the 
 ## Methods by Builder Type
 
 ### `ModifyEntityBuilder` Methods
+- `onInteract`
 - `controlledByFirstPassenger`
 - `myRidingOffset`
 - `isPickable`
@@ -480,7 +494,7 @@ Each builder has methods tailored to the specific features and behaviors of the 
 
 ### `ModifyMobBuilder` Methods
 - `canDisableShield`
-- `onInteract`
+- `mobInteract`
 - `lerpTo`
 - `isAlliedTo`
 - `onHurtTarget`
