@@ -2041,6 +2041,10 @@ StartupEvents.registry('entity_type', event => {
 			// Drop a diamond above the entity when it stops riding
 			entity.block.popItemFromFace('minecraft:diamond', 'up')
 		})
+		.onRemovePassenger(entity => {
+			// Drop a diamond above the entity when the passenger dismounts it
+        		entity.block.popItemFromFace('minecraft:diamond', 'up')
+        	})
 		.onStopSleeping(entity => {
 			// Log a message when the entity stops sleeping
 			console.log(`Stopped sleeping at ${entity.pos}`)
