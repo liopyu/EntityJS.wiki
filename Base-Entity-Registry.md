@@ -644,10 +644,6 @@ StartupEvents.registry('entity_type', event => {
             // Place a gold ore block below the entity when it flaps
             entity.block.down.set('minecraft:gold_ore')
         })
-        .positionRider(context => {
-            const {entity, passenger} = context
-            // Position the entity with the entity.setPos() method
-        })
         .onHurt(context => {
             // Log the amount of damage received by the entity
             console.log(context.damageAmount)
@@ -1343,10 +1339,6 @@ StartupEvents.registry('entity_type', event => {
             // Place a gold ore block below the entity when it flaps
             entity.block.down.set('minecraft:gold_ore')
         })
-        .positionRider(context => {
-            const {entity, passenger, moveFunction} = context
-            // Position the entity with the moveFunction() method
-        })
         .onHurt(context => {
             // Log the amount of damage received by the entity
             console.log(context.damageAmount)
@@ -1947,8 +1939,8 @@ StartupEvents.registry('entity_type', event => {
 			console.log(`${entity.type} just ate!`)
 		})
 		.dropCustomDeathLoot(context => {
-			// Drop custom loot (iron ingot) when the entity dies with a looting multiplier of 2
-			if (context.lootingMultiplier == 2) context.entity.block.popItemFromFace('minecraft:iron_ingot', 'up')
+			const { damageSource, serverLevel, hitByPlayer, entity } = context
+			if (hitByPlayer) context.entity.block.popItemFromFace('minecraft:iron_ingot', 'up')
 		})
 		.eat(context => {
 			// Heal the entity when it eats something
@@ -2002,10 +1994,6 @@ StartupEvents.registry('entity_type', event => {
 		.onFlap(entity => {
 			// Place a gold ore block below the entity when it flaps
 			entity.block.down.set('minecraft:gold_ore')
-		})
-		.positionRider(context => {
-			const { entity, passenger, moveFunction } = context
-			// Position the entity with the moveFunction() method
 		})
 		.onHurt(context => {
 			// Log the amount of damage received by the entity
