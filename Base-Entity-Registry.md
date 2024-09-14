@@ -688,10 +688,11 @@ StartupEvents.registry('entity_type', event => {
             // Log a message when the entity starts sleeping at a specific position
             console.log(`Sleeping at ${context.blockPos}`)
         })
-        .onStopRiding(entity => {
-            // Drop a diamond above the entity when it stops riding
-            entity.block.popItemFromFace('minecraft:diamond', 'up')
-        })
+	.onStopRiding(entity => {
+	    // Drop a diamond above the entity when it stops riding
+	    if (!entity.isPassenger()) return
+	    entity.block.popItemFromFace('minecraft:diamond', 'up')
+	})
         .onStopSleeping(entity => {
             // Log a message when the entity stops sleeping
             console.log(`Stopped sleeping at ${entity.pos}`)
@@ -1384,10 +1385,11 @@ StartupEvents.registry('entity_type', event => {
             // Log a message when the entity starts sleeping at a specific position
             console.log(`Sleeping at ${context.blockPos}`)
         })
-        .onStopRiding(entity => {
-            // Drop a diamond above the entity when it stops riding
-            entity.block.popItemFromFace('minecraft:diamond', 'up')
-        })
+	.onStopRiding(entity => {
+	    // Drop a diamond above the entity when it stops riding
+	    if (!entity.isPassenger()) return
+	    entity.block.popItemFromFace('minecraft:diamond', 'up')
+	})
         .onStopSleeping(entity => {
             // Log a message when the entity stops sleeping
             console.log(`Stopped sleeping at ${entity.pos}`)
@@ -2039,6 +2041,7 @@ StartupEvents.registry('entity_type', event => {
 		})
 		.onStopRiding(entity => {
 			// Drop a diamond above the entity when it stops riding
+			if (!entity.isPassenger()) return
 			entity.block.popItemFromFace('minecraft:diamond', 'up')
 		})
 		.onRemovePassenger(entity => {
