@@ -23,6 +23,8 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 
 *More To Come...*
 
+The examples below contain *most* of the methods available.
+
 # Builder Types:
 
 ```js
