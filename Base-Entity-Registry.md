@@ -23,7 +23,6 @@ Entity registration is a key feature of EntityJS, enabling you to define custom 
 
 *More To Come...*
 
-The examples below contain *most* of the methods available.
 
 # Builder Types:
 
@@ -49,7 +48,9 @@ StartupEvents.registry('entity_type', event => {
     event.create('serpent', "entityjs:watercreature") // Water Animal Builder
     event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
 })
+
 ```
+The examples below contain *most* of the methods available.
 ## **Full TamableMob Entity Example**
 <details>
 <summary>Full Animal Entity Example Usage 1.19.2</summary>
