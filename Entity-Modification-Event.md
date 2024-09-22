@@ -4,6 +4,8 @@ In this guide, we'll cover how to modify and override methods of Minecraft entit
 
 Entities in Minecraft have various methods that control their behavior, sound, and interactions. While most of these methods can be overridden using the `EntityJSEvents.modifyEntity` event, there are specific cases where overriding might not be possible due to subclass implementations. For example, while you can generally modify the `.setHurtSound()` method for most entities, this is not possible for entities like zombies that have their own overridden `getHurtSound()` method.
 
+The example below contains *most* of the methods available.
+
 ## Example:
 ```javascript
 //Startup Event
