@@ -47,6 +47,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('projectile', "entityjs:projectile") // Projectile builder 
     event.create('serpent', "entityjs:watercreature") // Water Animal Builder
     event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
+    event.create('projectile', "entityjs:geckolib_projectile") // Projectile builder with Geckolib modelling
 })
 
 ```
