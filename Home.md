@@ -1,58 +1,105 @@
-# EntityJS
+### EntityJS
 
-<table>
-  <tr>
-    <td>
-      <strong>EntityJS</strong> is a powerful addon for KubeJS that enhances your Minecraft experience by providing dynamic entity registry capabilities, Geckolib-like animations with LioLib, spawn control, attribute modification, and full AI support. With EntityJS, you can bring your custom entities to life with ease and precision.
-    </td>
-  </tr>
-</table>
+> **EntityJS** is a powerful addon for KubeJS that enhances your Minecraft experience by providing:
+> With EntityJS, you can bring your custom entities to life with ease and precision.
+
+---
 
 ## Key Features
 
-<table>
-  <tr>
-    <td><strong>Dynamic Entity Registry</strong></td>
-    <td>Easily register custom entities and define their attributes and behaviors using JavaScript.</td>
-  </tr>
-  <tr>
-    <td><strong>Geckolib-like Animations with LioLib</strong></td>
-    <td>Enjoy smooth and lifelike animations for your entities, utilizing LioLib, a Geckolib 4 fork, for advanced animation capabilities.</td>
-  </tr>
-  <tr>
-    <td><strong>Entity Modification</strong></td>
-    <td>Directly modify entities with the <code>EntityJSEvents.modifyEntity</code> event in startup scripts.</td>
-  </tr>
-  <tr>
-    <td><strong>Spawn Control</strong></td>
-    <td>Take full control over entity spawning by specifying spawn conditions, rates, and locations.</td>
-  </tr>
-  <tr>
-    <td><strong>Attribute Modification</strong></td>
-    <td>Fine-tune entity attributes such as health, speed, damage, and more to suit your gameplay needs.</td>
-  </tr>
-  <tr>
-    <td><strong>Full AI Support</strong></td>
-    <td>Access a comprehensive set of AI behaviors and functions to create intelligent and interactive entities.</td>
-  </tr>
-</table>
-
-## Getting Started
+### 🔧 Dynamic Entity Registry
 
 <table>
   <tr>
-    <td>
-      To start using EntityJS, simply install the addon alongside KubeJS and begin creating your custom entities and animations. Refer to the documentation for detailed instructions and examples.
-    </td>
+    <td>Dynamic Entity Registration</td>
+    <td>Easily register custom entities and define their attributes using JavaScript.</td>
+  </tr>
+  <tr>
+    <td>Behavior Definition</td>
+    <td>Customize how entities behave with fine-grained control.</td>
   </tr>
 </table>
 
-## Community
+---
+
+### 🎥 Geckolib-like Animations with LioLib
 
 <table>
   <tr>
-    <td>
-      Join the official KubeJS <a href="https://discord.gg/lat">Discord</a> community to connect with other users, share your creations, and get help with any questions or issues you encounter while using EntityJS.
-    </td>
+    <td>Advanced Animations</td>
+    <td>Smooth, lifelike animations using LioLib, a Geckolib 4 fork.</td>
+  </tr>
+  <tr>
+    <td>Animation Control</td>
+    <td>Define complex animation sequences for custom entities.</td>
   </tr>
 </table>
+
+---
+
+### 🛠️ Entity Modification
+
+<table>
+  <tr>
+    <td>Direct Modification</td>
+    <td>Modify entities directly using the <code>EntityJSEvents.modifyEntity</code> event.</td>
+  </tr>
+</table>
+
+---
+
+### 🌱 Spawn Control
+
+<table>
+  <tr>
+    <td>Spawn Conditions</td>
+    <td>Specify precise conditions, rates, and locations for entity spawning.</td>
+  </tr>
+  <tr>
+    <td>Custom Spawn Logic</td>
+    <td>Control how entities spawn to suit specific gameplay scenarios.</td>
+  </tr>
+</table>
+
+---
+
+### 📊 Attribute Modification
+
+<table>
+  <tr>
+    <td>Entity Attribute Event</td>
+    <td>Fine-tune key attributes to balance entities in the game.</td>
+  </tr>
+</table>
+
+---
+
+### 🧠 Full AI Support
+
+<table>
+  <tr>
+    <td>Comprehensive AI Behaviors</td>
+    <td>Access a wide range of AI behaviors and functions for entities.</td>
+  </tr>
+  <tr>
+    <td>AI Modification</td>
+    <td>Modify/Add/Control existing entity AI.</td>
+  </tr>
+</table>
+
+---
+
+## Getting Started 🚀
+
+```bash
+# Install EntityJS alongside KubeJS
+# Begin creating your custom entities and animations
+# Refer to the documentation for detailed instructions
+```
+
+---
+
+## Community 🌍
+
+> Join the official KubeJS [Discord](https://discord.gg/lat) community to connect with other users, share your creations, and get help with any questions or issues while using EntityJS.
+
