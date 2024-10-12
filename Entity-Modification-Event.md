@@ -1,4 +1,4 @@
-# Modifying and Overriding Methods in Minecraft Entities
+# Modifying and Overriding Methods in Minecraft Entities🔄
 
 <table>
   <tr>
@@ -10,7 +10,7 @@
 
 ---
 
-## Understanding Method Overrides
+## Understanding Method Overrides💡
 
 <table>
   <tr>
