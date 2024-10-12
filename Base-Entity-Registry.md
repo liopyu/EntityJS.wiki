@@ -1,57 +1,51 @@
-# Entity Registration Overview
+# **Entity Registration Overview** 🛠️
 
-<table>
-  <tr>
-    <td>
-      Entity registrationallows you to dynamically define and customize entities via several types of builders.
-    </td>
-  </tr>
-</table>
+> Entity registration allows you to dynamically define and customize entities using several types of builders. Each builder type provides specific functionalities to help you shape unique entity behaviors.
 
 ---
 
-# Builder Types
+## Builder Types 🏗️
 
 <table>
   <tr>
-    <td><strong>LivingEntity Builder</strong></td>
+    <td><strong>🔵 LivingEntity Builder</strong></td>
     <td>Create living entities with basic attributes and behaviors.</td>
   </tr>
   <tr>
-    <td><strong>PathfinderMob Builder</strong></td>
+    <td><strong>🚶 PathfinderMob Builder</strong></td>
     <td>Create mobs with pathfinding capabilities for navigation.</td>
   </tr>
   <tr>
-    <td><strong>AgeableMob Builder</strong></td>
+    <td><strong>🍼 AgeableMob Builder</strong></td>
     <td>Create ageable mobs like animals, capable of growing and breeding.</td>
   </tr>
   <tr>
-    <td><strong>TamableMob Builder</strong></td>
+    <td><strong>🐕 TamableMob Builder</strong></td>
     <td>Create tamable animals or neutral mobs with taming capabilities.</td>
   </tr>
   <tr>
-    <td><strong>Arrow Builder</strong></td>
-    <td>Customize arrows for unique effects and behaviors.</td>
+    <td><strong>🏹 Arrow Builder</strong></td>
+    <td>Customize arrows with unique effects and behaviors.</td>
   </tr>
   <tr>
-    <td><strong>Projectile Builder</strong></td>
+    <td><strong>🚀 Projectile Builder</strong></td>
     <td>Define custom projectiles with specific behaviors.</td>
   </tr>
   <tr>
-    <td><strong>Water Entity Builder</strong></td>
-    <td>Create aquatic animals with specific water-based behaviors.</td>
+    <td><strong>🐟 Water Entity Builder</strong></td>
+    <td>Create aquatic animals with water-based behaviors.</td>
   </tr>
   <tr>
-    <td><strong>Non-Living Entity Builder</strong></td>
-    <td>Create basic non-living entities with customized properties.</td>
+    <td><strong>🧱 Non-Living Entity Builder</strong></td>
+    <td>Create basic non-living entities with customizable properties.</td>
   </tr>
 </table>
 
-*More builders coming soon...*
+> *More builders coming soon...*
 
 ---
 
-## Builder Script Example
+## Builder Script Example 💻
 
 ```javascript
 // Entity Registration Example (models/textures included for 'kubejs:wyrm', 'kubejs:sasuke', 'kubejs:arrow', 'kubejs:projectile')
@@ -67,6 +61,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('projectile', "entityjs:geckolib_projectile") // Projectile builder with Geckolib modelling
 })
 ```
+
 The examples below contain *most* of the methods available.
 ## **Full TamableMob Entity Example**
 <details>
@@ -2119,17 +2114,26 @@ global.interact = context => {
 ```
 </details>
 
-# Exclusive Methods
-**Please note that some methods are not shared between the builders.**
 
-# Methods Exclusive to Forge
+---
+
+# **Exclusive Methods** 🔒
+
+> **Note:** Some methods are exclusive to certain builders and are not shared across all of them. Below is a list of methods that are exclusive to different types of builders.
+
+---
+
+## Methods Exclusive to Forge 🛠️
+
 - `shouldStayCloseToLeashHolder`
 - `shouldRiderFaceForward`
 - `canTrample`
 - `biomeSpawn`
 - `spawnPlacement`
 
-# Methods Exclusive to the Animal Builder
+---
+
+## Methods Exclusive to the Animal Builder 🐾
 
 - `.setBreedOffspring`
 - `.isFood`
@@ -2138,7 +2142,9 @@ global.interact = context => {
 - `.canMate`
 - `.spawnChildFromBreeding`
 
-# Methods Exclusive to the Animal/Mob Builder (Not in LivingEntity Builder)
+---
+
+## Methods Exclusive to the Animal/Mob Builder (Not in LivingEntity Builder) 🐕‍🦺
 
 - `.removeWhenFarAway`
 - `.followLeashSpeed`
@@ -2158,8 +2164,11 @@ global.interact = context => {
 - `.isPersistenceRequired`
 - `.meleeAttackRangeSqr`
 
-# Methods Exclusive to the TamableMob Builder
+---
+
+## Methods Exclusive to the TamableMob Builder 🐕 
 
 - `.tamableFood`
 - `.tamableFoodPredicate`
+
 
