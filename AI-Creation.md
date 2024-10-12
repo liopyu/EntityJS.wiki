@@ -1,26 +1,47 @@
+# AI Customization Events Overview
 
-**AI Customization Events Overview:**
+<table>
+  <tr>
+    <td>
+      The AI customization events in EntityJS allow you to add or remove goals from any existing Mob entity as well as modify any living entity's brain logic.
+    </td>
+  </tr>
+</table>
 
-The AI customization events in EntityJS offers adding/removing goals from any existing Mob entity as well as modifying any living entity brain logic.
+### Key Events
 
-Key Events:
-
-1. **addGoalSelectors:** Define criteria for entity behavior prioritization.
-
-2. **addGoals:** Add specific behaviors for entities to perform.
-
-3. **buildBrain:** Construct entity decision-making logic.
-
-4. **buildBrainProvider:** Define entity perception and interaction capabilities.
-
-These events enable creators to create dynamic and immersive entity behaviors in Minecraft.
+<table>
+  <tr>
+    <td><strong>addGoalSelectors</strong></td>
+    <td>Define criteria for entity behavior prioritization.</td>
+  </tr>
+  <tr>
+    <td><strong>addGoals</strong></td>
+    <td>Add specific behaviors for entities to perform.</td>
+  </tr>
+  <tr>
+    <td><strong>buildBrain</strong></td>
+    <td>Construct entity decision-making logic.</td>
+  </tr>
+  <tr>
+    <td><strong>buildBrainProvider</strong></td>
+    <td>Define entity perception and interaction capabilities.</td>
+  </tr>
+</table>
 
 ---
 
+## Add Goal Selectors
 
+<table>
+  <tr>
+    <td>
+      This script allows you to add or remove goals from the "wyrm" entity and define custom goals.
+    </td>
+  </tr>
+</table>
 
-# Add Goal Selectors
-
+#### Server Script:
 ```javascript
 //addGoalSelectors Server Script
 EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
@@ -74,9 +95,19 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 })
 ```
 
+---
 
-# Add Goals
+## Add Goals
 
+<table>
+  <tr>
+    <td>
+      This script adds new goals and target behaviors to the "wyrm" entity.
+    </td>
+  </tr>
+</table>
+
+#### Server Script:
 ```javascript
 //addGoals Server Script
 EntityJSEvents.addGoals("kubejs:wyrm", event => {
@@ -100,16 +131,22 @@ EntityJSEvents.addGoals("kubejs:wyrm", event => {
         return goal.getClass() == $PanicGoal
     })
 })
-
 ```
 
+---
 
+## Build Brain
 
+<table>
+  <tr>
+    <td>
+      This script constructs the decision-making logic for the "wyrm" entity, defining its behaviors.
+    </td>
+  </tr>
+</table>
 
-# Build Brain
-
+#### Server Script:
 ```javascript
-
 //buildBrain Server Script
 EntityJSEvents.buildBrain('kubejs:wyrm', event => {
     //Built in behaviors are able to be added like below
@@ -138,14 +175,22 @@ EntityJSEvents.buildBrain('kubejs:wyrm', event => {
     //Add core behaviors via a list
     event.coreActivity(1, corebehaviors)
 })
-
 ```
 
+---
 
-# Build Brain Provider
+## Build Brain Provider
 
+<table>
+  <tr>
+    <td>
+      This script defines the perception and memory logic for the "wyrm" entity by adding memory and sensor modules.
+    </td>
+  </tr>
+</table>
+
+#### Server Script:
 ```javascript
-
 // buildBrainProvider Server Script
 EntityJSEvents.buildBrainProvider('kubejs:wyrm', event => {
     //Adds the provided MemoryModuleType to the entity type's memories
@@ -153,7 +198,4 @@ EntityJSEvents.buildBrainProvider('kubejs:wyrm', event => {
     //Adds the provided SensorType to the entity type's sensors
     event.addSensor('nearest_adult')
 })
-
 ```
-
-
