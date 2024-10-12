@@ -1,105 +1,152 @@
-### Adding a Simple Animation Controller
+# Adding a Simple Animation Controller
 
-To incorporate animations into entities, you'll need an animation controller. Here's how you can add a basic controller to manage animations for an entity type named "wyrm":
+<table>
+  <tr>
+    <td>
+      To incorporate animations into entities, you'll need an animation controller. This section explains how to add a basic controller to manage animations for the "wyrm" entity.
+    </td>
+  </tr>
+</table>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
     event.create('wyrm', 'entityjs:animal')
         .addAnimationController('exampleController', 1, event => {
-            // Define conditions for animation playback
             if (event.entity.hurtTime > 0) {
-                event.thenPlayAndHold('spawn'); // Play "spawn" animation and hold
+                event.thenPlayAndHold('spawn');
             } else {
-                event.thenLoop('idle'); // Loop "idle" animation
+                event.thenLoop('idle');
             }
-            return true; // Indicate successful animation setup
+            return true;
         });
 });
 ```
 
-Explanation:
-- The `addAnimationController` method adds a new animation controller named "exampleController" to the "wyrm" entity type.
-- The controller's `translationTicksLength` is set to 1, indicating a short transition between animations.
-- Inside the controller's setup function, conditions are defined to determine which animation to play based on the entity's state.
-- If the entity is currently in a hurt state (`hurtTime > 0`), the "spawn" animation is played and held on the last frame.
-- Otherwise, the "idle" animation is looped indefinitely.
-
-This simple example demonstrates how to set up a basic animation controller to manage animations for an entity. You can expand upon this foundation to create more complex animation behaviors and sequences as needed.
+<table>
+  <tr>
+    <td>
+      - The `addAnimationController` method adds a new controller named "exampleController" to the "wyrm" entity.<br>
+      - The controller transitions between animations with a `translationTicksLength` of 1.<br>
+      - The "spawn" animation is played when the entity is hurt, otherwise, the "idle" animation loops indefinitely.
+    </td>
+  </tr>
+</table>
 
 ---
 
-### Setting Up Triggerable Animations
+# Setting Up Triggerable Animations
 
-Triggerable animations provide a way to dynamically play animations based on specific events or conditions. Here's how you can set up triggerable animations for the "wyrm" entity type:
+<table>
+  <tr>
+    <td>
+      Triggerable animations play based on specific events or conditions. Here’s how you can set up triggerable animations for the "wyrm" entity.
+    </td>
+  </tr>
+</table>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
     event.create('wyrm', 'entityjs:animal')
         .addAnimationController('exampleController1', 5, event => {
-            // Add triggerable animation named "spawning" with loop type "default"
             event.addTriggerableAnimation('spawn', 'spawning', 'default');
-            
-            // Play "idle" animation if the entity is moving
             if (event.isMoving()) {
                 event.thenPlay("idle");
             }
-            return true; // Indicate successful animation setup
+            return true;
         })
         .onLivingJump(entity => {
-            // Trigger the "spawning" animation when the entity jumps
             entity.triggerAnimation('exampleController1', 'spawning');
         });
 });
 ```
 
-Explanation:
-- Within the `addAnimationController` method, a new animation controller named "exampleController1" is added to the "wyrm" entity type.
-- The `translationTicksLength` is set to 5, defining the transition duration between animations.
-- A triggerable animation named "spawn" is added using the `addTriggerableAnimation` method, specifying the animation's name, trigger identifier, and loop type ("default").
-- If the entity is moving the "idle" animation is played.
-- Additionally, when the entity jumps (`onLivingJump` event), the "spawning" animation is triggered.
+<table>
+  <tr>
+    <td>
+      - A triggerable animation named "spawn" is added with a loop type of "default".<br>
+      - The "idle" animation plays when the entity moves.<br>
+      - The "spawning" animation is triggered when the entity jumps.
+    </td>
+  </tr>
+</table>
 
-This example demonstrates how to set up and utilize triggerable animations to create dynamic and responsive animation behavior for entities.
+---
 
-### Dedicated Triggerable Animation Setup
+# Dedicated Triggerable Animation Setup
 
-A dedicated method to adding a triggerable animation controller. You can use the `addTriggerableAnimationController` method to add a triggerable animation without any other logic. Here's how you can set it up for the "wyrm" entity type:
+<table>
+  <tr>
+    <td>
+      A dedicated method to add triggerable animations using `addTriggerableAnimationController`. This setup manages animations without additional logic.
+    </td>
+  </tr>
+</table>
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
     event.create('wyrm', 'entityjs:animal')
-        .addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once')
+        .addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once');
 });
 ```
 
-Explanation:
-- The `addTriggerableAnimationController` method is used to add an animation controller specifically for a triggerable animation.
-- In this example:
-  - The animation controller named "exampleController" is added to the "wyrm" entity type.
-  - It has a `translationTicksLength` of 5, defining the transition duration between animations.
-  - A triggerable animation named "spawn" is added with the identifier "spawning" and a loop type of "play_once".
+<table>
+  <tr>
+    <td>
+      - This adds an animation controller named "exampleController" with a transition duration of 5.<br>
+      - A triggerable animation named "spawn" is added with a loop type of "play_once".
+    </td>
+  </tr>
+</table>
 
-### Entity triggerAnimation Method
+---
 
-With this method you can call the triggerAnimation method directly off of the entity object which will work in normal built-in KubeJS events such as the `EntityEvents.hurt` event.
+# Entity triggerAnimation Method
 
-(Callable from both the server as well as the client)
+<table>
+  <tr>
+    <td>
+      The `triggerAnimation` method can be called directly from the entity object in built-in KubeJS events such as `EntityEvents.hurt`.
+    </td>
+  </tr>
+</table>
 
 ```javascript
-EntityEvents.hurt('kubejs:wyrm',event => {
-event.entity.triggerAnimation('exampleController', 'spawning');
-})
+EntityEvents.hurt('kubejs:wyrm', event => {
+    event.entity.triggerAnimation('exampleController', 'spawning');
+});
 ```
 
-- When the entity is hurt in the `EntityEvents.hurt` event, the "spawning" animation is triggered using the `triggerAnimation` method.
+<table>
+  <tr>
+    <td>
+      - When the entity is hurt, the "spawning" animation is triggered using the `triggerAnimation` method.
+    </td>
+  </tr>
+</table>
 
-### File structure for Geckolib entities:
+---
 
-**Animations**
-``assets>modname>animations>entity>mobname.animation.json``
+# File Structure for Geckolib Entities
 
-**Geo Model**
-``assets>modname>geo>entity>mobname.geo.json``
+<table>
+  <tr>
+    <td>
+      Ensure the following file structure for Geckolib entity animations, geo models, and textures:
+    </td>
+  </tr>
+</table>
 
-**Texture**
-``assets>modname>textures>entity>mobname.png``
+<table>
+  <tr>
+    <td><strong>Animations</strong></td>
+    <td><code>assets&gt;modname&gt;animations&gt;entity&gt;mobname.animation.json</code></td>
+  </tr>
+  <tr>
+    <td><strong>Geo Model</strong></td>
+    <td><code>assets&gt;modname&gt;geo&gt;entity&gt;mobname.geo.json</code></td>
+  </tr>
+  <tr>
+    <td><strong>Texture</strong></td>
+    <td><code>assets&gt;modname&gt;textures&gt;entity&gt;mobname.png</code></td>
+  </tr>
+</table>
