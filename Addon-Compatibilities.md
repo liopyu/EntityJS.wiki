@@ -73,7 +73,7 @@ EntityJSEvents.addGoalSelectors('minecraft:creeper', event => {
 
 ---
 
-#### 📜 Script
+#### 📜 Startup Script
 
 ```javascript
 StartupEvents.registry("entity_type", event => {
