@@ -13,17 +13,18 @@
 <table>
   <tr>
     <td><strong>Attribute Modification</strong></td>
-    <td>Modify existing entity attributes to adjust properties such as health, damage, movement speed, and more. This enables creators to tailor entity characteristics to suit specific gameplay scenarios or balance requirements.</td>
+    <td>Adjust entity attributes like health, damage, and speed to fit your gameplay needs.</td>
   </tr>
   <tr>
-    <td><strong>Compatibility with Existing Entities</strong></td>
-    <td>The event supports modification of attributes for existing mobs and custom entities created using EntityJS builders. This allows for seamless integration with both vanilla Minecraft mobs and custom entities, ensuring flexibility in attribute customization.</td>
+    <td><strong>Compatibility</strong></td>
+    <td>Works with both vanilla Minecraft mobs and custom entities created with EntityJS.</td>
   </tr>
   <tr>
-    <td><strong>Debugging and Attribute Inspection</strong></td>
-    <td>Easily inspect existing attributes for entities to understand their default values and descriptions. Creators can utilize this feature to explore available attributes and make informed decisions when modifying entity properties.</td>
+    <td><strong>Debugging and Inspection</strong></td>
+    <td>Inspect entity attributes to view default values and make adjustments.</td>
   </tr>
 </table>
+
 
 ---
 
