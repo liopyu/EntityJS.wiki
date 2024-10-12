@@ -1,14 +1,11 @@
-### Iron's Spells Mob Registration Script
+### Iron's Spells Mob Registration Script 🧙‍♂️
 
-<table>
-  <tr>
-    <td>
-      This script demonstrates the dynamic registration of entities capable of casting spells from the <a href="https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks">Iron's Spells Mod</a> using the KubeJS addon, <a href="https://www.curseforge.com/minecraft/mc-mods/kubejs-irons-spells">KubeJS Iron's Spells Mod</a>.
-    </td>
-  </tr>
-</table>
+> This script demonstrates the dynamic registration of entities capable of casting spells from the [Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) using the KubeJS addon, [KubeJS Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/kubejs-irons-spells).
 
-#### Startup Script:
+---
+
+#### 📜 Startup Script
+
 ```javascript
 // Register the spellcasting entity
 StartupEvents.registry('entity_type', event => {
@@ -25,23 +22,24 @@ StartupEvents.registry('entity_type', event => {
 <table>
   <tr>
     <td><strong>Entity Type Registration</strong></td>
-    <td>Registers a new entity type, "wyrm", associated with spellcasting capabilities.</td>
+    <td>Registers a new entity type, "wyrm", with spellcasting capabilities.</td>
+  </tr>
+  <tr>
+    <td><strong>Spellcasting Events</strong></td>
+    <td>Handles events like spell cancelation and spell initiation upon entity actions (like jumping).</td>
   </tr>
 </table>
 
 ---
 
-### Iron's Spells Example Goal Script
+### Iron's Spells Example Goal Script 🛡️
 
-<table>
-  <tr>
-    <td>
-      This script adds custom goal selectors for Minecraft entities to use spells from Iron's Spells Mod.
-    </td>
-  </tr>
-</table>
+> This script adds custom goal selectors for Minecraft entities, allowing them to use spells from Iron's Spells Mod.
 
-#### Server Script:
+---
+
+#### 📜 Server Script
+
 ```javascript
 EntityJSEvents.addGoalSelectors('minecraft:creeper', event => {
     event.arbitraryGoal(1, (e) => {
@@ -56,19 +54,27 @@ EntityJSEvents.addGoalSelectors('minecraft:creeper', event => {
 })
 ```
 
----
-
-### MrCrayfish's Gun Mod Compatibility
-
 <table>
   <tr>
-    <td>
-      This script demonstrates integrating compatibility with <a href="https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-gun-mod">MrCrayfish's Gun Mod</a> by registering a new entity type, "mymissile", associated with the "ammo" entity. It uses Geckolib/Liolib for model, texture, and geo file support, giving you full animation and model support.
-    </td>
+    <td><strong>Goal Selectors</strong></td>
+    <td>Adds custom goal selectors to enable spellcasting behaviors for Minecraft entities, such as the Creeper.</td>
+  </tr>
+  <tr>
+    <td><strong>Spell Categories</strong></td>
+    <td>Allows categorizing spells into Attack, Defense, Movement, and Support types.</td>
   </tr>
 </table>
 
-#### Script:
+---
+
+### MrCrayfish's Gun Mod Compatibility 🔫
+
+> This script demonstrates compatibility integration with [MrCrayfish's Gun Mod](https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-gun-mod) by registering a new entity type, "mymissile", with ammo and Geckolib/Liolib support.
+
+---
+
+#### 📜 Script
+
 ```javascript
 StartupEvents.registry("entity_type", event => {
     event.create("mymissile", "cgm:ammo")
@@ -79,3 +85,18 @@ StartupEvents.registry("entity_type", event => {
         .explosionEnabled(true);
 });
 ```
+
+<table>
+  <tr>
+    <td><strong>Entity Type Registration</strong></td>
+    <td>Registers a custom entity type "mymissile" that is compatible with MrCrayfish's Gun Mod's ammo system.</td>
+  </tr>
+  <tr>
+    <td><strong>Hit Behavior</strong></td>
+    <td>Triggers a custom event when the projectile hits an entity and enables explosion effects.</td>
+  </tr>
+  <tr>
+    <td><strong>Geckolib/Liolib Support</strong></td>
+    <td>Includes full support for animation and model rendering using Geckolib and Liolib.</td>
+  </tr>
+</table>
