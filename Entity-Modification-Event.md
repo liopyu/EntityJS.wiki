@@ -1,12 +1,38 @@
-In this guide, we'll cover how to modify and override methods of Minecraft entities using EntityJS. It is important to understand the limitations and scopes of these modifications, especially when dealing with entities that have overridden methods in their subclasses.
+# Modifying and Overriding Methods in Minecraft Entities
+
+<table>
+  <tr>
+    <td>
+      In this guide, we'll explore how to modify and override methods of Minecraft entities using EntityJS. It's important to understand the limitations and scopes of these modifications, particularly when dealing with entities that have overridden methods in their subclasses.
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Understanding Method Overrides
 
-Entities in Minecraft have various methods that control their behavior, sound, and interactions. While most of these methods can be overridden using the `EntityJSEvents.modifyEntity` event, there are specific cases where overriding might not be possible due to subclass implementations. For example, while you can generally modify the `.setHurtSound()` method for most entities, this is not possible for entities like zombies that have their own overridden `getHurtSound()` method.
+<table>
+  <tr>
+    <td>
+      Minecraft entities have various methods controlling their behavior, sounds, and interactions. Many of these can be overridden using the `EntityJSEvents.modifyEntity` event, but in some cases, subclass implementations may prevent certain methods from being modified.
+    </td>
+  </tr>
+</table>
 
-The example below contains *most* of the methods available.
+<table>
+  <tr>
+    <td><strong>Example:</strong></td>
+    <td>
+      You can generally modify the `.setHurtSound()` method for most entities, but for entities like zombies, you cannot override the `getHurtSound()` method because it is already overridden in their subclass.
+    </td>
+  </tr>
+</table>
 
-## Example:
+---
+
+## Example Script
+
 ```javascript
 //Startup Event
 EntityJSEvents.modifyEntity(event => {
@@ -19,7 +45,27 @@ EntityJSEvents.modifyEntity(event => {
 });
 ```
 
-Here's how you can use the `EntityJSEvents.modifyEntity` event to modify entity behaviors, keeping in mind the limitations mentioned above. Note that for entities like zombies, overriding methods that are not already overridden in their subclasses is the approach to take.
+<table>
+  <tr>
+    <td>
+      This example demonstrates how to modify the behavior of a Minecraft zombie using the `EntityJSEvents.modifyEntity` event. In this case, a custom action is triggered when the zombie is removed from the world.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Key Takeaways
+
+<table>
+  <tr>
+    <td>
+      - You can modify most entity methods using `EntityJSEvents.modifyEntity`, but some methods in subclasses, like `getHurtSound()` in zombies, cannot be overridden.<br>
+      - Focus on modifying methods that are not already overridden in the subclass for entities like zombies.
+    </td>
+  </tr>
+</table>
+
 
 <details>
 <summary>Full Code Example 1.19-1.20</summary>
@@ -382,150 +428,221 @@ EntityJSEvents.modifyEntity(event => {
 
 </details>
 
-## Builder Type Dependency
+# Builder Type Dependency
 
-The type of builder provided during the modification of an entity depends on the subtype of the entity being modified. This is determined at runtime by the `modifyEntity` method, which checks the entity's type and provides the appropriate builder for modification.
+<table>
+  <tr>
+    <td>
+      The type of builder provided during entity modification depends on the subtype of the entity being modified. This is determined at runtime by the `modifyEntity` method, which checks the entity's type and provides the appropriate builder.
+    </td>
+  </tr>
+</table>
 
-### Available Builders
+---
 
-- `ModifyPathfinderMobBuilder`: Used for entities that extend `PathfinderMob`.
-- `ModifyMobBuilder`: Used for entities that extend `Mob`.
-- `ModifyLivingEntityBuilder`: Used for entities that extend `LivingEntity`.
-- `ModifyEntityBuilder`: Used for entities that extend `Entity`.
+## Available Builders
 
-Each builder has methods tailored to the specific features and behaviors of the entity type it supports, ensuring that modifications are appropriate and effective for the type of entity being modified.
+<table>
+  <tr>
+    <td><strong>ModifyPathfinderMobBuilder</strong></td>
+    <td>Used for entities that extend <code>PathfinderMob</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>ModifyMobBuilder</strong></td>
+    <td>Used for entities that extend <code>Mob</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>ModifyLivingEntityBuilder</strong></td>
+    <td>Used for entities that extend <code>LivingEntity</code>.</td>
+  </tr>
+  <tr>
+    <td><strong>ModifyEntityBuilder</strong></td>
+    <td>Used for entities that extend <code>Entity</code>.</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td>
+      Each builder includes methods specific to the features and behaviors of the entity type it supports, ensuring effective and appropriate modifications.
+    </td>
+  </tr>
+</table>
+
+---
 
 ## Methods by Builder Type
 
-### `ModifyEntityBuilder` Methods
-- `onInteract`
-- `controlledByFirstPassenger`
-- `myRidingOffset`
-- `isPickable`
-- `canCollideWith`
-- `isFreezing`
-- `setBlockJumpFactor`
-- `isPushable`
-- `positionRider`
-- `canAddPassenger`
-- `setSwimSound`
-- `setSwimSplashSound`
-- `blockSpeedFactor`
-- `isFlapping`
-- `onAddedToWorld`
-- `repositionEntityAfterLoad`
-- `onSprint`
-- `onStopRiding`
-- `rideTick`
-- `canFreeze`
-- `isCurrentlyGlowing`
-- `setMaxFallDistance`
-- `onClientRemoval`
-- `lavaHurt`
-- `onFlap`
-- `dampensVibrations`
-- `showVehicleHealth`
-- `thunderHit`
-- `isInvulnerableTo`
-- `canChangeDimensions`
-- `mayInteract`
-- `canTrample`
-- `onRemovedFromWorld`
-- `onFall`
-- `lerpTo`
-- `shouldRenderAtSqrDistance`
-- `isAttackable`
-- `playerTouch`
-- `move`
-- `tick`
+### ModifyEntityBuilder Methods
 
-### `ModifyLivingEntityBuilder` Methods
-- `setWaterSlowDown`
-- `setSoundVolume`
-- `shouldDropLoot`
-- `aiStep`
-- `isPushable`
-- `isAffectedByFluids`
-- `isImmobile`
-- `isAlwaysExperienceDropper`
-- `calculateFallDamage`
-- `setDeathSound`
-- `doAutoAttackOnTouch`
-- `setStandingEyeHeight`
-- `onDecreaseAirSupply`
-- `onBlockedByShield`
-- `repositionEntityAfterLoad`
-- `nextStep`
-- `onIncreaseAirSupply`
-- `setHurtSound`
-- `canAttackType`
-- `scale`
-- `shouldDropExperience`
-- `experienceReward`
-- `onEquipItem`
-- `visibilityPercent`
-- `canAttack`
-- `canBeAffected`
-- `invertedHealAndHarm`
-- `onEffectAdded`
-- `onLivingHeal`
-- `onEffectRemoved`
-- `onHurt`
-- `onDeath`
-- `dropCustomDeathLoot`
-- `fallSounds`
-- `eatingSound`
-- `onClimbable`
-- `canBreatheUnderwater`
-- `onLivingFall`
-- `jumpBoostPower`
-- `canStandOnFluid`
-- `isSensitiveToWater`
-- `onItemPickup`
-- `hasLineOfSight`
-- `onEnterCombat`
-- `onLeaveCombat`
-- `isAffectedByPotions`
-- `isAttackableFunction`
-- `canTakeItem`
-- `isSleeping`
-- `onStartSleeping`
-- `onStopSleeping`
-- `eat`
-- `shouldRiderFaceForward`
+<table>
+  <tr>
+    <td>
+      - `onInteract`<br>
+      - `controlledByFirstPassenger`<br>
+      - `myRidingOffset`<br>
+      - `isPickable`<br>
+      - `canCollideWith`<br>
+      - `isFreezing`<br>
+      - `setBlockJumpFactor`<br>
+      - `isPushable`<br>
+      - `positionRider`<br>
+      - `canAddPassenger`<br>
+      - `setSwimSound`<br>
+      - `setSwimSplashSound`<br>
+      - `blockSpeedFactor`<br>
+      - `isFlapping`<br>
+      - `onAddedToWorld`<br>
+      - `repositionEntityAfterLoad`<br>
+      - `onSprint`<br>
+      - `onStopRiding`<br>
+      - `rideTick`<br>
+      - `canFreeze`<br>
+      - `isCurrentlyGlowing`<br>
+      - `setMaxFallDistance`<br>
+      - `onClientRemoval`<br>
+      - `lavaHurt`<br>
+      - `onFlap`<br>
+      - `dampensVibrations`<br>
+      - `showVehicleHealth`<br>
+      - `thunderHit`<br>
+      - `isInvulnerableTo`<br>
+      - `canChangeDimensions`<br>
+      - `mayInteract`<br>
+      - `canTrample`<br>
+      - `onRemovedFromWorld`<br>
+      - `onFall`<br>
+      - `lerpTo`<br>
+      - `shouldRenderAtSqrDistance`<br>
+      - `isAttackable`<br>
+      - `playerTouch`<br>
+      - `move`<br>
+      - `tick`
+    </td>
+  </tr>
+</table>
 
-### `ModifyMobBuilder` Methods
-- `canDisableShield`
-- `mobInteract`
-- `lerpTo`
-- `isAlliedTo`
-- `onHurtTarget`
-- `tickDeath`
-- `travel`
-- `mobType`
-- `positionRider`
-- `createNavigation`
-- `canBeLeashed`
-- `removeWhenFarAway`
-- `ambientSoundInterval`
-- `onTargetChanged`
-- `ate`
-- `setAmbientSound`
-- `canHoldItem`
-- `shouldDespawnInPeaceful`
-- `canPickUpLoot`
-- `isPersistenceRequired`
-- `meleeAttackRangeSqr`
-- `tickLeash`
+---
 
-### `ModifyPathfinderMobBuilder` Methods
-- `shouldStayCloseToLeashHolder`
-- `followLeashSpeed`
-- `walkTargetValue`
+### ModifyLivingEntityBuilder Methods
 
-More builders soon to come..
+<table>
+  <tr>
+    <td>
+      - `setWaterSlowDown`<br>
+      - `setSoundVolume`<br>
+      - `shouldDropLoot`<br>
+      - `aiStep`<br>
+      - `isPushable`<br>
+      - `isAffectedByFluids`<br>
+      - `isImmobile`<br>
+      - `isAlwaysExperienceDropper`<br>
+      - `calculateFallDamage`<br>
+      - `setDeathSound`<br>
+      - `doAutoAttackOnTouch`<br>
+      - `setStandingEyeHeight`<br>
+      - `onDecreaseAirSupply`<br>
+      - `onBlockedByShield`<br>
+      - `repositionEntityAfterLoad`<br>
+      - `nextStep`<br>
+      - `onIncreaseAirSupply`<br>
+      - `setHurtSound`<br>
+      - `canAttackType`<br>
+      - `scale`<br>
+      - `shouldDropExperience`<br>
+      - `experienceReward`<br>
+      - `onEquipItem`<br>
+      - `visibilityPercent`<br>
+      - `canAttack`<br>
+      - `canBeAffected`<br>
+      - `invertedHealAndHarm`<br>
+      - `onEffectAdded`<br>
+      - `onLivingHeal`<br>
+      - `onEffectRemoved`<br>
+      - `onHurt`<br>
+      - `onDeath`<br>
+      - `dropCustomDeathLoot`<br>
+      - `fallSounds`<br>
+      - `eatingSound`<br>
+      - `onClimbable`<br>
+      - `canBreatheUnderwater`<br>
+      - `onLivingFall`<br>
+      - `jumpBoostPower`<br>
+      - `canStandOnFluid`<br>
+      - `isSensitiveToWater`<br>
+      - `onItemPickup`<br>
+      - `hasLineOfSight`<br>
+      - `onEnterCombat`<br>
+      - `onLeaveCombat`<br>
+      - `isAffectedByPotions`<br>
+      - `isAttackableFunction`<br>
+      - `canTakeItem`<br>
+      - `isSleeping`<br>
+      - `onStartSleeping`<br>
+      - `onStopSleeping`<br>
+      - `eat`<br>
+      - `shouldRiderFaceForward`
+    </td>
+  </tr>
+</table>
+
+---
+
+### ModifyMobBuilder Methods
+
+<table>
+  <tr>
+    <td>
+      - `canDisableShield`<br>
+      - `mobInteract`<br>
+      - `lerpTo`<br>
+      - `isAlliedTo`<br>
+      - `onHurtTarget`<br>
+      - `tickDeath`<br>
+      - `travel`<br>
+      - `mobType`<br>
+      - `positionRider`<br>
+      - `createNavigation`<br>
+      - `canBeLeashed`<br>
+      - `removeWhenFarAway`<br>
+      - `ambientSoundInterval`<br>
+      - `onTargetChanged`<br>
+      - `ate`<br>
+      - `setAmbientSound`<br>
+      - `canHoldItem`<br>
+      - `shouldDespawnInPeaceful`<br>
+      - `canPickUpLoot`<br>
+      - `isPersistenceRequired`<br>
+      - `meleeAttackRangeSqr`<br>
+      - `tickLeash`
+    </td>
+  </tr>
+</table>
+
+---
+
+### ModifyPathfinderMobBuilder Methods
+
+<table>
+  <tr>
+    <td>
+      - `shouldStayCloseToLeashHolder`<br>
+      - `followLeashSpeed`<br>
+      - `walkTargetValue`
+    </td>
+  </tr>
+</table>
+
+---
 
 # Methods Exclusive to Forge
-- `shouldStayCloseToLeashHolder`
-- `shouldRiderFaceForward`
-- `canTrample`
+
+<table>
+  <tr>
+    <td>
+      - `shouldStayCloseToLeashHolder`<br>
+      - `shouldRiderFaceForward`<br>
+      - `canTrample`
+    </td>
+  </tr>
+</table>
