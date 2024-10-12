@@ -1,34 +1,29 @@
-# **Attribute Modification Overview**
+# **Attribute Modification Overview** 📊
 
-<table>
-  <tr>
-    <td>
-      The Entity Attribute Modification Event in EntityJS provides a mechanism for customizing entity attributes, allowing creators to fine-tune various characteristics such as health, speed, and damage for entities in their Minecraft worlds. By modifying existing attributes or adding new ones, creators gain greater control over gameplay mechanics and entity behaviors.
-    </td>
-  </tr>
-</table>
-
-## Key Features
-
-<table>
-  <tr>
-    <td><strong>Attribute Modification</strong></td>
-    <td>Adjust entity attributes like health, damage, and speed to fit your gameplay needs.</td>
-  </tr>
-  <tr>
-    <td><strong>Compatibility</strong></td>
-    <td>Works with both vanilla Minecraft mobs and custom entities created with EntityJS.</td>
-  </tr>
-  <tr>
-    <td><strong>Debugging and Inspection</strong></td>
-    <td>Inspect entity attributes to view default values and make adjustments.</td>
-  </tr>
-</table>
-
+> The **Entity Attribute Modification Event** in EntityJS allows you to customize various entity attributes like health, speed, and damage. This gives you fine-grained control over entity behavior and gameplay mechanics by modifying existing attributes or adding new ones.
 
 ---
 
-## Attribute Script Example:
+## Key Features 🌟
+
+<table>
+  <tr>
+    <td><strong>🔧 Attribute Modification</strong></td>
+    <td>Adjust key attributes like health, damage, and speed to match your gameplay needs.</td>
+  </tr>
+  <tr>
+    <td><strong>🔄 Compatibility</strong></td>
+    <td>Works with both vanilla Minecraft mobs and custom entities created using EntityJS.</td>
+  </tr>
+  <tr>
+    <td><strong>🛠️ Debugging & Inspection</strong></td>
+    <td>Inspect entity attributes, view their default values, and make adjustments accordingly.</td>
+  </tr>
+</table>
+
+---
+
+## Attribute Script Example 📜
 
 ```javascript
 //attributes Startup Script
@@ -50,3 +45,4 @@ EntityJSEvents.attributes(event => {
     // Returns a list of all entity types that can have their attributes modified by this event
     console.log(event.getAllTypes())
 })
+```
