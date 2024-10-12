@@ -1,24 +1,12 @@
-# Entity Builders Overview
+# **Entity Builders Overview** 🏗️
 
-<table>
-  <tr>
-    <td>
-      These builders for various Minecraft mobs provide the flexibility to enable or disable built-in goals and behaviors.
-    </td>
-  </tr>
-</table>
+> These builders for various Minecraft mobs provide flexibility in enabling or disabling built-in goals and behaviors, allowing you to customize the behavior of entities in your world.
 
 ---
 
-## Entity Registration Example
+## Entity Registration Example 📜
 
-<table>
-  <tr>
-    <td>
-      The following script demonstrates how to register custom entities based on existing Minecraft mobs. The models/textures are not included in this example, but the Blockbench CEM Entity Plugin can provide these.
-    </td>
-  </tr>
-</table>
+> The script below demonstrates how to register custom entities based on existing Minecraft mobs. While models/textures are not included, you can use the Blockbench CEM Entity Plugin for those.
 
 ```js
 // Entity Registration Example
@@ -56,15 +44,9 @@ StartupEvents.registry('entity_type', event => {
 
 ---
 
-## Enabling/Disabling Default Entity Goals
+## Enabling/Disabling Default Entity Goals ⚙️
 
-<table>
-  <tr>
-    <td>
-      When registering entities, you have the option to enable or disable their default goals and behaviors. By default, these goals are enabled, but you can fine-tune entity behavior by disabling them with `.defaultGoals(false)` or `.defaultBehaviourGoals(false)`, allowing for more custom behaviors suited to your mod.
-    </td>
-  </tr>
-</table>
+> When registering entities, you have the option to enable or disable their default goals and behaviors. By default, goals are enabled, but for more custom behavior, you can disable them using `.defaultGoals(false)` or `.defaultBehaviourGoals(false)`.
 
 ```js
 // Disabling Default Entity Goals and Behaviors
@@ -74,3 +56,4 @@ StartupEvents.registry('entity_type', event => {
         .defaultGoals(false)
 })
 ```
+
