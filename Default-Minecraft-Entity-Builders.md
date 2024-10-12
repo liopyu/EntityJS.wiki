@@ -1,9 +1,27 @@
-These builders for various Minecraft mobs come with the flexibility to enable or disable the built-in goals and behaviors associated with each mob. Goals and behaviors define the actions and AI logic that the mobs perform in the game world.
+# Entity Builders Overview
 
+<table>
+  <tr>
+    <td>
+      These builders for various Minecraft mobs provide the flexibility to enable or disable built-in goals and behaviors.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Entity Registration Example
+
+<table>
+  <tr>
+    <td>
+      The following script demonstrates how to register custom entities based on existing Minecraft mobs. The models/textures are not included in this example, but the Blockbench CEM Entity Plugin can provide these.
+    </td>
+  </tr>
+</table>
 
 ```js
-// Entity Registration Example (models/textures not included however Blockbench CEM Entity Plugin
-// can provide these.)
+// Entity Registration Example
 StartupEvents.registry('entity_type', event => {
     event.create('custom_zombie', 'minecraft:zombie') // Basic Zombie Entity
     event.create('custom_allay', 'minecraft:allay') // Basic AllayEntity
@@ -36,15 +54,23 @@ StartupEvents.registry('entity_type', event => {
 })
 ```
 
+---
+
 ## Enabling/Disabling Default Entity Goals
 
-This section describes how all entities registered using the provided builder have the option to enable or disable default entity goals. By default, these goals are enabled, but modders can choose to disable them using the `.defaultGoals(false)` option. This feature allows for fine-tuning entity behavior to better suit specific mod requirements.
+<table>
+  <tr>
+    <td>
+      When registering entities, you have the option to enable or disable their default goals and behaviors. By default, these goals are enabled, but you can fine-tune entity behavior by disabling them with `.defaultGoals(false)` or `.defaultBehaviourGoals(false)`, allowing for more custom behaviors suited to your mod.
+    </td>
+  </tr>
+</table>
 
 ```js
+// Disabling Default Entity Goals and Behaviors
 StartupEvents.registry('entity_type', event => {
     event.create('custom_zombie', 'minecraft:zombie')
         .defaultBehaviourGoals(false)
         .defaultGoals(false)
 })
 ```
-
