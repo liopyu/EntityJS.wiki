@@ -1,78 +1,67 @@
-# Projectile Builder Overview
+# **Projectile Builder Overview** 🚀
 
-<table>
-  <tr>
-    <td>
-      The Projectile Builder in EntityJS allows for the creation of custom projectiles, enabling flexibility in defining ranged attacks or environmental effects within Minecraft. This builder allows you to configure various attributes and behaviors for projectiles.
-    </td>
-  </tr>
-</table>
+> The **Projectile Builder** in EntityJS allows you to create custom projectiles, offering flexibility in defining ranged attacks or environmental effects within Minecraft. This builder enables you to configure various attributes and behaviors for your projectiles.
 
 ---
 
-## Key Features
+## Key Features 🌟
 
 <table>
   <tr>
-    <td><strong>Customize Projectile Properties</strong></td>
+    <td><strong>🔧 Customize Projectile Properties</strong></td>
     <td>Adjust attributes like size, rendering scale, and update intervals.</td>
   </tr>
   <tr>
-    <td><strong>Define Hit Behaviors</strong></td>
+    <td><strong>🎯 Define Hit Behaviors</strong></td>
     <td>Specify unique effects or interactions upon collision with entities or blocks.</td>
   </tr>
   <tr>
-    <td><strong>Rendering Conditions</strong></td>
+    <td><strong>🎨 Rendering Conditions</strong></td>
     <td>Control rendering based on player distance or other factors.</td>
   </tr>
   <tr>
-    <td><strong>Custom Movement Logic</strong></td>
+    <td><strong>💨 Custom Movement Logic</strong></td>
     <td>Implement velocity and lerping behavior for precise projectile movement.</td>
   </tr>
   <tr>
-    <td><strong>Utilize Callbacks</strong></td>
-    <td>Use callbacks for player interactions, tick events, and despawn conditions to fine-tune behavior.</td>
+    <td><strong>🔁 Utilize Callbacks</strong></td>
+    <td>Use callbacks for player interactions, tick events, and despawn conditions to fine-tune projectile behavior.</td>
   </tr>
 </table>
 
 ---
 
-# Arrow Builder Overview
+# **Arrow Builder Overview** 🏹
 
-<table>
-  <tr>
-    <td>
-      The Arrow Builder in EntityJS allows for the creation of custom arrow entities. This builder lets you customize various properties and behaviors for arrows, providing enhanced combat mechanics and projectile-based gameplay.
-    </td>
-  </tr>
-</table>
+> The **Arrow Builder** in EntityJS allows you to create custom arrow entities, providing flexibility to customize properties and behaviors for enhanced combat mechanics and projectile-based gameplay.
 
 ---
 
-## Key Features
+## Key Features 🔑
 
 <table>
   <tr>
-    <td><strong>Set Damage and Knockback</strong></td>
+    <td><strong>💥 Set Damage and Knockback</strong></td>
     <td>Adjust base damage and knockback values to influence combat effectiveness.</td>
   </tr>
   <tr>
-    <td><strong>Rendering Options</strong></td>
+    <td><strong>👁️ Rendering Options</strong></td>
     <td>Control size and visibility based on player distance or specific conditions.</td>
   </tr>
   <tr>
-    <td><strong>Custom Hit Behaviors</strong></td>
+    <td><strong>🛡️ Custom Hit Behaviors</strong></td>
     <td>Define effects upon collision with entities or blocks for diverse interactions.</td>
   </tr>
   <tr>
-    <td><strong>Arrow Pickup Conditions</strong></td>
-    <td>Specify conditions under which players can retrieve arrows, controlling item mechanics.</td>
+    <td><strong>🎯 Arrow Pickup Conditions</strong></td>
+    <td>Specify conditions under which players can retrieve arrows, controlling item retrieval mechanics.</td>
   </tr>
   <tr>
-    <td><strong>Customize Movement</strong></td>
+    <td><strong>🏹 Customize Movement</strong></td>
     <td>Implement lerping and movement behavior for dynamic projectile trajectories.</td>
   </tr>
 </table>
+
 
 ---
 
