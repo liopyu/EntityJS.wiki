@@ -1,44 +1,61 @@
-Entity registration in KubeJS allows you to define and customize entities within your Minecraft world dynamically. With EntityJS, you can create, modify, and manage entities using simple JavaScript scripts, providing flexibility and control over your gameplay experience.
+# Entity Registration Overview
 
-# Overview
+<table>
+  <tr>
+    <td>
+      Entity registrationallows you to dynamically define and customize entities via several types of builders.
+    </td>
+  </tr>
+</table>
 
-Entity registration is a key feature of EntityJS, enabling you to define custom entities or modify existing ones to suit your needs. Whether you want to introduce new creatures, NPCs, or monsters, EntityJS provides a versatile framework for entity management.
+---
 
-## Features
+# Builder Types
 
-- **Dynamic Entity Creation:** Define custom entities on the fly using JavaScript scripts.
-- **Builder Options:** Access various builder options to specify entity types and behaviors.
-- **Integration with LioLib:** Utilize Geckolib 4 fork for advanced animations and visual effects.
+<table>
+  <tr>
+    <td><strong>LivingEntity Builder</strong></td>
+    <td>Create living entities with basic attributes and behaviors.</td>
+  </tr>
+  <tr>
+    <td><strong>PathfinderMob Builder</strong></td>
+    <td>Create mobs with pathfinding capabilities for navigation.</td>
+  </tr>
+  <tr>
+    <td><strong>AgeableMob Builder</strong></td>
+    <td>Create ageable mobs like animals, capable of growing and breeding.</td>
+  </tr>
+  <tr>
+    <td><strong>TamableMob Builder</strong></td>
+    <td>Create tamable animals or neutral mobs with taming capabilities.</td>
+  </tr>
+  <tr>
+    <td><strong>Arrow Builder</strong></td>
+    <td>Customize arrows for unique effects and behaviors.</td>
+  </tr>
+  <tr>
+    <td><strong>Projectile Builder</strong></td>
+    <td>Define custom projectiles with specific behaviors.</td>
+  </tr>
+  <tr>
+    <td><strong>Water Entity Builder</strong></td>
+    <td>Create aquatic animals with specific water-based behaviors.</td>
+  </tr>
+  <tr>
+    <td><strong>Non-Living Entity Builder</strong></td>
+    <td>Create basic non-living entities with customized properties.</td>
+  </tr>
+</table>
 
-## Builders Overview
+*More builders coming soon...*
 
-- **LivingEntity Builder:** Used for creating living entities with basic attributes and behaviors.
-- **PathfinderMob Builder:** Enables the creation of mobs with pathfinding abilities for navigation.
-- **AgeableMob Builder:** Specifically tailored for creating ageable mobs like animals, capable of growing and breeding.
-- **TamableMob Builder:** Has capabilities of a tamable mob, also doubling as a neutral animal.
-- **Arrow Builder:** Allows the customization of arrows.
-- **Projectile Builder:** Provides the flexibility to define custom projectiles.
-- **Water Entity Builder:** Builder for creating water animals.
-- **Non-Living Entity Builder:** Builder for creating basic non living entities.
+---
 
-*More To Come...*
+## Builder Script Example
 
-
-# Builder Types:
-
-```js
+```javascript
 // Entity Registration Example (models/textures included for 'kubejs:wyrm', 'kubejs:sasuke', 'kubejs:arrow', 'kubejs:projectile')
 StartupEvents.registry('entity_type', event => {
-    /**
-     * - LivingEntity Builder for creating living entities.
-     * - PathfinderMob Builder for creating mobs with pathfinding abilities.
-     * - AgeableMob Builder for creating ageable mobs like animals.
-     * - TamableMob Builder for creating tamable animals.
-     * - Arrow Builder for creating custom arrows.
-     * - Projectile builder for creating custom projectiles.
-     * - Water Entity Builder for creating water animals.
-     * - Non Living Entity Builder for creating basic non living entities.
-     */
     event.create('bat', 'entityjs:living') // LivingEntity Builder
     event.create('sasuke', 'entityjs:mob') // PathfinderMob Builder 
     event.create('wyrm', 'entityjs:animal') // AgeableMob Builder
@@ -49,7 +66,6 @@ StartupEvents.registry('entity_type', event => {
     event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
     event.create('projectile', "entityjs:geckolib_projectile") // Projectile builder with Geckolib modelling
 })
-
 ```
 The examples below contain *most* of the methods available.
 ## **Full TamableMob Entity Example**
