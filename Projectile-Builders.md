@@ -1,26 +1,78 @@
-**Projectile Builder Overview:**
+# Projectile Builder Overview
 
-The Projectile Builder in EntityJS allows for the creation of custom projectiles, providing flexibility in defining ranged attacks or environmental effects within your Minecraft world. With this builder, you can configure various attributes and behaviors for projectiles, including rendering options, hit behaviors, and interaction with entities and blocks.
-
-Key Features:
-- Customize projectile properties such as size, rendering scale, and update intervals.
-- Define hit behaviors upon collision with entities or blocks, enabling unique effects or interactions.
-- Specify conditions for rendering projectiles based on player distance or other factors.
-- Implement custom movement logic, including velocity and lerping behavior.
-- Utilize callbacks for player interactions, tick events, and despawn conditions to fine-tune projectile behavior.
+<table>
+  <tr>
+    <td>
+      The Projectile Builder in EntityJS allows for the creation of custom projectiles, enabling flexibility in defining ranged attacks or environmental effects within Minecraft. This builder allows you to configure various attributes and behaviors for projectiles.
+    </td>
+  </tr>
+</table>
 
 ---
 
-**Arrow Builder Overview:**
+## Key Features
 
-The Arrow Builder in EntityJS facilitates the creation of custom arrow entities, allowing for the customization of damage, knockback, rendering, and other properties. With this builder, you can define unique attributes and behaviors for arrows, enhancing combat mechanics and projectile-based gameplay elements.
+<table>
+  <tr>
+    <td><strong>Customize Projectile Properties</strong></td>
+    <td>Adjust attributes like size, rendering scale, and update intervals.</td>
+  </tr>
+  <tr>
+    <td><strong>Define Hit Behaviors</strong></td>
+    <td>Specify unique effects or interactions upon collision with entities or blocks.</td>
+  </tr>
+  <tr>
+    <td><strong>Rendering Conditions</strong></td>
+    <td>Control rendering based on player distance or other factors.</td>
+  </tr>
+  <tr>
+    <td><strong>Custom Movement Logic</strong></td>
+    <td>Implement velocity and lerping behavior for precise projectile movement.</td>
+  </tr>
+  <tr>
+    <td><strong>Utilize Callbacks</strong></td>
+    <td>Use callbacks for player interactions, tick events, and despawn conditions to fine-tune behavior.</td>
+  </tr>
+</table>
 
-Key Features:
-- Set base damage and knockback values for arrows, influencing their effectiveness in combat.
-- Specify rendering options such as size and visibility based on player distance or other criteria.
-- Implement custom hit behaviors upon collision with entities or blocks, enabling diverse interactions.
-- Define conditions for arrow pickup by players, providing control over item retrieval mechanics.
-- Customize arrow movement and lerping behavior for dynamic projectile trajectories.
+---
+
+# Arrow Builder Overview
+
+<table>
+  <tr>
+    <td>
+      The Arrow Builder in EntityJS allows for the creation of custom arrow entities. This builder lets you customize various properties and behaviors for arrows, providing enhanced combat mechanics and projectile-based gameplay.
+    </td>
+  </tr>
+</table>
+
+---
+
+## Key Features
+
+<table>
+  <tr>
+    <td><strong>Set Damage and Knockback</strong></td>
+    <td>Adjust base damage and knockback values to influence combat effectiveness.</td>
+  </tr>
+  <tr>
+    <td><strong>Rendering Options</strong></td>
+    <td>Control size and visibility based on player distance or specific conditions.</td>
+  </tr>
+  <tr>
+    <td><strong>Custom Hit Behaviors</strong></td>
+    <td>Define effects upon collision with entities or blocks for diverse interactions.</td>
+  </tr>
+  <tr>
+    <td><strong>Arrow Pickup Conditions</strong></td>
+    <td>Specify conditions under which players can retrieve arrows, controlling item mechanics.</td>
+  </tr>
+  <tr>
+    <td><strong>Customize Movement</strong></td>
+    <td>Implement lerping and movement behavior for dynamic projectile trajectories.</td>
+  </tr>
+</table>
 
 ---
 
@@ -477,11 +529,41 @@ StartupEvents.registry('entity_type', event => {
 
 </details>
 
+
 # Ender Eye Builder
 
-This section showcases a builder for creating a custom Ender Eye projectile entity. The Ender Eye is an item typically used to locate strongholds in Minecraft. With this builder, modders can customize various aspects of the Ender Eye entity, such as its behavior when thrown and the sound it plays.
+<table>
+  <tr>
+    <td>
+      This builder allows you to create a custom Ender Eye projectile entity. The Ender Eye is typically used to locate strongholds in Minecraft. With this builder, you can customize various aspects such as its behavior when thrown and the sounds it plays.
+    </td>
+  </tr>
+</table>
 
-```js
+---
+
+## Key Features
+
+<table>
+  <tr>
+    <td><strong>Custom Behavior</strong></td>
+    <td>Define custom logic for the Ender Eye's behavior when thrown, such as navigating to a specific location.</td>
+  </tr>
+  <tr>
+    <td><strong>Sound Customization</strong></td>
+    <td>Override the default sound played when the Ender Eye is thrown with custom sounds.</td>
+  </tr>
+  <tr>
+    <td><strong>Item Management</strong></td>
+    <td>Specify what item is created when the Ender Eye entity is instantiated or choose to use the default Minecraft Eye of Ender.</td>
+  </tr>
+</table>
+
+---
+
+## Example Script
+
+```javascript
 StartupEvents.registry('entity_type', event => {
     event.create('projectile', "minecraft:eye_of_ender")
         .item(item => {
@@ -492,10 +574,21 @@ StartupEvents.registry('entity_type', event => {
             item.playSoundOverride(null, "ambient.basalt_deltas.additions", "ambient", 1, 1)
         })
         .getItem(entity => {
-            // Defaults to the item created in the builder, if .noItem() is used to disable the item's automatic 
-            // creation it will default to minecraft's eye of ender.
-            // Use information about the entity provided by the context.
-            return Item.of('minecraft:eye_of_ender')// Some ItemStack
+            return Item.of('minecraft:eye_of_ender') // Some ItemStack
         })
 })
 ```
+
+---
+
+## Key Takeaways
+
+<table>
+  <tr>
+    <td>
+      - Use the `signalTo` method to customize where the Ender Eye navigates when thrown.<br>
+      - Override the default sound with `playSoundOverride` to create unique audio effects.<br>
+      - Manage the item created for the entity by returning a custom item with the `getItem` method.
+    </td>
+  </tr>
+</table>
