@@ -1,43 +1,31 @@
-# Entity Spawning Control (FORGE ONLY)
+# **Entity Spawning Control (FORGE ONLY)** 🌱
 
-<table>
-  <tr>
-    <td>
-      EntityJS provides powerful tools for controlling entity spawning in Minecraft. Using the `spawnPlacement` feature, you can define precise conditions for entity spawns, while the `biomeSpawns` event allows easy additions or removals of biome spawns without needing predicates.
-    </td>
-  </tr>
-</table>
+> **EntityJS** provides powerful tools for controlling entity spawning in Minecraft. Using the `spawnPlacement` feature, you can define precise conditions for entity spawns, while the `biomeSpawns` event allows for easy additions or removals of biome spawns without needing predicates.
 
 ---
 
-## Key Concepts
+## Key Concepts 🔑
 
 <table>
   <tr>
-    <td><strong>Spawn Conditions</strong></td>
+    <td><strong>🌍 Spawn Conditions</strong></td>
     <td>Define conditions for spawning, such as biome type, light level, time of day, and proximity to specific blocks.</td>
   </tr>
   <tr>
-    <td><strong>Spawn Rates</strong></td>
+    <td><strong>🔄 Spawn Rates</strong></td>
     <td>Set the frequency of entity spawns based on specific conditions to control entity density.</td>
   </tr>
   <tr>
-    <td><strong>Spawn Locations</strong></td>
+    <td><strong>📍 Spawn Locations</strong></td>
     <td>Specify where entities can spawn, including biomes, dimensions, or custom-defined areas.</td>
   </tr>
 </table>
 
 ---
 
-## Example of `biomeSpawns`
+## Example of `biomeSpawns` 🗺️
 
-<table>
-  <tr>
-    <td>
-      The `biomeSpawns` event allows you to add or remove entity spawns in specific biomes. This event is useful for simple modifications without predicate conditions. Note that changes require a full world restart.
-    </td>
-  </tr>
-</table>
+> The `biomeSpawns` event allows you to add or remove entity spawns in specific biomes. This event is useful for simple modifications without predicate conditions. Changes require a full world restart.
 
 ```javascript
 //biomeSpawns Server Script
@@ -52,15 +40,9 @@ EntityJSEvents.biomeSpawns(event => {
 
 ---
 
-## Example of `spawnPlacement`
+## Example of `spawnPlacement` 🎯
 
-<table>
-  <tr>
-    <td>
-      The `spawnPlacement` feature is used to customize spawning more precisely. You can add custom conditions, apply predicates, or replace spawn rules for specific entity types. This script demonstrates the use of logical conditions (`and`, `or`, `replace`) for entity spawns.
-    </td>
-  </tr>
-</table>
+> The `spawnPlacement` feature is used to customize spawning more precisely. You can add custom conditions, apply predicates, or replace spawn rules for specific entity types. The following script demonstrates logical conditions (`and`, `or`, `replace`) for entity spawns.
 
 ```javascript
 //spawnPlacement Startup Script
@@ -84,14 +66,9 @@ EntityJSEvents.spawnPlacement(event => {
 
 ---
 
-## Key Takeaways
+## Key Takeaways 📌
 
-<table>
-  <tr>
-    <td>
-      - Use `biomeSpawns` for simple additions and removals of biome spawns.<br>
-      - Use `spawnPlacement` to apply more precise conditions or replace existing spawn rules.<br>
-      - Full world restart is required for changes to take effect.
-    </td>
-  </tr>
-</table>
+> - Use `biomeSpawns` for simple additions and removals of biome spawns.  
+> - Use `spawnPlacement` to apply more precise conditions or replace existing spawn rules.  
+> - A full world restart is required for changes to take effect.
+
