@@ -39,6 +39,8 @@ StartupEvents.registry('entity_type', event => {
     event.create('custom_wither', 'minecraft:wither') // Basic Wither Entity
     event.create('custom_piglin', 'minecraft:piglin') // Basic Piglin Entity
     event.create("custom_slime", "minecraft:slime") // Basic Slime Entity
+    event.create("custom_skeleton", "minecraft:skeleton") // Basic Skeleton Entity
+    event.create("custom_wolf", "minecraft:wolf") // Basic Wolf Entity
     event.create("custom_trident", "minecraft:trident") // Basic ThrownTrident Entity
 })
 ```
