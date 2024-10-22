@@ -179,6 +179,15 @@ StartupEvents.registry('entity_type', event => {
             // Tick the previously registered part entity/hitbox to be 1 square y-offset to the entity
             entity.tickPart("head", 0, 1, 0)
         })
+	.setLookControl(entity => {
+	    return EntityJSUtils.createLookControl(entity, lookControlBuilder => { })
+	})
+	.setMoveControl(entity => {
+	    return EntityJSUtils.createMoveControl(entity, moveControlBuilder => { })
+	})
+	.setJumpControl(entity => {
+	    return EntityJSUtils.createJumpControl(entity, jumpControlBuilder => { })
+	})
         .createNavigation(context => {
             const { entity, level } = context
             // Use the new EntityJSUtils binding to create different path navigations
@@ -871,6 +880,15 @@ StartupEvents.registry('entity_type', event => {
             // Tick the previously registered part entity/hitbox to be 1 square y-offset to the entity
             entity.tickPart("head", 0, 1, 0)
         })
+	.setLookControl(entity => {
+	    return EntityJSUtils.createLookControl(entity, lookControlBuilder => { })
+	})
+	.setMoveControl(entity => {
+	    return EntityJSUtils.createMoveControl(entity, moveControlBuilder => { })
+	})
+	.setJumpControl(entity => {
+	    return EntityJSUtils.createJumpControl(entity, jumpControlBuilder => { })
+	})
         .createNavigation(context => {
             const { entity, level } = context
             // Use the new EntityJSUtils binding to create different path navigations
@@ -1566,6 +1584,15 @@ StartupEvents.registry('entity_type', event => {
 			// Access information about the entity
 			// Tick the previously registered part entity/hitbox to be 1 square y-offset to the entity
 			entity.tickPart("head", 0, 1, 0)
+		})
+		.setLookControl(entity => {
+			return EntityJSUtils.createLookControl(entity, lookControlBuilder => { })
+		})
+		.setMoveControl(entity => {
+			return EntityJSUtils.createMoveControl(entity, moveControlBuilder => { })
+		})
+		.setJumpControl(entity => {
+			return EntityJSUtils.createJumpControl(entity, jumpControlBuilder => { })
 		})
 		.createNavigation(context => {
 			const { entity, level } = context
