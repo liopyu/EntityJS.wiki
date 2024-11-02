@@ -52,7 +52,7 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
         mob => {},
         mob => mob.getNavigation().stop(),
         true,
-        /** @param {Internal.PathfinderMob} mob */ mob => {
+        /** @param {Internal.Mob} mob */ mob => {
             let mobAABB = mob.boundingBox.inflate(5)
             mob.level.getEntitiesWithin(mobAABB).forEach(entity => {
                 if (entity == null) return
