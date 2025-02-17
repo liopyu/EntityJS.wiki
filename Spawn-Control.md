@@ -1,4 +1,4 @@
-# **Entity Spawning Control (FORGE ONLY)** 🌱
+# **Entity Spawning Control (FORGE/NEO ONLY)** 🌱
 
 > **EntityJS** provides powerful tools for controlling entity spawning in Minecraft. Using the `spawnPlacement` feature, you can define precise conditions for entity spawns, while the `biomeSpawns` event allows for easy additions or removals of biome spawns without needing predicates.
 
