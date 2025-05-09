@@ -78,9 +78,13 @@ EntityJSEvents.addGoalSelectors('minecraft:creeper', event => {
 ```javascript
 StartupEvents.registry("entity_type", event => {
     event.create("mymissile", "cgm:ammo")
-        .onHitEntity(context => {
-            // Execute code when the ammo hits an entity
-            console.log(context.entity);
+        .onHitBlock(ctx=> {
+            const { entity, state, pos, face, x, y, z } = ctx
+            // Execute code when the ammo hits a block
+        })
+        .onHitEntity(ctx => {
+            const { entity, target, headshot, hitVec } = ctx;
+            // Use the context given to do something when an entity is hit
         })
         .explosionEnabled(true);
 });
