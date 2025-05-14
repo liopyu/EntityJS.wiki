@@ -68,7 +68,7 @@ EntityJSEvents.addGoalSelectors('minecraft:creeper', event => {
 ---
 
 ### MrCrayfish's Gun Mod Compatibility 🔫
-
+(1.19.2-1.20.1)
 > This script demonstrates compatibility integration with [MrCrayfish's Gun Mod](https://www.curseforge.com/minecraft/mc-mods/mrcrayfishs-gun-mod) by registering a new entity type, "mymissile", with ammo and Geckolib/Liolib support.
 
 ---
