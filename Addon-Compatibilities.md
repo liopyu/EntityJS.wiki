@@ -1,5 +1,5 @@
 ### Iron's Spells Mob Registration Script 🧙‍♂️
-(1.19.2-1.20.1)
+
 > This script demonstrates the dynamic registration of entities capable of casting spells from the [Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/irons-spells-n-spellbooks) using the KubeJS addon, [KubeJS Iron's Spells Mod](https://www.curseforge.com/minecraft/mc-mods/kubejs-irons-spells).
 
 ---
@@ -33,7 +33,7 @@ StartupEvents.registry('entity_type', event => {
 ---
 
 ### Iron's Spells Example Goal Script 🛡️
-
+(1.19.2-1.20.1)
 > This script adds custom goal selectors for Minecraft entities, allowing them to use spells from Iron's Spells Mod.
 
 ---
