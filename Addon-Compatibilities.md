@@ -41,6 +41,7 @@ StartupEvents.registry('entity_type', event => {
 #### 📜 Server Script
 
 ```javascript
+let WizardAttackGoal = Java.loadClass("io.redspace.ironsspellbooks.entity.mobs.goals.WizardAttackGoal")
 EntityJSEvents.addGoalSelectors('minecraft:creeper', event => {
     event.arbitraryGoal(1, (e) => {
         return new WizardAttackGoal(e, 1, 60) // Parameters: entity, movement speed modifier, cast interval
