@@ -13,7 +13,7 @@ These entities will inherit the behavior of the provided class and override thei
 ```js
 let EntityAmphithere = Java.loadClass("com.github.alexthe666.iceandfire.entity.EntityAmphithere")
 StartupEvents.registry('entity_type', event => {
-  event.createCustom('my_custom_amphithere', EntityAmphithere)
+  event.createCustom('wyrm', EntityAmphithere)
 })
 ```
 
