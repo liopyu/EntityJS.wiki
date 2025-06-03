@@ -46,6 +46,7 @@ To convert from the original entity back into the wrapped GeckoLib proxy (useful
 let Zombie = Java.loadClass("net.minecraft.world.entity.monster.Zombie")
 StartupEvents.registry("entity_type", event => {
     event.createCustom("wyrm", Zombie)
+        .sized(1, 1)
         .addAnimationController('exampleController', 1, event => {
             event.addTriggerableAnimation('spawn', 'spawning', 'default');
             if (event.entity.originalEntity.hurtTime > 0) {
