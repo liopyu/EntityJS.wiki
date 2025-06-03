@@ -11,13 +11,13 @@
 These entities will inherit the behavior of the provided class and override their rendering, model, and animation systems to use GeckoLib. This enables full visual customization without losing access to the original entity logic.
 
 ```js
-let Zombie = Java.loadClass("net.minecraft.world.entity.monster.Zombie")
+let EntityAmphithere = Java.loadClass("com.github.alexthe666.iceandfire.entity.EntityAmphithere")
 StartupEvents.registry('entity_type', event => {
-  event.createCustom('my_custom_zombie', Zombie)
+  event.createCustom('my_custom_amphithere', EntityAmphithere)
 })
 ```
 
-Once registered, the entity functions normally on the server side using `Zombie`. On the client side, however, it is wrapped by a GeckoLib-compatible proxy for advanced modeling and animation control.
+Once registered, the entity functions normally on the server side using the original entity's methods/logic. On the client side, however, it is wrapped by a GeckoLib-compatible proxy for advanced modeling and animation control.
 
 ---
 
