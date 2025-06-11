@@ -77,7 +77,18 @@ EntityEvents.hurt('kubejs:wyrm', event => {
 > - When the entity is hurt, the "spawning" animation is triggered using the `triggerAnimation` method.
 
 ---
+# **Individual Model Part Rotation/Animations** 
 
+> With Geckolib's RenderUtil class you can get and rotate individual model parts.
+
+```javascript
+    let RenderUtil = Java.loadClass("software.bernie.geckolib.util.RenderUtil")
+    let geoModel = RenderUtil.getGeoModelForEntity(entity);
+    let /** @type {Internal.GeoBone} */ head = geoModel.getBone("head").get();
+    head.setRotY(90)
+```
+
+---
 # **File Structure for Geckolib Entities** 📁
 
 > Ensure the following file structure for Geckolib entity animations, geo models, and textures:
