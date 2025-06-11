@@ -40,7 +40,11 @@ EntityJSEvents.modifyEntity(event => {
         // Since zombies extend the PathfinderMob class, a ModifyPathfinderMobBuilder will be provided
         modifyBuilder.onRemovedFromWorld(entity => {
             // Code to execute when the zombie is removed from the world
-        });
+        })
+        // Example on how to write synced entity data (1.20.1 only atm)
+        modifyBuilder.defineSyncedData(entity => {
+            entity.addSyncedData("string", "NbtTagName", "StartValue")
+        })
     });
 });
 ```
