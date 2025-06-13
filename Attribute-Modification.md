@@ -1,6 +1,7 @@
 # **Attribute Modification Overview** 📊
 
-> The **Entity Attribute Modification Event** in EntityJS allows you to customize various entity attributes like health, speed, and damage. This gives you fine-grained control over entity behavior and gameplay mechanics by modifying existing attributes or adding new ones.
+> The **Entity Attribute Modification Event** in EntityJS allows you to customize various entity attributes. This event shadows Forge's Entity Attribute Modification event. The event only modifies an entity's base existing attributes which are made on creation.
+It's done this way because attributes are made to be dynamically changed via various means (attribute modifiers for one) during game time.
 
 ---
 
