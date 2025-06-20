@@ -2,7 +2,8 @@
 
 > The **Entity Attribute Modification Event** in EntityJS allows you to customize various entity attributes. This event shadows Forge's Entity Attribute Modification event. The event only modifies an entity's base existing attributes which are made on creation.
 It's done this way because attributes are made to be dynamically changed via various means (attribute modifiers for one) during game time.
-For adding attributes the entity may not already have please visit the Attribute Creation Wiki Page.
+
+This event is for entity attribute *modification*. For adding attributes the entity may not already have please visit the Attribute Creation Wiki Page.
 
 ---
 
