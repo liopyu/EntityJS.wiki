@@ -21,10 +21,6 @@ For modifying attributes the entity already has, see the [Attribute Modification
     <td><strong>🔧 Non-destructive</strong></td>
     <td>Preserves existing attributes by copying them before applying changes — no full overrides.</td>
   </tr>
-  <tr>
-    <td><strong>🧠 Registry-safe</strong></td>
-    <td>Integrates with the Minecraft registry system (1.21+) using holders, ensuring compatibility and stability.</td>
-  </tr>
 </table>
 
 ---
