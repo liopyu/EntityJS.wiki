@@ -4,7 +4,7 @@
 > It is built on top of Forge’s `EntityAttributeCreationEvent`, and **copies** the entity’s current attribute map, then applies changes to it.
 > This makes it safe to use for extending or adjusting base attributes without wiping existing ones.
 
-Use this event to **add new attributes** to an entity. Do not use this event to modify attributes as the newly generated attribute map may differ during later loading stages in the game.
+Use this event to **add new attributes** to an entity. Do not use this event to modify existing attributes as the newly generated attribute map may differ during later loading stages in the game.
 
 For modifying attributes the entity already has, see the [Attribute Modification Wiki Page](https://github.com/liopyu/EntityJS/wiki/Attribute-Modification).
 
