@@ -34,7 +34,7 @@ To access your original server-side logic while inside these geckolib animation 
 To convert from the original entity back into the wrapped GeckoLib proxy (useful in mixed contexts like utilizing Geckolib's Animatable methods such as `triggerAnimation`), use:
 
 ```js
-  originalEntity.getAnimatableEntity()
+  originalEntity.getAnimatableEntity().triggerAnimation('exampleController', 'spawning')
 ```
 
 
