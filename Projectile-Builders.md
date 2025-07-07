@@ -560,6 +560,7 @@ StartupEvents.registry('entity_type', event => {
                 const { level, player, hand } = context
                 return // Some BlockPos for the eye to navigate to when thrown
             })
+            // Optionally you can also do item.signalToStructureTag("minecraft:village") or item.signalToStructure("minecraft:village_plains", 10000)
             item.playSoundOverride(null, "ambient.basalt_deltas.additions", "ambient", 1, 1)
         })
         .getItem(entity => {
