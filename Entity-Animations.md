@@ -82,6 +82,7 @@ EntityEvents.hurt('kubejs:wyrm', event => {
 > With Geckolib's RenderUtil class you can get and rotate individual model parts.
 
 ```javascript
+    // Note that in 1.20.1 the class name is "RenderUtils" instead of "RenderUtil"
     let RenderUtil = Java.loadClass("software.bernie.geckolib.util.RenderUtil")
     let geoModel = RenderUtil.getGeoModelForEntity(entity);
     let /** @type {Internal.GeoBone} */ head = geoModel.getBone("head").get();
