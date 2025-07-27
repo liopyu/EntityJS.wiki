@@ -47,16 +47,16 @@ let Zombie = Java.loadClass("net.minecraft.world.entity.monster.Zombie")
 StartupEvents.registry("entity_type", event => {
     event.createCustom("wyrm", Zombie)
         .sized(1, 1)
-        .addAnimationController('exampleController', 1, event => {
-            event.addTriggerableAnimation('spawn', 'spawning', 'default');
-            if (event.entity.originalEntity.hurtTime > 0) {
+        .addAnimationController('exampleController', 1, controllerEvent => {
+            controllerEvent.addTriggerableAnimation('spawn', 'spawning', 'default');
+            if (controllerEvent.entity.originalEntity.hurtTime > 0) {
             } else {
-                event.thenLoop('idle');
+                controllerEvent.thenLoop('idle');
             }
             return true;
         })
         .textureResource(entity => {
-            if (event.entity.originalEntity.hurtTime > 0) {
+            if (entity.originalEntity.hurtTime > 0) {
                 entity.triggerAnimation('exampleController', 'spawning')
             }
             return "kubejs:textures/entity/wyrm.png"
