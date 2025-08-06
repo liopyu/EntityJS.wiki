@@ -4,15 +4,15 @@
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
-    event.create('wyrm', 'entityjs:animal')
-        .addAnimationController('exampleController', 1, event => {
-            if (event.entity.hurtTime > 0) {
-                event.thenPlayAndHold('spawn');
-            } else {
-                event.thenLoop('idle');
-            }
-            return true;
-        });
+    let builder = event.create('wyrm', 'entityjs:animal')
+    builder.addAnimationController('exampleController', 1, event => {
+        if (event.entity.hurtTime > 0) {
+            event.thenPlayAndHold('spawn');
+        } else {
+            event.thenLoop('idle');
+        }
+        return true;
+    });
 });
 ```
 
@@ -28,17 +28,17 @@ StartupEvents.registry('entity_type', event => {
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
-    event.create('wyrm', 'entityjs:animal')
-        .addAnimationController('exampleController1', 5, event => {
-            event.addTriggerableAnimation('spawn', 'spawning', 'default');
-            if (event.isMoving()) {
-                event.thenPlay("idle");
-            }
-            return true;
-        })
-        .onLivingJump(entity => {
-            entity.triggerAnimation('exampleController1', 'spawning');
-        });
+    let builder = event.create('wyrm', 'entityjs:animal')
+    builder.addAnimationController('exampleController1', 5, event => {
+        event.addTriggerableAnimation('spawn', 'spawning', 'default');
+        if (event.isMoving()) {
+            event.thenPlay("idle");
+        }
+        return true;
+    })
+    builder.onLivingJump(entity => {
+        entity.triggerAnimation('exampleController1', 'spawning');
+    });
 });
 ```
 
@@ -54,8 +54,8 @@ StartupEvents.registry('entity_type', event => {
 
 ```javascript
 StartupEvents.registry('entity_type', event => {
-    event.create('wyrm', 'entityjs:animal')
-        .addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once');
+    let builder = event.create('wyrm', 'entityjs:animal')
+    builder.addTriggerableAnimationController('exampleController', 5, 'spawn', 'spawning', 'play_once');
 });
 ```
 
