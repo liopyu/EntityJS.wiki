@@ -88,6 +88,111 @@ EntityEvents.hurt('kubejs:wyrm', event => {
     let /** @type {Internal.GeoBone} */ head = geoModel.getBone("head").get();
     head.setRotY(90)
 ```
+Here’s your wiki-ready copy-paste section in **Markdown format**, explaining how to render **hand-held items** and **armor items** using the built-in `kubejs:sasuke` humanoid geo model:
+
+---
+
+## Rendering Hand and Armor Items
+
+If you're using a **humanoid** geo model (such as the built-in `kubejs:sasuke`), you can use the following setup to render **held items** and **armor pieces** correctly. For custom models, you’ll need to adjust the bone names accordingly.
+
+```js
+let Axis = Java.loadClass("com.mojang.math.Axis")
+// This will use the "sasuke.geo.json" model that comes with EntityJS and will allow you to set a custom entity name in the event.create("someMob") field.
+builder.modelResource(entity => {
+    return "kubejs:geo/entity/sasuke.geo.json"
+})
+//Renders the item in the main right hand
+builder.addRenderItemLayer(entity => "right_hand", itemLayerBuilder => {
+    itemLayerBuilder.renderItem(context => {
+        let {
+            poseStack,
+        } = context
+        poseStack.translate(0.05, -0.5, -0.5)
+        poseStack.mulPose(Axis.YP.rotationDegrees(90))
+        poseStack.mulPose(Axis.ZP.rotationDegrees(-40))
+    })
+})
+//Renders armor to the entity based on the positions of the geo 
+builder.addArmorItemLayer(armorBuilder => {
+    armorBuilder
+        .setHeadArmorBone((e) => "head")
+        .setChestArmorBone((e) => "body")
+        .setRightLegArmorBone((e) => "right_leg")
+        .setLeftLegArmorBone((e) => "left_leg")
+        .setRightFootArmorBone((e) => "right_foot")
+        .setLeftFootArmorBone((e) => "left_foot")
+        .setMainHandArmorBone((e) => "right_arm")
+        .setOffhandArmorBone((e) => "left_arm")
+        .setLeftShoulderArmorBone(e => "left_shoulder")
+        .setRightShoulderArmorBone(e => "right_shoulder")
+        .renderArmor(context => {
+            let {
+                poseStack,
+                bone,
+            } = context
+            if (bone.name === "head") {
+            } else if (bone.name == "body") {
+                poseStack.translate(0, -0.3, 0.0)
+            } else if (bone.name == "left_foot") {
+                poseStack.translate(0.3, -4, 0)
+                poseStack.scale(1.8, 5, 1.8)
+            } else if (bone.name == "right_foot") {
+                poseStack.translate(-0.3, -2.1, 0)
+                poseStack.scale(1.8, 5, 1.8)
+            } else if (bone.name == "left_shoulder") {
+                poseStack.translate(-0.6, 43.3, 0)
+                poseStack.scale(1.7, 6.5, 1.7)
+            } else if (bone.name == "right_shoulder") {
+                poseStack.translate(0.6, 43.3, 0)
+                poseStack.scale(1.7, 6.5, 1.7)
+            }
+        })
+})
+```
+## 🧠 How Armor Placement Works
+
+To determine where each armor piece is rendered on the vanilla `HumanoidModel`, a method like this is used in the renderer:
+
+```java
+@Override
+protected ModelPart getModelPartForBone(GeoBone bone, EquipmentSlot slot,
+                                        ItemStack stack, T animatable,
+                                        HumanoidModel<?> baseModel) {
+    String boneName = bone.getName();
+
+    return switch (slot) {
+        case HEAD -> baseModel.head;
+        case CHEST -> {
+            if (boneName.contains("left_shoulder")) yield baseModel.leftArm;
+            if (boneName.contains("right_shoulder")) yield baseModel.rightArm;
+            yield baseModel.body;
+        }
+        case MAINHAND -> baseModel.rightArm;
+        case OFFHAND -> baseModel.leftArm;
+        case LEGS -> boneName.contains("left_leg") ? baseModel.leftLeg : baseModel.rightLeg;
+        case FEET -> boneName.contains("left_foot") ? baseModel.leftLeg : baseModel.rightLeg;
+        default -> baseModel.body;
+    };
+}
+```
+
+### 📛 Naming Bones for Armor Rendering
+
+The renderer uses the **bone name** and the **armor slot** to determine which body part the armor should attach to. For example:
+
+| Bone Name         | Equipment Slot | Mapped Model Part     |
+|------------------|----------------|------------------------|
+| `"head"`         | `HEAD`         | `baseModel.head`       |
+| `"body"`         | `CHEST`        | `baseModel.body`       |
+| `"left_shoulder"`| `CHEST`        | `baseModel.leftArm`    |
+| `"right_shoulder"`| `CHEST`       | `baseModel.rightArm`   |
+| `"left_leg"`     | `LEGS`         | `baseModel.leftLeg`    |
+| `"right_leg"`    | `LEGS`         | `baseModel.rightLeg`   |
+| `"left_foot"`    | `FEET`         | `baseModel.leftLeg`    |
+| `"right_foot"`   | `FEET`         | `baseModel.rightLeg`   |
+
+Make sure your bone names follow a recognizable pattern so they can be correctly matched based on the `slot` and part name.
 
 ---
 # **File Structure for Geckolib Entities** 📁
