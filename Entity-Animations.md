@@ -31,7 +31,7 @@ StartupEvents.registry('entity_type', event => {
     let builder = event.create('wyrm', 'entityjs:animal')
     builder.addAnimationController('exampleController1', 5, event => {
         event.addTriggerableAnimation('spawn', 'spawning', 'default');
-        if (event.isMoving()) {
+        if (event.entity.isMoving()) {
             event.thenPlay("idle");
         }
         return true;
