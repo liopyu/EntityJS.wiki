@@ -41,7 +41,7 @@ EntityJSEvents.modifyEntity(event => {
         modifyBuilder.onRemovedFromWorld(entity => {
             // Code to execute when the zombie is removed from the world
         })
-        // Example on how to write synced entity data (1.20.1 only atm)
+        // Example on how to write synced entity data
         modifyBuilder.defineSyncedData(entity => {
             entity.addSyncedData("string", "NbtTagName", "StartValue")
         })
