@@ -13,7 +13,11 @@ These entities will inherit the behavior of the provided class and override thei
 ```js
 let EntityAmphithere = Java.loadClass("com.github.alexthe666.iceandfire.entity.EntityAmphithere")
 StartupEvents.registry('entity_type', event => {
-  event.createCustom('wyrm', EntityAmphithere)
+    event.createCustom('wyrm', EntityAmphithere, modifyBuilder => {
+        modifyBuilder.tick(entity => {
+            console.log(entity.type)
+        })
+    })
 })
 ```
 
@@ -45,7 +49,7 @@ To convert from the original entity back into the wrapped GeckoLib proxy (useful
 ```js
 let Zombie = Java.loadClass("net.minecraft.world.entity.monster.Zombie")
 StartupEvents.registry("entity_type", event => {
-    event.createCustom("wyrm", Zombie)
+    event.createCustom("wyrm", Zombie, modifyBuilder => {})
         .sized(1, 1)
         .addAnimationController('exampleController', 1, controllerEvent => {
             controllerEvent.addTriggerableAnimation('spawn', 'spawning', 'default');
@@ -70,13 +74,28 @@ StartupEvents.registry("entity_type", event => {
 
 ---
 
-## Recommended: Use `modifyEntity` to Change Behavior 🧠
 
-While `createCustom` gives you access to base EntityType builder methods such as `sized`, `clientTrackRange`, `mobCategory` as well as GeckoLib visuals, **you will use** the `EntityJSEvents.modifyEntity` event to adjust logic such as `tick`, `onRemovedFromWorld`, `canFreeze` ect since these can differentiate greatly between entity classes.
+## Recommended: Use `createCustom` with `modifyBuilder` 🧠
 
-👉 [View Modify Entity Event Documentation](https://github.com/liopyu/EntityJS/wiki/Entity-Modification-Event)
+While `createCustom` still gives you access to base `EntityType` builder methods such as `sized`, `clientTrackRange`, `mobCategory`, and GeckoLib visuals, you can now also **directly modify behavior** using the `modifyBuilder` callback parameter.
 
+This allows you to attach logic such as `tick`, `onRemovedFromWorld`, `canFreeze`, and more — all in the same place you define your custom entity — without needing to register a separate `EntityJSEvents.modifyEntity` handler.
 
+### Example
+
+```javascript
+event.createCustom('wyrm', Villager, modifyBuilder => {
+    modifyBuilder.tick(entity => {
+        console.log(entity.type)
+    })
+
+    modifyBuilder.onRemovedFromWorld(entity => {
+        console.log(entity.id + " was removed")
+    })
+
+    modifyBuilder.canFreeze(entity => false)
+})
+```
 ---
 
 ## Notes 🗒️
