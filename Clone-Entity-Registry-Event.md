@@ -2,7 +2,7 @@
 
 # **Custom Entity Registration** 🧪
 
-> The`createCustom` method has been overridden to be able to register and copy any entity class that extends the LivingEntity class. It utilizes a dummy instance of the entity that overrides rendering and modeling with GeckoLib support offering full customizability.
+> The`createCustom` method has been overridden to be able to register and copy any entity class that extends the LivingEntity class. It utilizes a dummy instance of the entity that overrides rendering and modeling with GeckoLib support offering full customizability. Additionally this method has direct access to the modification builder allowing easy modification of the custom entity.
 
 ---
 
