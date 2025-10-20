@@ -9,7 +9,6 @@
 #### 📜 Startup Script
 
 ```javascript
-let EntityJSUtils = Java.loadClass("dev.latvian.mods.kubejs.entity.EntityJSUtils")
 EntityJSEvents.attributes(event => {
     event.modify("kubejs:wyrm", attributes => {
         attributes.add("minecraft:generic.flying_speed", 3)
