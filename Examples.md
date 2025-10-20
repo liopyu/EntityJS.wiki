@@ -23,13 +23,28 @@ StartupEvents.registry("entity_type", event => {
     builder.sized(1, 2)
     builder.isInvulnerableTo(context => global.isInvulnerableTo(context))
 })
+/**
+ * 
+ * @param {Internal.ContextUtils$DamageContext} context 
+ * @returns 
+ */
 global.isInvulnerableTo = context => {
     return context.damageSource.getType() == 'fall';
 }
 let FlyingMoveControl = Java.loadClass("net.minecraft.world.entity.ai.control.FlyingMoveControl")
+/**
+ * 
+ * @param {Internal.LivingEntity} entity 
+ * @returns 
+ */
 global.setMoveControl = entity => {
     return new FlyingMoveControl(entity, 20, true)
 }
+/**
+ * 
+ * @param {Internal.ContextUtils$EntityLevelContext} context 
+ * @returns 
+ */
 global.createNavigation = context => {
     let nav = EntityJSUtils.createFlyingPathNavigation(context.entity, context.level)
     nav.setCanFloat(true)
