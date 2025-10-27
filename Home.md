@@ -1,7 +1,6 @@
 ### EntityJS
 
-> **EntityJS** is a powerful addon for KubeJS that enhances your Minecraft experience by providing:
-> With EntityJS, you can bring your custom entities to life with ease and precision.
+> **EntityJS** is a powerful addon for KubeJS that provides you with a comprehensive way to build, animate and configure custom entities in Minecraft.
 
 ---
 
