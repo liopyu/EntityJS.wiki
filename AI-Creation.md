@@ -6,24 +6,9 @@
 
 ## Key Events 🔑
 
-<table>
-  <tr>
-    <td><strong>addGoalSelectors</strong></td>
-    <td>Define criteria for entity behavior prioritization.</td>
-  </tr>
-  <tr>
-    <td><strong>addGoals</strong></td>
-    <td>Add specific behaviors for entities to perform.</td>
-  </tr>
-  <tr>
-    <td><strong>buildBrain</strong></td>
-    <td>Construct entity decision-making logic.</td>
-  </tr>
-  <tr>
-    <td><strong>buildBrainProvider</strong></td>
-    <td>Define entity perception and interaction capabilities.</td>
-  </tr>
-</table>
+<table> <tr> <td><strong>addGoalSelectors</strong></td> <td>Registers **action goals** in the entity’s goal-selector (i.e., what the entity *will do*). These goals drive behaviours like moving, attacking, wandering, looking around.</td> </tr> <tr> <td><strong>addGoals</strong></td> <td>Registers **targeting goals** in the entity’s target-selector (i.e., what the entity *should target*). These govern target acquisition, retaliation, prioritisation of victims or allies.</td> </tr> <tr> <td><strong>buildBrain</strong></td> <td>Initialises the entity’s modern “brain” system: defines memory modules, activities and behaviours that run per tick.</td> </tr> <tr> <td><strong>buildBrainProvider</strong></td> <td>Sets up the brain’s sensors and interaction logic (how the entity perceives its world and responds). This defines what the entity can sense, remember, and then decide on via the brain.</td> </tr> </table>
+
+Note: When starting with entity AI it’s often simpler to use addGoals & addGoalSelectors (the legacy goal/target system). The newer brain system (buildBrain & buildBrainProvider) is more powerful but also more complex.
 
 ---
 
