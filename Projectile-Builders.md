@@ -282,6 +282,7 @@ StartupEvents.registry('entity_type', event => {
         .setWaterInertia(1) // Set water inertia to 1
         .mobCategory('misc') // Set mob category to 'misc'
         .item(item => {
+            item.tag("minecraft:arrows")
             item.maxStackSize(64); // Set maximum stack size of arrow item to 64
         })
 
@@ -412,6 +413,7 @@ StartupEvents.registry('entity_type', event => {
         .setWaterInertia(1) // Set water inertia to 1
         .mobCategory('misc') // Set mob category to 'misc'
         .item(item => {
+            item.tag("minecraft:arrows")
             item.maxStackSize(64); // Set maximum stack size of arrow item to 64
         })
 
