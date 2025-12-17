@@ -88,7 +88,6 @@ EntityEvents.hurt('kubejs:wyrm', event => {
     let /** @type {Internal.GeoBone} */ head = geoModel.getBone("head").get();
     head.setRotY(90)
 ```
-Here’s your wiki-ready copy-paste section in **Markdown format**, explaining how to render **hand-held items** and **armor items** using the built-in `kubejs:sasuke` humanoid geo model:
 
 ---
 
