@@ -741,7 +741,9 @@ StartupEvents.registry('entity_type', event => {
         // Heal the entity when struck by lightning
         context.entity.heal(15)
     })
-    builder.onTamed(entity => {
+    builder.onTamed(ctx => {
+        let entity = ctx.entity
+        let player = ctx.player
         // Do stuff when the entity is tamed.
     })
     builder.tameOverride(context => {
@@ -1447,7 +1449,9 @@ StartupEvents.registry('entity_type', event => {
         // Heal the entity when struck by lightning
         context.entity.heal(15)
     })
-    builder.onTamed(entity => {
+    builder.onTamed(ctx => {
+        let entity = ctx.entity
+        let player = ctx.player
         // Do stuff when the entity is tamed.
     })
     builder.tameOverride(context => {
@@ -2114,7 +2118,9 @@ StartupEvents.registry('entity_type', event => {
         // Heal the entity when struck by lightning
         context.entity.heal(15)
     })
-    builder.onTamed(entity => {
+    builder.onTamed(ctx => {
+        let entity = ctx.entity
+        let player = ctx.player
         // Do stuff when the entity is tamed.
     })
     builder.tameOverride(context => {
