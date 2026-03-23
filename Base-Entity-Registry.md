@@ -976,8 +976,8 @@ StartupEvents.registry('entity_type', event => {
         return context.entity.getPassengers().size() < maxPassengers;
     })
     builder.isAlliedTo(context => {
-        const { entity, target } = context
-        return target.type == 'minecraft:blaze'
+        const { entity, targetEntity } = context
+        return targetEntity.type == 'minecraft:blaze'
     })
     builder.canAttack(context => {
         // Define conditions to check if the entity can attack the targetEntity
@@ -1680,8 +1680,8 @@ StartupEvents.registry('entity_type', event => {
         return context.entity.getPassengers().size() < maxPassengers;
     })
     builder.isAlliedTo(context => {
-        const { entity, target } = context
-        return target.type == 'minecraft:blaze'
+        const { entity, targetEntity } = context
+        return targetEntity.type == 'minecraft:blaze'
     })
     builder.canAttack(context => {
         // Define conditions to check if the entity can attack the targetEntity
