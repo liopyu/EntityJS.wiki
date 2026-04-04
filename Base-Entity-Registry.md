@@ -58,7 +58,7 @@ StartupEvents.registry('entity_type', event => {
     event.create('serpent', "entityjs:watercreature") // Water Animal Builder
     event.create('projectile', "entityjs:geckolib_projectile") // Projectile builder with Geckolib modelling
 
-    // Base builders with little render/world implementation on minecraft's end. Do not use these unless you know what you're doing
+    // Base builders with little world/render implementation on minecraft's end, only use these if you know what you're doing
     event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
     event.create('bat', 'entityjs:living') // LivingEntity Builder
 })
