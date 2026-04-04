@@ -50,15 +50,17 @@
 ```javascript
 // Entity Registration Example (models/textures included for 'kubejs:wyrm', 'kubejs:sasuke', 'kubejs:arrow', 'kubejs:projectile')
 StartupEvents.registry('entity_type', event => {
-    event.create('bat', 'entityjs:living') // LivingEntity Builder
     event.create('sasuke', 'entityjs:mob') // PathfinderMob Builder 
     event.create('wyrm', 'entityjs:animal') // AgeableMob Builder
     event.create('dragon', 'entityjs:tamable') // TamableMob Builder
     event.create('arrow', "entityjs:arrow") // Arrow Builder 
     event.create('projectile', "entityjs:projectile") // Projectile builder 
     event.create('serpent', "entityjs:watercreature") // Water Animal Builder
-    event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
     event.create('projectile', "entityjs:geckolib_projectile") // Projectile builder with Geckolib modelling
+
+    // Base builders with little render/world implementation on minecraft's end. Do not use these unless you know what you're doing:
+    event.create('dummy', "entityjs:nonliving") // Non-Living Entity Builder
+    event.create('bat', 'entityjs:living') // LivingEntity Builder
 })
 ```
 
