@@ -24,7 +24,7 @@ StartupEvents.registry('entity_type', event => {
 Once registered, the entity functions normally on the server side using the original entity's methods/logic. On the client side, however, it is wrapped by a GeckoLib-compatible proxy for advanced modeling and animation control.
 
 ---
-
+# ⚠️Important
 ## GeckoLib Dummy Entity 📦
 
 When working with GeckoLib animation callbacks like `addAnimationController`, the passed-in entity is not your original one, but a **client-side dummy** used for modeling purposes.
