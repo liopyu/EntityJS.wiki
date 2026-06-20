@@ -630,6 +630,7 @@ StartupEvents.registry('entity_type', event => {
     })
     builder.onAddedToWorld(entity => {
         // Teleport the entity slightly above its current position when added to the world
+        if (entity.level.clientSide) return
         entity.teleportTo(entity.level.dimension, entity.x, entity.y + 1, entity.z, 1, 1)
     })
     builder.onBlockedByShield(context => {
@@ -1334,6 +1335,7 @@ StartupEvents.registry('entity_type', event => {
     })
     builder.onAddedToWorld(entity => {
         // Teleport the entity slightly above its current position when added to the world
+        if (entity.level.clientSide) return
         let namespace = entity.getLevel().dimension.namespace
         let path = entity.getLevel().dimension.path
         entity.teleportTo(`${namespace}:${path}`, entity.x, entity.y + 1, entity.z, 1, 1)
@@ -2003,6 +2005,7 @@ StartupEvents.registry('entity_type', event => {
     })
     builder.onAddedToWorld(entity => {
         // Teleport the entity slightly above its current position when added to the world
+        if (entity.level.clientSide) return
         let namespace = entity.getLevel().dimension.namespace
         let path = entity.getLevel().dimension.path
         entity.teleportTo(`${namespace}:${path}`, entity.x, entity.y + 1, entity.z, 1, 1)
