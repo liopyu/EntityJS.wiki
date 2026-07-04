@@ -2,13 +2,13 @@
 
 # **Custom Entity Registration** 🧪
 
-> The`createCustom` method has been overridden to be able to register and copy any entity class that extends the LivingEntity class. It utilizes a dummy instance of the entity that overrides rendering and modeling with GeckoLib support offering full customizability. Additionally this method has direct access to the modification builder allowing easy modification of the custom entity.
+> The `createCustom` method can register and copy any entity class that extends Minecraft's base `Entity` class. It gives you the normal entity-type builder, direct access to the matching modification builder, optional EntityJS/Geo-style visuals, custom renderer/model factories, and dynamic method overrides for copied-class behavior.
 
 ---
 
 ## Overview 🧬
 
-These entities will inherit the behavior of the provided class and override their rendering, model, and animation systems to use GeckoLib. This enables full visual customization without losing access to the original entity logic.
+These entities inherit the behavior of the provided class. You can keep EntityJS' model/texture/animation callbacks, reuse a vanilla renderer, provide your own renderer or model factory, or override selected Java methods on the copied class.
 
 ```js
 let EntityAmphithere = Java.loadClass("com.github.alexthe666.iceandfire.entity.EntityAmphithere")
@@ -21,7 +21,25 @@ StartupEvents.registry('entity_type', event => {
 })
 ```
 
-Once registered, the entity functions normally on the server side using the original entity's methods/logic. On the client side, however, it is wrapped by a GeckoLib-compatible proxy for advanced modeling and animation control.
+Once registered, the entity functions normally using the copied class' logic. On the client side, EntityJS chooses the render path you configured on the builder.
+
+---
+
+## Class or Class Name
+
+`createCustom` accepts either a loaded Java class or a fully qualified class-name string.
+
+```javascript
+let Creeper = Java.loadClass("net.minecraft.world.entity.monster.Creeper")
+
+StartupEvents.registry("entity_type", event => {
+    event.createCustom("class_creeper", Creeper, modifyBuilder => {})
+
+    event.createCustom("string_creeper", "net.minecraft.world.entity.monster.Creeper", modifyBuilder => {})
+})
+```
+
+The string form is useful when you do not want a top-level `Java.loadClass` for the copied entity class. Client-only renderer and model classes used in renderer/model setup still need a client environment check.
 
 ---
 # ⚠️Important
@@ -77,7 +95,7 @@ StartupEvents.registry("entity_type", event => {
 
 ## Recommended: Use `createCustom` with `modifyBuilder` 🧠
 
-While `createCustom` still gives you access to base `EntityType` builder methods such as `sized`, `clientTrackRange`, `mobCategory`, and GeckoLib visuals, you can now also **directly modify behavior** using the `modifyBuilder` callback parameter.
+While `createCustom` still gives you access to base `EntityType` builder methods such as `sized`, `clientTrackingRange`, `mobCategory`, and GeckoLib visuals, you can now also **directly modify behavior** using the `modifyBuilder` callback parameter.
 
 This allows you to attach logic such as `tick`, `onRemovedFromWorld`, `canFreeze`, and more — all in the same place you define your custom entity — without needing to register a separate `EntityJSEvents.modifyEntity` handler.
 
@@ -98,8 +116,62 @@ event.createCustom('wyrm', Villager, modifyBuilder => {
 ```
 ---
 
+## Dynamic Method Overrides
+
+For copied-class methods that are not exposed as normal builder callbacks, use `builder.override(methodKey, callback)`.
+
+```javascript
+let Creeper = Java.loadClass("net.minecraft.world.entity.monster.Creeper")
+
+StartupEvents.registry("entity_type", event => {
+    let builder = event.createCustom("charged_creeper", Creeper, modifyBuilder => {
+        modifyBuilder.canFreeze(entity => false)
+    })
+
+    builder.override("isPowered()", context => {
+        return true
+    })
+
+    builder.override("getSwelling(float)", context => {
+        let partialTick = context.get("arg0")
+        return Math.min(1, context.superCall(partialTick) + 0.15)
+    })
+})
+```
+
+See <a href="https://github.com/liopyu/EntityJS/wiki/Dynamic-CreateCustom-Overrides" target="_blank" rel="noopener noreferrer">Dynamic <code>createCustom</code> Overrides</a> for method key rules, context fields, `superCall`, abstract classes, and performance notes.
+
+---
+
+## Custom Renderers and Models
+
+`createCustom` builders can choose a renderer/model path directly:
+
+<table>
+  <tr><td><code>setRendererClass(RendererClass)</code></td><td>Use an <code>EntityRenderer</code> class.</td></tr>
+  <tr><td><code>setRenderer(context =&gt; renderer)</code></td><td>Use a renderer factory.</td></tr>
+  <tr><td><code>setRendererFromType(entityType)</code></td><td>Reuse another entity type's renderer.</td></tr>
+  <tr><td><code>setModel(context =&gt; model)</code></td><td>Use a model factory, usually with <code>context.bakeLayer(...)</code>.</td></tr>
+</table>
+
+```javascript
+StartupEvents.registry("entity_type", event => {
+    let builder = event.createCustom("renderer_creeper", "net.minecraft.world.entity.monster.Creeper", modifyBuilder => {})
+
+    if (Platform.isClientEnvironment()) {
+        builder.setRendererFromType("minecraft:creeper")
+    }
+})
+```
+
+See <a href="https://github.com/liopyu/EntityJS/wiki/Custom-Entity-Renderers-and-Models" target="_blank" rel="noopener noreferrer">Custom Entity Renderers and Models</a> for renderer factories, model factories, context helpers, and client-only loading notes.
+
+---
+
 ## Notes 🗒️
 * Entity AI, and base logic are derived from the class you provide.
-* This works on any entity class that extends the base LivingEntity class 
+* This works on entity classes that extend Minecraft's base `Entity` class.
+* Prefer normal builder callbacks when EntityJS exposes one. Use `.override()` for copied-class methods that do not have a builder callback.
+* Hot callbacks and dynamic overrides use faster callback wrappers so Rhino does not have to adapt the same script callback every tick or render frame.
 
 ---
