@@ -89,7 +89,7 @@
 
 ---
 
-### 🧠 Full AI Support
+### 🧠 Full Mob AI Support
 
 <table>
   <tr>
