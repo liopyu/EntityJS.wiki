@@ -104,15 +104,6 @@
 
 ---
 
-## Getting Started 🚀
-
-```bash
-# Install EntityJS alongside KubeJS
-# Begin creating your custom entities and animations
-# Refer to the documentation for detailed instructions
-```
-
----
 
 ## Community 🌍
 
