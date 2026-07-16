@@ -42,7 +42,7 @@ StartupEvents.registry("entity_type", event => {
 The string form is useful when you do not want a top-level `Java.loadClass` for the copied entity class. Client-only renderer and model classes used in renderer/model setup still need a client environment check.
 
 ---
-# ⚠️Important
+
 ## GeckoLib Dummy Entity 📦
 
 When working with GeckoLib animation callbacks like `addAnimationController`, the passed-in entity is not your original one, but a **client-side dummy** used for modeling purposes.
