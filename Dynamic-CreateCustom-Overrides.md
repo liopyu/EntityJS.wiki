@@ -2,7 +2,7 @@
 
 ---
 
-## What This Is For
+## Purpose
 
 Use `.override()` when you are copying a vanilla or modded entity class and need to change a method that is not exposed by the normal EntityJS builder callbacks.
 
