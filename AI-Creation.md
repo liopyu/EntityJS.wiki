@@ -19,6 +19,7 @@ Note: When starting with entity AI it’s often simpler to use addGoals & addGoa
 #### 📜 Server Script:
 
 ```javascript
+// Adds/removes goals from a mob's GoalSelectors
 EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
     let Player = Java.loadClass('net.minecraft.world.entity.player.Player')
     e.panic(1, 0.5)
@@ -65,6 +66,7 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 #### 📜 Server Script:
 
 ```javascript
+// Adds/removes goals from a mob's TargetSelectors
 EntityJSEvents.addGoals("kubejs:wyrm", event => {
     let Cow = Java.loadClass('net.minecraft.world.entity.animal.Cow')
     event.hurtByTarget(1, [Cow], true, [Cow])
