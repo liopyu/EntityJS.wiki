@@ -59,7 +59,7 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 
 ---
 
-## Add Goals 🛠️
+## Add Target Selectors 🛠️
 
 > This script adds new goals and target behaviors to the "wyrm" entity.
 
