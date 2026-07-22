@@ -12,7 +12,7 @@ Note: When starting with entity AI it’s often simpler to use addGoals & addGoa
 
 ---
 
-## Add Goal Selectors 🎯
+## Add Goal Selectors 🛠️
 
 > This script allows you to add or remove goals from the "wyrm" entity and define custom goals.
 
@@ -59,7 +59,7 @@ EntityJSEvents.addGoalSelectors('kubejs:wyrm', e => {
 
 ---
 
-## Add Target Selectors 🛠️
+## Add Target Selectors 🎯
 
 > This script adds new goals and target behaviors to the "wyrm" entity.
 
